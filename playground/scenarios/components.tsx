@@ -1,4 +1,5 @@
 import {
+  IconCheck,
   IconHome,
   IconMusic,
   IconSearch,
@@ -83,6 +84,14 @@ export default function Components() {
           Seleccionable
         </Chip>
         <Chip>Apagado</Chip>
+        <Chip
+          size="md"
+          icon={<IconCheck />}
+          active={chip()}
+          onClick={() => setChip(!chip())}
+        >
+          Mediano
+        </Chip>
         <StatusChip>default</StatusChip>
         <StatusChip tone="subtle">subtle</StatusChip>
         <StatusChip tone="ok">ok</StatusChip>

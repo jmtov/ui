@@ -1,5 +1,9 @@
 .chip {
   flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--space-1) * 1.5);
   padding: var(--space-1) var(--space-3);
   border: 1px solid var(--border);
   border-radius: var(--chip-radius, var(--radius-action));
@@ -13,6 +17,20 @@
     background-color 0.15s,
     color 0.15s,
     border-color 0.15s;
+}
+
+.chip__icon {
+  display: inline-flex;
+}
+
+.chip__icon svg {
+  width: calc(1rem * var(--text-scale));
+  height: calc(1rem * var(--text-scale));
+}
+
+.chip--md {
+  min-height: calc(2.25rem * var(--text-scale));
+  padding-inline: var(--space-3);
 }
 
 .chip--active {

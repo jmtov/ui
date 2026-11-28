@@ -200,24 +200,14 @@
   padding: 0 var(--page-padding-x) var(--space-4);
 }
 
+.bsheet--bleed .bsheet__body {
+  padding-inline: 0;
+}
+
 /* Con un footer pegado abajo (FormActions sticky), el footer trae el espacio de
    abajo y el área segura: el body no suma el suyo. */
 .bsheet__body:has([data-sticky-footer]) {
   padding-bottom: 0;
-}
-
-/* Teclado abierto: el sheet mide cuánto tapa de verdad (visualViewport, ver
-   BottomSheet.tsx) y lo deja en --kb + data-keyboard. iOS lo dibuja encima sin
-   achicar el sheet: el body deja ese espacio abajo para poder scrollear el
-   contenido por encima, y el footer deja de ir pegado abajo, porque quedaría
-   detrás del teclado. Sin teclado visible (mouse, teclado físico, o campo
-   enfocado con el teclado ya cerrado) no se agrega nada. */
-.bsheet-root[data-keyboard] > .bsheet > .bsheet__body {
-  padding-bottom: var(--kb);
-}
-
-.bsheet-root[data-keyboard] [data-sticky-footer] {
-  position: static;
 }
 
 /* El handle ya trae su propio padding-bottom — este top duplicaba el
@@ -225,4 +215,14 @@
    padding raro/inconsistente contra el header. */
 .bsheet--fullscreen .bsheet__body {
   padding-top: 0;
+}
+
+/* Teclado abierto (ver BottomSheet.tsx): iOS lo dibuja encima sin achicar
+   nada. El cuerpo sigue llegando hasta abajo, así el contenido se ve a través
+   del teclado translúcido y de sus barras, y deja al final un relleno del alto
+   del teclado (--kb) para poder subir hasta el último campo. La altura máxima
+   no cambia: una hoja alta no mueve su borde de arriba. Sin teclado en pantalla
+   no se aplica. */
+.bsheet-root[data-keyboard] > .bsheet > .bsheet__body {
+  padding-bottom: var(--kb);
 }

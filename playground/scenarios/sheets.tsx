@@ -91,6 +91,69 @@ function WithInput() {
   );
 }
 
+/** Una fila que se desliza de orilla a orilla. */
+function Bleed() {
+  const [open, setOpen] = createSignal(false);
+  return (
+    <Scenario
+      title="Sin margen lateral (bleed)"
+      note="El texto pone su margen; la fila lo lleva por dentro y al deslizar llega hasta las orillas de la hoja."
+    >
+      <Button onClick={() => setOpen(true)}>Abrir</Button>
+      <BottomSheet
+        open={open()}
+        onClose={() => setOpen(false)}
+        title="Fila deslizable"
+        bleed
+      >
+        <p style={{ 'padding-inline': 'var(--page-padding-x)' }}>Colores</p>
+        <div
+          style={{
+            display: 'flex',
+            gap: 'var(--space-3)',
+            'padding-inline': 'var(--page-padding-x)',
+            'overflow-x': 'auto',
+          }}
+        >
+          <For each={LOREM}>{(row) => <Button>{row}</Button>}</For>
+        </div>
+      </BottomSheet>
+    </Scenario>
+  );
+}
+
+/** Campos repartidos en una hoja larga, tocando el campo o su etiqueta. */
+function LongForm() {
+  const [open, setOpen] = createSignal(false);
+  return (
+    <Scenario
+      title="Formulario largo (teclado)"
+      note="En el celular: tocar un campo o su etiqueta no debe hacer saltar la hoja; el campo queda sobre el teclado, el resto se ve a través y se llega hasta el final. Al cerrar el teclado no queda un hueco."
+    >
+      <Button onClick={() => setOpen(true)}>Abrir</Button>
+      <BottomSheet
+        open={open()}
+        onClose={() => setOpen(false)}
+        title="Formulario"
+        autofocus={false}
+        fullScreen
+      >
+        <div class="pg__long">
+          <For each={LOREM.slice(0, 12)}>
+            {(row) => (
+              <label class="pg__row">
+                <span>{row}</span>
+                <input type="text" style={{ padding: '0.75rem' }} />
+              </label>
+            )}
+          </For>
+          <Button onClick={() => setOpen(false)}>Guardar</Button>
+        </div>
+      </BottomSheet>
+    </Scenario>
+  );
+}
+
 /** Como EntitySheetOverlay: al cerrar, el padre vacía título y contenido en el mismo instante. */
 function Emptied() {
   const [selected, setSelected] = createSignal<string | null>(null);
@@ -257,6 +320,8 @@ export default function Sheets() {
       <Simple />
       <FullScreen />
       <WithInput />
+      <LongForm />
+      <Bleed />
       <Emptied />
       <MountedOnlyWhileOpen />
       <Nested />
