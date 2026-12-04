@@ -28,8 +28,11 @@ export type {
   StatusChipTone,
 } from './components/StatusChip/StatusChip.types';
 export { default as SwipeRow } from './components/SwipeRow/SwipeRow';
+export { default as Tabs } from './components/Tabs/Tabs';
+export type { TabItem, TabsProps } from './components/Tabs/Tabs.types';
 export { default as TooltipHost } from './components/TooltipHost/TooltipHost';
 export { useDrag } from './hooks/useDrag/useDrag';
+export { usePill } from './hooks/usePill/usePill';
 export { useTap } from './hooks/useTap/useTap';
 export { default as OverlayProvider } from './overlay/OverlayProvider';
 export { closeMs as sheetCloseMs } from './overlay/overlay.constants';

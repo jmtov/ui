@@ -19,9 +19,9 @@ Montar `<TooltipHost />` una vez en `App` (lo usan `Button` e `IconButton` con `
 
 ## Qué hay
 
-- **Componentes:** BottomSheet, Button, Chip (toggle), ConfirmDialog, IconButton, NavBar (sin router: recibe los tabs), PopoverMenu, ScreenHeader (título + volver + derecha, sticky con blur), SearchInput, StatusChip (lectura, con tonos), SwipeRow, TooltipHost.
+- **Componentes:** BottomSheet, Button, Chip (toggle), ConfirmDialog, IconButton, NavBar (sin router: recibe los tabs, con su nombre bajo el ícono y un fondo que se desliza al activo), Tabs (segmentado de pocas opciones, con texto o solo ícono), PopoverMenu, ScreenHeader (título + volver + derecha, sticky con blur), SearchInput, StatusChip (lectura, con tonos), SwipeRow, TooltipHost.
 - **Capas:** `OverlayProvider` + `useOverlay()` (menús, confirmaciones, sheets).
-- **Hooks:** `useDrag`, `useTap`.
+- **Hooks:** `useDrag`, `useTap`, `usePill` (el fondo que se desliza hasta el activo).
 - **Íconos:** no hay; se usa `@tabler/icons-solidjs` directo (peer dependency). `tokens.css` fija su grosor en 1.5.
 
 ## Tema
@@ -42,7 +42,7 @@ Todo lo que cambia de una app a otra es una variable CSS de `tokens.css`; se cam
 .toolbar { --button-radius: 0.5rem; }
 ```
 
-Variables por componente: `--button-radius`, `--button-padding-x`, `--button-padding-y` (solo `md`), `--icon-button-radius`, `--chip-radius`, `--status-chip-radius`, `--search-radius`, `--menu-radius`, `--menu-item-radius`, `--menu-padding`, `--sheet-radius`, `--sheet-icon-radius`, `--sheet-close-radius`, `--navbar-radius`, `--tooltip-radius`.
+Variables por componente: `--button-radius`, `--button-padding-x`, `--button-padding-y` (solo `md`), `--icon-button-radius`, `--chip-radius`, `--status-chip-radius`, `--search-radius`, `--menu-radius`, `--menu-item-radius`, `--menu-padding`, `--sheet-radius`, `--sheet-icon-radius`, `--sheet-close-radius`, `--navbar-radius`, `--navbar-pill-grow`, `--navbar-font-size`, `--tabs-radius`, `--tooltip-radius`.
 
 `--space-scale` y `--text-scale` se resuelven en `:root` (las escalas `--space-N` ya salen calculadas de ahí): cámbialas en `:root`, no en un contenedor. Los radios y las variables de componente sí funcionan en cualquier alcance.
 

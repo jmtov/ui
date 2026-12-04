@@ -1,5 +1,6 @@
 import {
   IconCheck,
+  IconHash,
   IconHome,
   IconMusic,
   IconSearch,
@@ -16,6 +17,7 @@ import {
   SearchInput,
   StatusChip,
   SwipeRow,
+  Tabs,
 } from '../../src';
 import { logLine } from '../log';
 
@@ -32,6 +34,8 @@ export default function Components() {
   const [chip, setChip] = createSignal(true);
   const [query, setQuery] = createSignal('');
   const [tab, setTab] = createSignal(0);
+  const [period, setPeriod] = createSignal('day');
+  const [view, setView] = createSignal('marks');
   const tabs = [
     { label: 'Inicio', icon: IconHome },
     { label: 'Música', icon: IconMusic },
@@ -105,11 +109,45 @@ export default function Components() {
       </Group>
       <Group title="NavBar">
         <NavBar
+          label="Principal"
           tabs={tabs.map((t, i) => ({
             ...t,
             active: tab() === i,
             onSelect: () => setTab(i),
           }))}
+        />
+        <NavBar
+          label="Solo íconos"
+          showLabels={false}
+          tabs={tabs.map((t, i) => ({
+            ...t,
+            active: tab() === i,
+            onSelect: () => setTab(i),
+          }))}
+        />
+      </Group>
+      <Group title="Tabs">
+        <div style={{ width: '100%' }}>
+          <Tabs
+            label="Periodo"
+            tabs={[
+              { key: 'day', name: 'Día' },
+              { key: 'week', name: 'Semana' },
+              { key: 'month', name: 'Mes' },
+            ]}
+            active={period()}
+            onSelect={setPeriod}
+          />
+        </div>
+        <Tabs
+          compact
+          label="Vista"
+          tabs={[
+            { key: 'marks', name: 'Marcas', icon: IconCheck },
+            { key: 'amounts', name: 'Cantidades', icon: IconHash },
+          ]}
+          active={view()}
+          onSelect={setView}
         />
       </Group>
       <Group title="SwipeRow (arrastra a un lado)">
