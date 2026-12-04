@@ -1,5 +1,9 @@
 import type { Accessor, Component, JSX } from 'solid-js';
 import type { MenuOption } from '../components/PopoverMenu/PopoverMenu.types';
+import type {
+  SnackbarAction,
+  SnackbarTone,
+} from '../components/Snackbar/Snackbar.types';
 
 export interface ConfirmOptions {
   title: string;
@@ -52,9 +56,39 @@ export interface SheetLayer extends LayerBase {
   close: (result?: unknown) => void;
 }
 
-export type Layer = ConfirmLayer | MenuLayer | SheetLayer;
+export interface SnackbarOptions {
+  /** Una línea: si no cabe, se desliza. */
+  message: string;
+  detail?: string;
+  icon?: JSX.Element;
+  tone?: SnackbarTone;
+  action?: SnackbarAction;
+  /** Sin la «X» de cerrar. */
+  persistent?: boolean;
+  closeLabel?: string;
+  /** El usuario lo cerró con la «X» (ya se está cerrando). */
+  onDismiss?: () => void;
+}
+
+/** Lo que devuelve `overlay.snackbar`: cambiarlo mientras está o cerrarlo. */
+export interface SnackbarHandle {
+  update: (changes: Partial<SnackbarOptions>) => void;
+  close: () => void;
+}
+
+export interface SnackbarLayer extends LayerBase {
+  kind: 'snackbar';
+  options: Accessor<SnackbarOptions>;
+}
+
+export type Layer = ConfirmLayer | MenuLayer | SheetLayer | SnackbarLayer;
 
 export interface OverlayApi {
+  // Abre un aviso que se queda hasta que se cierre (con su «X», con el handle,
+  // o por quien lo abrió). No es modal: no tapa la página ni responde a Esc.
+  // Puede haber varios a la vez. Se dibuja en el `SnackbarOutlet` de la app
+  // (encima de la barra de navegación, por ejemplo); sin uno, flota abajo.
+  snackbar: (options: SnackbarOptions) => SnackbarHandle;
   // Resuelve true si se confirmó, false si se canceló.
   confirm: (options: ConfirmOptions) => Promise<boolean>;
   // Abre el menú colgado de `anchor` (o lo cierra, si ya estaba abierto ahí).

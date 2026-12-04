@@ -126,3 +126,16 @@ button {
     400 var(--font-size-xs) ui-monospace,
     monospace;
 }
+
+/* el destino de los snackbar: fijo abajo (en una app, encima de la barra) */
+.pg__snackbars {
+  position: fixed;
+  inset-inline: var(--space-4);
+  bottom: var(--space-4);
+  z-index: 10;
+  pointer-events: none;
+}
+
+.pg__snackbars > * {
+  pointer-events: auto;
+}

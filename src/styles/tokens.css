@@ -79,6 +79,9 @@
      más ágil que llegar. */
   --sheet-exit-ratio: 0.5;
   --menu-duration: 350ms;
+  /* el desmontaje de un snackbar (overlay.store) lee la salida de acá */
+  --snackbar-in-duration: 560ms;
+  --snackbar-out-duration: 300ms;
 
   /* Tema de forma. Cada app puede cambiarlos después de importar este archivo
      (p. ej. `:root { --radius-action: 0 }` para botones cuadrados).
@@ -121,5 +124,7 @@
   :root {
     --sheet-duration: 0ms;
     --menu-duration: 0ms;
+    --snackbar-in-duration: 0ms;
+    --snackbar-out-duration: 0ms;
   }
 }

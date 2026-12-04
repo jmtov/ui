@@ -26,3 +26,17 @@ export function closeMs(): number {
 // `anchor-name` y el menú lo referencia. Uno por capa: una capa que se está
 // cerrando no debe competir con la siguiente por el mismo nombre.
 export const menuAnchorName = (layerId: number) => `--overlay-menu-${layerId}`;
+
+// Lo mismo para un snackbar: su salida (`--snackbar-out-duration`) más el
+// margen. Con «reducir movimiento» el token es 0ms y se desmonta al instante.
+const DEFAULT_SNACKBAR_OUT_MS = 300;
+
+export function snackbarCloseMs(): number {
+  const raw = getComputedStyle(document.documentElement)
+    .getPropertyValue('--snackbar-out-duration')
+    .trim();
+  const value = Number.parseFloat(raw);
+  const ms = raw.endsWith('ms') ? value : value * 1000;
+  const exit = Number.isFinite(ms) ? ms : DEFAULT_SNACKBAR_OUT_MS;
+  return exit > 0 ? exit + CLOSE_GRACE_MS : 0;
+}

@@ -1,7 +1,7 @@
 // Estado de las capas (diálogos, menús): qué hay abierto y en qué orden. Sin
 // JSX — quien lo dibuja es OverlayHost.
 import { createSignal } from 'solid-js';
-import { closeMs } from './overlay.constants';
+import { closeMs, snackbarCloseMs } from './overlay.constants';
 import type {
   ConfirmLayer,
   ConfirmOptions,
@@ -9,6 +9,7 @@ import type {
   MenuLayer,
   OverlayStore,
   SheetLayer,
+  SnackbarLayer,
 } from './overlay.types';
 
 export function createOverlayStore(): OverlayStore {
@@ -21,11 +22,15 @@ export function createOverlayStore(): OverlayStore {
 
   // La capa deja de estar abierta ya (arranca su animación de salida) y se
   // desmonta cuando esta termina.
-  function remove(layer: Layer, setOpen: (open: boolean) => void) {
+  function remove(
+    layer: Layer,
+    setOpen: (open: boolean) => void,
+    ms: number = closeMs(),
+  ) {
     setOpen(false);
     setTimeout(
       () => setLayers((current) => current.filter((item) => item !== layer)),
-      closeMs(),
+      ms,
     );
   }
 
@@ -113,5 +118,28 @@ export function createOverlayStore(): OverlayStore {
       add(layer);
     });
 
-  return { layers, confirm, menu, sheet };
+  const snackbar: OverlayStore['snackbar'] = (options) => {
+    const [open, setOpen] = createSignal(true);
+    const [current, setCurrent] = createSignal(options);
+    const close = () => {
+      if (!open()) return;
+      remove(layer, setOpen, snackbarCloseMs());
+    };
+    const layer: SnackbarLayer = {
+      kind: 'snackbar',
+      id: nextId++,
+      options: current,
+      open,
+      cancel: close,
+    };
+    add(layer);
+    return {
+      update: (changes) => {
+        if (open()) setCurrent((previous) => ({ ...previous, ...changes }));
+      },
+      close,
+    };
+  };
+
+  return { layers, confirm, menu, sheet, snackbar };
 }

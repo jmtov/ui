@@ -20,12 +20,14 @@ import {
   RowSkeleton,
   ScreenHeader,
   SearchInput,
+  SnackbarOutlet,
   StatusChip,
   SwipeRow,
   showToast,
   Tabs,
   TextMarquee,
   Toast,
+  useOverlay,
 } from '../../src';
 import { logLine } from '../log';
 
@@ -39,6 +41,7 @@ function Group(props: { title: string; children: JSX.Element }) {
 }
 
 export default function Components() {
+  const overlay = useOverlay();
   const [chip, setChip] = createSignal(true);
   const [query, setQuery] = createSignal('');
   const [tab, setTab] = createSignal(0);
@@ -214,6 +217,41 @@ export default function Components() {
             />
           </ItemGrid>
         </div>
+      </Group>
+      <Group title="Snackbar">
+        <Button
+          onClick={() =>
+            overlay.snackbar({
+              icon: <IconHome />,
+              message: 'Sin conexión',
+              detail: 'Lo que anotes se guarda en este dispositivo.',
+              action: {
+                label: 'Reintentar',
+                icon: <IconCheck />,
+                onClick: () => logLine('snackbar: reintentar'),
+              },
+              onDismiss: () => logLine('snackbar: cerrado con la X'),
+            })
+          }
+        >
+          Abrir
+        </Button>
+        <Button
+          onClick={() =>
+            overlay.snackbar({
+              tone: 'danger',
+              icon: <IconTrash />,
+              message:
+                'Un mensaje largo que no cabe en el ancho del aviso y se desliza',
+              detail:
+                'Y un detalle largo que tampoco cabe y se desliza con el mismo ritmo',
+            })
+          }
+        >
+          Abrir largo
+        </Button>
+        {/* dónde se dibujan: fijo abajo, como encima de una barra de navegación */}
+        <SnackbarOutlet class="pg__snackbars" />
       </Group>
       <Group title="TextMarquee">
         <div style={{ width: '12rem' }}>

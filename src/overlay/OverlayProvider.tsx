@@ -1,13 +1,30 @@
 // Punto único de montaje de las capas de la app. Quien quiera abrir un
 // diálogo o un menú lo pide con `useOverlay()` (confirm / menu); no monta
 // nada por su cuenta.
-import type { ParentProps } from 'solid-js';
+import { createMemo, createSignal, type ParentProps } from 'solid-js';
 import OverlayHost from './OverlayHost';
 import { OverlayContext } from './overlay.context';
 import { createOverlayStore } from './overlay.store';
+import type { SnackbarLayer } from './overlay.types';
+import { SnackbarRegionContext } from './snackbar.context';
 
 export default function OverlayProvider(props: ParentProps) {
   const store = createOverlayStore();
+  const snackbars = createMemo(() =>
+    store
+      .layers()
+      .filter((layer): layer is SnackbarLayer => layer.kind === 'snackbar'),
+  );
+  // cuántos SnackbarOutlet hay montados; con alguno, el host no dibuja el suyo
+  const [outlets, setOutlets] = createSignal(0);
+  const region = {
+    layers: snackbars,
+    hasOutlet: () => outlets() > 0,
+    register: () => {
+      setOutlets((count) => count + 1);
+      return () => setOutlets((count) => count - 1);
+    },
+  };
 
   return (
     <OverlayContext.Provider
@@ -15,10 +32,13 @@ export default function OverlayProvider(props: ParentProps) {
         confirm: store.confirm,
         menu: store.menu,
         sheet: store.sheet,
+        snackbar: store.snackbar,
       }}
     >
-      {props.children}
-      <OverlayHost layers={store.layers} />
+      <SnackbarRegionContext.Provider value={region}>
+        {props.children}
+        <OverlayHost layers={store.layers} />
+      </SnackbarRegionContext.Provider>
     </OverlayContext.Provider>
   );
 }

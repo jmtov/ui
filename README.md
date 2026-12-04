@@ -43,7 +43,7 @@ Todo lo que cambia de una app a otra es una variable CSS de `tokens.css`; se cam
 .toolbar { --button-radius: 0.5rem; }
 ```
 
-Variables por componente: `--button-radius`, `--button-padding-x`, `--button-padding-y` (solo `md`), `--icon-button-radius`, `--chip-radius`, `--status-chip-radius`, `--search-radius`, `--menu-radius`, `--menu-item-radius`, `--menu-padding`, `--sheet-radius`, `--sheet-icon-radius`, `--sheet-close-radius`, `--navbar-radius`, `--navbar-pill-grow`, `--navbar-font-size`, `--tabs-radius`, `--toast-radius`, `--tooltip-radius`. Filas y grillas: `--row-art-size`, `--row-min-height`, `--row-padding-y`, `--row-border`, `--row-title-size`, `--row-subtitle-size`, `--row-pad-x` (en el skeleton).
+Variables por componente: `--button-radius`, `--button-padding-x`, `--button-padding-y` (solo `md`), `--icon-button-radius`, `--chip-radius`, `--status-chip-radius`, `--search-radius`, `--menu-radius`, `--menu-item-radius`, `--menu-padding`, `--sheet-radius`, `--sheet-icon-radius`, `--sheet-close-radius`, `--navbar-radius`, `--navbar-pill-grow`, `--navbar-font-size`, `--tabs-radius`, `--snackbar-radius`, `--snackbar-width`, `--toast-radius`, `--tooltip-radius`. Filas y grillas: `--row-art-size`, `--row-min-height`, `--row-padding-y`, `--row-border`, `--row-title-size`, `--row-subtitle-size`, `--row-pad-x` (en el skeleton).
 
 `--space-scale` y `--text-scale` se resuelven en `:root` (las escalas `--space-N` ya salen calculadas de ahí): cámbialas en `:root`, no en un contenedor. Los radios y las variables de componente sí funcionan en cualquier alcance.
 

@@ -28,6 +28,12 @@ export { default as SearchInput } from './components/SearchInput/SearchInput';
 export { default as Bone } from './components/Skeletons/Bone/Bone';
 export { default as GridItemSkeleton } from './components/Skeletons/GridItem/GridItemSkeleton';
 export { default as RowSkeleton } from './components/Skeletons/Row/RowSkeleton';
+export { default as Snackbar } from './components/Snackbar/Snackbar';
+export type {
+  SnackbarAction,
+  SnackbarProps,
+  SnackbarTone,
+} from './components/Snackbar/Snackbar.types';
 export { default as StatusChip } from './components/StatusChip/StatusChip';
 export type {
   StatusChipProps,
@@ -61,7 +67,10 @@ export type {
   ConfirmOptions,
   OverlayApi,
   SheetLayerProps,
+  SnackbarHandle,
+  SnackbarOptions,
 } from './overlay/overlay.types';
+export { default as SnackbarOutlet } from './overlay/SnackbarOutlet';
 export { useOverlay } from './overlay/useOverlay';
 export { errorMessage } from './utils/errorMessage';
 export { mapWithConcurrency } from './utils/mapWithConcurrency';
