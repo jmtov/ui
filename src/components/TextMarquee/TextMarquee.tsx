@@ -37,9 +37,16 @@ export default function TextMarquee(props: {
     const text = textRef;
 
     const animateClass = styles['text-marquee__track--animate'];
+    const movingClass = styles['text-marquee--moving'];
     const member = {
-      start: () => track.classList.add(animateClass),
-      stop: () => track.classList.remove(animateClass),
+      start: () => {
+        track.classList.add(animateClass);
+        container.classList.add(movingClass);
+      },
+      stop: () => {
+        track.classList.remove(animateClass);
+        container.classList.remove(movingClass);
+      },
     };
 
     const measure = () => {
@@ -75,6 +82,7 @@ export default function TextMarquee(props: {
   return (
     <div
       class={`${styles['text-marquee']} ${props.class ?? ''}`}
+      classList={{ [styles['text-marquee--overflow']]: overflowing() }}
       ref={containerRef}
     >
       <div ref={trackRef} class={styles['text-marquee__track']}>
