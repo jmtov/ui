@@ -11,13 +11,20 @@ import { createSignal, type JSX } from 'solid-js';
 import {
   Button,
   Chip,
+  GridItem,
+  GridItemSkeleton,
   IconButton,
+  ItemGrid,
+  ListRow,
   NavBar,
+  RowSkeleton,
   ScreenHeader,
   SearchInput,
   StatusChip,
   SwipeRow,
+  showToast,
   Tabs,
+  Toast,
 } from '../../src';
 import { logLine } from '../log';
 
@@ -149,6 +156,70 @@ export default function Components() {
           active={view()}
           onSelect={setView}
         />
+      </Group>
+      <Group title="Tabs con contenido (estado propio · altura animada)">
+        <div style={{ width: '100%' }}>
+          <Tabs
+            compact
+            label="Biblioteca"
+            tabs={[
+              { key: 'movies', name: 'Películas' },
+              { key: 'series', name: 'Series' },
+            ]}
+          >
+            {(active) => (
+              <div class="pg__card">
+                {active() === 'movies'
+                  ? 'Contenido corto'
+                  : 'Contenido más largo: cambia el alto de la zona, y el cambio se anima en vez de saltar.'}
+              </div>
+            )}
+          </Tabs>
+        </div>
+        <div style={{ width: '100%' }}>
+          <Tabs
+            allowDeselect
+            label="Secciones"
+            tabs={[
+              { key: 'a', name: 'Debug' },
+              { key: 'b', name: 'Comidas' },
+            ]}
+          >
+            {(active) => <div class="pg__card">Abierta: {active() ?? '—'}</div>}
+          </Tabs>
+        </div>
+      </Group>
+      <Group title="ListRow · RowSkeleton">
+        <div style={{ width: '100%' }}>
+          <ListRow
+            title="Con subtítulo"
+            subtitle="Un subtítulo"
+            onClick={() => logLine('fila')}
+          />
+          <ListRow title="Informativa (sin onClick)" />
+          <ListRow title="Sin arte" hideArt subtitle="hideArt" />
+          <RowSkeleton itemCount={2} />
+        </div>
+      </Group>
+      <Group title="GridItem · GridItemSkeleton">
+        <div style={{ width: '100%' }}>
+          <GridItemSkeleton itemCount={3} aspectRatio="2 / 3" />
+          <ItemGrid>
+            <GridItem
+              title="Póster"
+              subtitle="2 / 3"
+              aspectRatio="2 / 3"
+              onClick={() => logLine('celda')}
+            />
+          </ItemGrid>
+        </div>
+      </Group>
+      <Group title="Toast">
+        <Button onClick={() => showToast('Agregada a la lista')}>Info</Button>
+        <Button onClick={() => showToast('No se pudo conectar', 'error')}>
+          Error
+        </Button>
+        <Toast />
       </Group>
       <Group title="SwipeRow (arrastra a un lado)">
         <SwipeRow icon={<IconTrash />} onTrigger={() => logLine('swipe')}>

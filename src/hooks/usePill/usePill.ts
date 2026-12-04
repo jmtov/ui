@@ -14,7 +14,11 @@ export function usePill(selector: string, watch: () => unknown) {
 
   function place() {
     const active = list?.querySelector<HTMLElement>(selector);
-    if (!active) return;
+    // sin activo (ninguno elegido), el fondo se esconde
+    if (!active) {
+      setBox(undefined);
+      return;
+    }
     setBox({ x: active.offsetLeft, width: active.offsetWidth });
     requestAnimationFrame(() => setAnimated(true));
   }

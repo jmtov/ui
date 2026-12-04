@@ -1,3 +1,16 @@
+.tabs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* overflow hidden: useAnimatedHeight recorta el contenido durante la
+   transición. contain: el reflow de cada cuadro queda dentro de este subárbol. */
+.body {
+  overflow: hidden;
+  contain: layout paint;
+}
+
 .list {
   --tabs-padding: var(--space-1);
   --pill-duration: 250ms;
@@ -12,6 +25,11 @@
 
 .list[data-compact] {
   display: inline-grid;
+}
+
+/* en una columna, la barra compacta se centra */
+.tabs > .list[data-compact] {
+  align-self: center;
 }
 
 /* ancla del fondo que se desliza */

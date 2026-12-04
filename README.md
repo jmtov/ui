@@ -1,6 +1,6 @@
 # @enrique/ui
 
-Componentes y tokens compartidos entre `finanzas` y `ha-pwa`. Solid + CSS Modules.
+Componentes y tokens compartidos entre `finanzas`, `ha-pwa` y `media`. Solid + CSS Modules.
 Se consume como **fuente** (sin build): la app que lo instala lo compila con su Vite.
 
 ## Usar
@@ -19,9 +19,10 @@ Montar `<TooltipHost />` una vez en `App` (lo usan `Button` e `IconButton` con `
 
 ## Qué hay
 
-- **Componentes:** BottomSheet, Button, Chip (toggle), ConfirmDialog, IconButton, NavBar (sin router: recibe los tabs, con su nombre bajo el ícono y un fondo que se desliza al activo), Tabs (segmentado de pocas opciones, con texto o solo ícono), PopoverMenu, ScreenHeader (título + volver + derecha, sticky con blur), SearchInput, StatusChip (lectura, con tonos), SwipeRow, TooltipHost.
+- **Componentes:** BottomSheet, Button, Chip (toggle), ConfirmDialog, GridItem (celda de grilla con arte, título y acciones), IconButton, ListRow (fila con arte, título y subtítulo), NavBar (sin router: recibe los tabs, con su nombre bajo el ícono y un fondo que se desliza al activo), Tabs (segmentado de pocas opciones, con texto o solo ícono; con `children` es un selector de vistas, con el contenido debajo y el alto animado, y puede llevar su propio estado o ser controlado), PopoverMenu, ScreenHeader (título + volver + derecha, sticky con blur), SearchInput, Skeletons (`Bone`, `RowSkeleton`, `GridItemSkeleton`), StatusChip (lectura, con tonos), SwipeRow, Toast (`<Toast />` una vez en el layout y `showToast()` desde cualquier lado), TooltipHost.
 - **Capas:** `OverlayProvider` + `useOverlay()` (menús, confirmaciones, sheets).
-- **Hooks:** `useDrag`, `useTap`, `usePill` (el fondo que se desliza hasta el activo).
+- **Hooks:** `useDrag`, `useTap`, `usePill` (el fondo que se desliza hasta el activo), `useAnimatedHeight`, `useDebouncedValue`, `usePolling`, `useSlowLoading`.
+- **Utilidades:** `relativeTime`, `errorMessage`, `mapWithConcurrency`.
 - **Íconos:** no hay; se usa `@tabler/icons-solidjs` directo (peer dependency). `tokens.css` fija su grosor en 1.5.
 
 ## Tema
@@ -42,7 +43,7 @@ Todo lo que cambia de una app a otra es una variable CSS de `tokens.css`; se cam
 .toolbar { --button-radius: 0.5rem; }
 ```
 
-Variables por componente: `--button-radius`, `--button-padding-x`, `--button-padding-y` (solo `md`), `--icon-button-radius`, `--chip-radius`, `--status-chip-radius`, `--search-radius`, `--menu-radius`, `--menu-item-radius`, `--menu-padding`, `--sheet-radius`, `--sheet-icon-radius`, `--sheet-close-radius`, `--navbar-radius`, `--navbar-pill-grow`, `--navbar-font-size`, `--tabs-radius`, `--tooltip-radius`.
+Variables por componente: `--button-radius`, `--button-padding-x`, `--button-padding-y` (solo `md`), `--icon-button-radius`, `--chip-radius`, `--status-chip-radius`, `--search-radius`, `--menu-radius`, `--menu-item-radius`, `--menu-padding`, `--sheet-radius`, `--sheet-icon-radius`, `--sheet-close-radius`, `--navbar-radius`, `--navbar-pill-grow`, `--navbar-font-size`, `--tabs-radius`, `--toast-radius`, `--tooltip-radius`. Filas y grillas: `--row-art-size`, `--row-min-height`, `--row-padding-y`, `--row-border`, `--row-title-size`, `--row-subtitle-size`, `--row-pad-x` (en el skeleton).
 
 `--space-scale` y `--text-scale` se resuelven en `:root` (las escalas `--space-N` ya salen calculadas de ahí): cámbialas en `:root`, no en un contenedor. Los radios y las variables de componente sí funcionan en cualquier alcance.
 
