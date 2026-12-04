@@ -24,6 +24,7 @@ import {
   SwipeRow,
   showToast,
   Tabs,
+  TextMarquee,
   Toast,
 } from '../../src';
 import { logLine } from '../log';
@@ -212,6 +213,12 @@ export default function Components() {
               onClick={() => logLine('celda')}
             />
           </ItemGrid>
+        </div>
+      </Group>
+      <Group title="TextMarquee">
+        <div style={{ width: '12rem' }}>
+          <TextMarquee text="Cabe en el ancho: queda quieto" />
+          <TextMarquee text="Este texto no cabe en el ancho y se desliza en loop con una pausa entre vueltas" />
         </div>
       </Group>
       <Group title="Toast">

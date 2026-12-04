@@ -1,0 +1,3 @@
+export const TEXT_MARQUEE_PX_PER_SECOND = 40;
+
+export const TEXT_MARQUEE_LOOP_DELAY_MS = 1000;

@@ -1,0 +1,29 @@
+.text-marquee {
+  overflow: hidden;
+  min-width: 0;
+}
+
+.text-marquee__track {
+  display: inline-flex;
+  /* el JS lo lee del estilo calculado, no hay una constante que mantener igual */
+  gap: calc(var(--space-4) * 2);
+  width: max-content;
+  flex: none; /* dentro de un contenedor flex no se encoge: sería medir mal */
+}
+
+.text-marquee__track--animate {
+  /* 1 vuelta por vez, no `infinite` — el reinicio con pausa lo maneja JS
+     (ver TextMarquee.tsx), un % fijo en @keyframes no da "1s" parejo para
+     textos de largo distinto. */
+  animation: text-marquee-scroll var(--marquee-duration, 8s) linear 1;
+}
+
+.text-marquee__text {
+  white-space: nowrap;
+}
+
+@keyframes text-marquee-scroll {
+  to {
+    transform: translateX(calc(-1 * var(--marquee-distance, 0px)));
+  }
+}

@@ -36,6 +36,11 @@ export type {
 export { default as SwipeRow } from './components/SwipeRow/SwipeRow';
 export { default as Tabs } from './components/Tabs/Tabs';
 export type { TabItem, TabsProps } from './components/Tabs/Tabs.types';
+export { default as TextMarquee } from './components/TextMarquee/TextMarquee';
+export {
+  createMarqueeGroup,
+  type MarqueeGroup,
+} from './components/TextMarquee/TextMarquee.hooks';
 export { default as Toast } from './components/Toast/Toast';
 export {
   hideToast,
