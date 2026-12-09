@@ -95,9 +95,6 @@
 .bsheet--fullscreen.bsheet--edge {
   height: 100vh;
   max-height: 100vh;
-  border-top-left-radius: 0;
-  border-top-right-radius: 0;
-  border-top: 0;
 }
 .bsheet--fullscreen.bsheet--edge .bsheet__handle {
   padding-top: calc(env(safe-area-inset-top, 0px) + var(--space-2));
