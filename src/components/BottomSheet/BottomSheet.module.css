@@ -202,6 +202,11 @@
 }
 
 .bsheet__body {
+  /* TODO(0.12.0, incompatible): que el body NO traiga padding lateral por
+     defecto (hoy `bleed` lo quita). Cada sección pondría el suyo, como en el
+     reproductor de musica; así nada se recorta a media pantalla por un padding
+     general. Antes de cambiarlo, revisar los sheets de cada app que usa ui
+     (finanzas, hogar, media, musica…): los formularios dependen de este padding. */
   flex: 1;
   min-height: 0;
   overflow-y: auto;
