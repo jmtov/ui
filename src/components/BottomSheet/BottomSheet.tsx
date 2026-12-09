@@ -123,6 +123,10 @@ export default function BottomSheet(props: {
   icon?: JSX.Element;
   headerRight?: JSX.Element;
   fullScreen?: boolean;
+  // con `fullScreen`: llega hasta el borde de arriba de la pantalla (sin el
+  // margen que deja ver lo de atrás) y el handle baja del área segura, como el
+  // reproductor de Apple Music. Sin `fullScreen` no hace nada.
+  edgeToEdge?: boolean;
   // el cuerpo sin margen lateral: cada sección del contenido pone el suyo, así
   // lo que va de orilla a orilla (una fila que se desliza) no se ve cortado
   bleed?: boolean;
@@ -141,6 +145,7 @@ export default function BottomSheet(props: {
   const subtitle = retainWhileOpen(isOpen, () => props.subtitle);
   const fullScreen = retainWhileOpen(isOpen, () => props.fullScreen);
   const bleed = retainWhileOpen(isOpen, () => props.bleed);
+  const edgeToEdge = retainWhileOpen(isOpen, () => props.edgeToEdge);
   const icon = retainWhileOpen(
     isOpen,
     children(() => props.icon),
@@ -330,6 +335,7 @@ export default function BottomSheet(props: {
           [styles['bsheet--dragging']]: drag.dragging(),
           [styles['bsheet--fullscreen']]: fullScreen(),
           [styles['bsheet--bleed']]: bleed(),
+          [styles['bsheet--edge']]: edgeToEdge(),
         }}
         style={
           drag.dragging()

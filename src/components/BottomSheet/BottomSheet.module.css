@@ -90,6 +90,19 @@
   max-height: calc(100vh - env(safe-area-inset-top, 0px) - 2rem);
 }
 
+/* `fullScreen` + `edgeToEdge`: hasta arriba del todo. El handle baja del área
+   segura (isla/notch) en vez de dejarle ese espacio a un margen vacío. */
+.bsheet--fullscreen.bsheet--edge {
+  height: 100vh;
+  max-height: 100vh;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+  border-top: 0;
+}
+.bsheet--fullscreen.bsheet--edge .bsheet__handle {
+  padding-top: calc(env(safe-area-inset-top, 0px) + var(--space-2));
+}
+
 .bsheet-root[data-state="open"] > .bsheet {
   /* `none`, no `translateY(0)` — cualquier transform, aunque sea un
      no-op visual, crea containing block para los `position: fixed`
