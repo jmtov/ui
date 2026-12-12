@@ -58,10 +58,13 @@ export default function GridItem(props: {
             }}
           />
         </Show>
-        <p class={styles.item__name}>{props.title}</p>
-        <Show when={props.subtitle}>
-          <p class={styles.item__subtitle}>{props.subtitle}</p>
-        </Show>
+        {/* título y subtítulo van pegados; la portada, a `gap` */}
+        <div class={styles.item__texts}>
+          <p class={styles.item__name}>{props.title}</p>
+          <Show when={props.subtitle}>
+            <p class={styles.item__subtitle}>{props.subtitle}</p>
+          </Show>
+        </div>
       </button>
       <Show when={props.actions}>
         {/* data-swipe-ignore: mismo motivo que ListRow.trailing. */}

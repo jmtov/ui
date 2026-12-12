@@ -6,7 +6,10 @@
     display: block;
     width: var(--skeleton-w, 100%);
     height: var(--skeleton-h, var(--font-size-md));
-    border-radius: var(--skeleton-r, var(--space-1));
+    border-radius: var(
+      --skeleton-r,
+      min(var(--radius-surface), var(--space-1))
+    );
     background: var(--surface-inset);
     animation: pulse 1.2s ease-in-out infinite;
   }

@@ -1,13 +1,6 @@
 import UserIcon from 'lucide-solid/icons/user';
 import { createSignal, type JSX } from 'solid-js';
-import {
-  CheckRow,
-  Group,
-  type SelectItem,
-  SelectRow,
-  TextAreaRow,
-  useOverlay,
-} from '../../src';
+import { Group, type SelectItem, SelectRow, useOverlay } from '../../src';
 import { logLine } from '../log';
 
 const PEOPLE: SelectItem[] = [
@@ -45,12 +38,6 @@ const TOPIC_GROUPS = [
   { id: 'ocio', title: 'Ocio' },
 ];
 
-const LONG_TEXT =
-  'Este es un texto de varias líneas para probar que la fila crece con el contenido: ' +
-  'sin tirador, sin tope de alto y con la etiqueta alineada con la primera línea. ' +
-  'Se escribe a la derecha, como los demás campos, y el alto se ajusta al seguir escribiendo. ' +
-  'Un último párrafo para asegurar que pasa de cuatro líneas en un celular.';
-
 function Scenario(props: {
   title: string;
   note: string;
@@ -78,7 +65,7 @@ function Selects() {
 
   return (
     <Scenario
-      title="1. Selectores"
+      title="SelectRow y su hoja"
       note="Única, múltiple, con grupos y buscador, con agregar y editar o borrar, con error y vacía. Cada cambio queda en la bitácora."
     >
       <Group title="Única" hint="Con tap, elegir cierra la hoja.">
@@ -217,78 +204,10 @@ function Selects() {
   );
 }
 
-function TextAreas() {
-  const [empty, setEmpty] = createSignal('');
-  const [long, setLong] = createSignal(LONG_TEXT);
-  const [errored, setErrored] = createSignal('');
-  return (
-    <Scenario
-      title="2. Texto de varias líneas"
-      note="Alto según el contenido; el error va debajo de la fila."
-    >
-      <Group title="Notas">
-        <TextAreaRow
-          label="Vacía"
-          value={empty()}
-          placeholder="Escribe algo"
-          onInput={setEmpty}
-        />
-        <TextAreaRow label="Larga" value={long()} onInput={setLong} />
-        <TextAreaRow
-          label="Descripción"
-          value={errored()}
-          onInput={setErrored}
-          error={errored().trim() ? undefined : 'Falta la descripción'}
-        />
-      </Group>
-    </Scenario>
-  );
-}
-
-function Checks() {
-  const [marked, setMarked] = createSignal(true);
-  const [unmarked, setUnmarked] = createSignal(false);
-  const [errored, setErrored] = createSignal(false);
-  return (
-    <Scenario
-      title="3. Casillas"
-      note="La casilla va a la derecha de la fila. Con error, el mensaje va debajo."
-    >
-      <Group title="Opciones">
-        <CheckRow
-          label="Marcada"
-          checked={marked()}
-          onChange={(value) => {
-            setMarked(value);
-            logLine(`Marcada → ${value}`);
-          }}
-        />
-        <CheckRow
-          label="Sin marcar"
-          checked={unmarked()}
-          onChange={(value) => {
-            setUnmarked(value);
-            logLine(`Sin marcar → ${value}`);
-          }}
-        />
-        <CheckRow label="Deshabilitada" checked disabled onChange={() => {}} />
-        <CheckRow
-          label="Acepto los términos"
-          checked={errored()}
-          error={errored() ? undefined : 'Hay que aceptarlos para seguir'}
-          onChange={setErrored}
-        />
-      </Group>
-    </Scenario>
-  );
-}
-
 export default function SelectsPage() {
   return (
     <div class="pg__long">
       <Selects />
-      <TextAreas />
-      <Checks />
     </div>
   );
 }

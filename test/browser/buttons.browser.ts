@@ -119,9 +119,6 @@ test('Button keepFocus no le quita el foco al campo', async () => {
 });
 
 test('Button sm solo con ícono mide al menos 34 px de lado', async () => {
-  await page.evaluate(() =>
-    document.documentElement.style.setProperty('--text-scale', '1'),
-  );
   const box = await caja(page.getByRole('button', { name: 'Buscar' }));
   expect(box.width).toBeGreaterThanOrEqual(34);
   expect(box.height).toBeGreaterThanOrEqual(34);

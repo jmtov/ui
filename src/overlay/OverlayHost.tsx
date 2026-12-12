@@ -23,7 +23,8 @@ export default function OverlayHost(props: { layers: Accessor<Layer[]> }) {
   const region = useContext(SnackbarRegionContext);
 
   function handleKeyDown(event: KeyboardEvent) {
-    if (event.key !== 'Escape') return;
+    // una hoja no modal ya lo atendió
+    if (event.key !== 'Escape' || event.defaultPrevented) return;
     // un snackbar no es modal: Esc no lo cierra
     const top = props
       .layers()

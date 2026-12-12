@@ -1,22 +1,24 @@
 import type { Component } from 'solid-js';
+import type { ChipGroupProps } from '../ChipGroup/ChipGroup.types';
 
-export interface ChipOption {
-  id: string;
-  name: string;
-  /** Ícono al inicio de la pastilla. */
-  icon?: Component;
-}
-
-export interface ChipsRowProps {
+export interface ChipsRowProps
+  extends Omit<
+    ChipGroupProps,
+    | 'id'
+    | 'aria-label'
+    | 'aria-labelledby'
+    | 'aria-describedby'
+    | 'aria-invalid'
+    | 'class'
+  > {
   label: string;
-  options: readonly ChipOption[];
-  /** Los ids elegidos (selección múltiple). */
-  value: readonly string[];
-  onChange: (ids: string[]) => void;
-  disabled?: boolean;
+  /** Ícono delante de la etiqueta. */
+  icon?: Component;
   /** Qué está mal; la fila lo dice debajo. */
   error?: string;
   /** Nota debajo de la fila; el error la reemplaza. */
   hint?: string;
-  class?: string;
+  /** Qué significa lo elegido; debajo del control, a la derecha. */
+  valueText?: string;
+  class?: string; // a la fila
 }

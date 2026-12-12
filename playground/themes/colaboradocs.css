@@ -1,7 +1,7 @@
 /* Tema «colaboradocs», copiado de colaboradocs/apps/web/src/index.css con los
-   nombres de la lib. Va sin capa, como el de una app; su reset, en
-   `@layer reset`. Trae su botón «físico», sin capa
-   como en la app: es lo que puede pisar a la lib. */
+   nombres de la lib. Va sin capa, como el de una app: es lo que puede pisar a la
+   lib. No estiliza elementos de HTML: cada regla apunta a una pieza por su
+   `data-part` (las clases de la lib cambian de nombre al compilar). */
 :root[data-pg-theme="colaboradocs"] {
   color-scheme: light;
   --bg: #fff;
@@ -30,33 +30,30 @@
 
   --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
-  --font-size-xs: 0.75rem;
-  --font-size-sm: 0.875rem;
-  --font-size-md: 1.0625rem;
-  --font-size-lg: 1.3125rem;
-  --font-size-xl: 1.75rem;
+  --font-size-base: 1.0625rem;
+  /* las proporciones de colaboradocs: 12, 14, 21 y 28px sobre 17 */
+  --font-size-xs: calc(var(--font-size-base) * 0.7059);
+  --font-size-sm: calc(var(--font-size-base) * 0.8235);
+  --font-size-lg: calc(var(--font-size-base) * 1.2353);
+  --font-size-xl: calc(var(--font-size-base) * 1.6471);
   --leading-tight: 1.1;
   --leading-normal: 1.4;
 
-  --space-5: 1.5rem;
-  --space-6: 2rem;
-  --space-7: 3rem;
+  --space-5: calc(1.5rem * var(--space-scale));
+  --space-6: calc(2rem * var(--space-scale));
+  --space-7: calc(3rem * var(--space-scale));
   --gutter: max(1rem, env(safe-area-inset-left, 0px))
     max(1rem, env(safe-area-inset-right, 0px));
-  --control-size: 2.75rem;
 
-  --radius-action: 0;
-  --radius-menu: 0;
-  --radius-surface: 0;
-  --radius-pill: 0;
+  --radius-action: 0rem;
+  --radius-menu: 0rem;
+  --radius-surface: 0rem;
+  --radius-pill: 0rem;
 
   --field-row-height: 2.75rem;
   --field-font-size: var(--font-size-md);
   --field-label-color: var(--muted);
-  --checkbox-color: var(--fg);
-  --icon-picker-color: var(--fg);
   --slider-row-thumb: var(--fg);
-  --checkbox-mark: var(--bg);
   --shadow-menu: 0 8px 28px rgb(0 0 0 / 22%);
   --shadow-sheet: 0 -10px 40px rgb(0 0 0 / 25%);
 
@@ -86,17 +83,6 @@
   stroke-width: 2;
 }
 
-@layer reset {
-  :root[data-pg-theme="colaboradocs"] :where(button, input, textarea) {
-    font: inherit;
-    color: inherit;
-  }
-
-  :root[data-pg-theme="colaboradocs"] :where(button) {
-    cursor: pointer;
-  }
-}
-
 /* el botón «físico», copiado de la app */
 @property --t {
   syntax: "<length>";
@@ -106,77 +92,126 @@
 
 :where(:root[data-pg-theme="colaboradocs"])
   :where(
-    button:not(:disabled):not([data-flat]):not([data-part="menu-item"]):not(
-      [data-part="field-row"]
-    ),
-    a[data-lift]
+    :is(
+      [data-part="button"],
+      [data-part="icon-button"],
+      [data-part="chip"],
+      [data-part="icon-picker-option"],
+      [data-lift]
+    ):not(:disabled):not([data-variant="ghost"])
   ) {
   --lift: 3px;
   --t: 0px;
   --s: max(var(--t), 0px);
-  --d: max(calc(var(--t) * -1), 0px);
-  --lift-color: var(--edge, var(--line));
+  --lift-color: var(--edge, var(--border));
   position: relative;
   transform: translate(var(--t), calc(var(--t) * -1));
-  clip-path: inset(
-    -8px -8px
-      calc(var(--t) * -1 - clamp(0px, calc((var(--t) + 0.5px) * 1000), 8px))
-      calc(var(--t) * -1 - clamp(0px, calc((var(--t) + 0.5px) * 1000), 8px))
+  /* Hundido, el recorte es la huella del botón, con su mismo redondeo; al ras o
+     levantado (--_free = 8px) se abre para dejar ver el canto, sin redondeo. */
+  --_free: clamp(0px, calc((var(--t) + 0.5px) * 1000), 8px);
+  --_round: max(
+    0px,
+    var(--lift-radius, var(--radius-action)) -
+    var(--_free) *
+    1000
   );
+  clip-path: inset(
+    calc(min(var(--t), 0px) - var(--_free))
+      calc(min(var(--t), 0px) - var(--_free)) calc(var(--t) * -1 - var(--_free))
+      calc(var(--t) * -1 - var(--_free)) round var(--lift-start, var(--_round))
+      var(--lift-end, var(--_round)) var(--lift-end, var(--_round))
+      var(--lift-start, var(--_round))
+  );
+}
+
+/* El canto va del color del borde de cada pieza en cada estado. */
+:where(:root[data-pg-theme="colaboradocs"]) [data-part="button"] {
+  --lift-color: var(--edge, var(--button-tone, var(--border)));
 }
 
 :where(:root[data-pg-theme="colaboradocs"])
   :where(
-    button:not(:disabled):not([data-flat]):not([data-part="menu-item"]):not(
-      [data-part="field-row"]
-    ),
-    a[data-lift]
-  )::after {
+    [data-part="button"],
+    [data-part="chip"],
+    [data-part="icon-button"],
+    [data-part="icon-picker-option"]
+  )[aria-pressed="true"] {
+  --lift-color: var(--edge, var(--button-tone, var(--fg)));
+}
+
+/* los que no redondean como el resto */
+:where(:root[data-pg-theme="colaboradocs"]) [data-part="icon-picker-option"] {
+  --lift-radius: var(
+    --icon-picker-radius,
+    min(var(--radius-action), var(--space-3))
+  );
+}
+
+/* pegados: solo los extremos redondean */
+:where(:root[data-pg-theme="colaboradocs"])
+  [data-part="segmented-options"]
+  > [data-part="chip"]:not(:first-child) {
+  --lift-start: 0px;
+}
+
+:where(:root[data-pg-theme="colaboradocs"])
+  [data-part="segmented-options"]
+  > [data-part="chip"]:not(:last-child) {
+  --lift-end: 0px;
+}
+
+/* El relieve: una sombra dura hacia abajo a la izquierda (o arriba a la derecha
+   al hundirse, con --t negativo). En capas, para que sea un canto macizo, y con
+   `box-shadow`, que sigue el redondeo del botón. */
+:where(:root[data-pg-theme="colaboradocs"])
+:where(
+  :is(
+    [data-part="button"],
+    [data-part="icon-button"],
+    [data-part="chip"],
+    [data-part="icon-picker-option"],
+    [data-lift]
+  ):not(:disabled):not([data-variant="ghost"])
+)::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow:
+    calc(var(--t) / -3) calc(var(--t) / 3) 0 var(--lift-color, var(--line)),
+    calc(var(--t) * -2 / 3) calc(var(--t) * 2 / 3) 0
+    var(--lift-color, var(--line)),
+    calc(var(--t) * -1) var(--t) 0 var(--lift-color, var(--line));
+}
+
+/* cubre el canto, para que al levantarse no se pierda el cursor */
+:where(:root[data-pg-theme="colaboradocs"])
+:where(
+  :is(
+    [data-part="button"],
+    [data-part="icon-button"],
+    [data-part="chip"],
+    [data-part="icon-picker-option"],
+    [data-lift]
+  ):not(:disabled):not([data-variant="ghost"])
+)::after {
   content: "";
   position: absolute;
   inset: -1px -1px calc(-1px - var(--s)) calc(-1px - var(--s));
   pointer-events: none;
-  background: var(--lift-color, var(--line));
-  clip-path: polygon(
-    0 var(--s),
-    var(--s) 0,
-    var(--s) calc(100% - var(--s)),
-    100% calc(100% - var(--s)),
-    calc(100% - var(--s)) 100%,
-    0 100%
-  );
-}
-
-:where(:root[data-pg-theme="colaboradocs"])
-  :where(
-    button:not(:disabled):not([data-flat]):not([data-part="menu-item"]):not(
-      [data-part="field-row"]
-    ),
-    a[data-lift]
-  )::before {
-  content: "";
-  position: absolute;
-  inset: calc(-1px - var(--d)) calc(-1px - var(--d)) calc(var(--d) - 1px)
-    calc(var(--d) - 1px);
-  pointer-events: none;
-  background: var(--lift-color, var(--line));
-  clip-path: polygon(
-    0 0,
-    100% 0,
-    100% 100%,
-    calc(100% - var(--d)) 100%,
-    calc(100% - var(--d)) var(--d),
-    0 var(--d)
-  );
 }
 
 @media (prefers-reduced-motion: no-preference) {
   :where(:root[data-pg-theme="colaboradocs"])
     :where(
-      button:not(:disabled):not([data-flat]):not([data-part="menu-item"]):not(
-        [data-part="field-row"]
-      ),
-      a[data-lift]
+      :is(
+        [data-part="button"],
+        [data-part="icon-button"],
+        [data-part="chip"],
+        [data-part="icon-picker-option"],
+        [data-lift]
+      ):not(:disabled):not([data-variant="ghost"])
     ) {
     transition: --t 120ms ease-out;
   }
@@ -185,30 +220,39 @@
 @media (hover: hover) {
   :where(:root[data-pg-theme="colaboradocs"])
     :where(
-      button:not(:disabled):not([data-flat]):not([data-part="menu-item"]):not(
-        [data-part="field-row"]
-      ),
-      a[data-lift]
+      :is(
+        [data-part="button"],
+        [data-part="icon-button"],
+        [data-part="chip"],
+        [data-part="icon-picker-option"],
+        [data-lift]
+      ):not(:disabled):not([data-variant="ghost"])
     ):hover {
     --t: var(--lift);
   }
 
   :where(:root[data-pg-theme="colaboradocs"])
     :where(
-      button:not(:disabled):not([data-flat]):not([data-part="menu-item"]):not(
-        [data-part="field-row"]
-      ),
-      a[data-lift]
+      :is(
+        [data-part="button"],
+        [data-part="icon-button"],
+        [data-part="chip"],
+        [data-part="icon-picker-option"],
+        [data-lift]
+      ):not(:disabled):not([data-variant="ghost"])
     ):hover::after {
     pointer-events: auto;
   }
 
   :where(:root[data-pg-theme="colaboradocs"])
     :where(
-      button:not(:disabled):not([data-flat]):not([data-part="menu-item"]):not(
-        [data-part="field-row"]
-      ),
-      a[data-lift]
+      :is(
+        [data-part="button"],
+        [data-part="icon-button"],
+        [data-part="chip"],
+        [data-part="icon-picker-option"],
+        [data-lift]
+      ):not(:disabled):not([data-variant="ghost"])
     ):active {
     --t: calc(var(--lift) * -1);
   }
@@ -216,10 +260,13 @@
 
 :where(:root[data-pg-theme="colaboradocs"])
   :where(
-    button:not(:disabled):not([data-flat]):not([data-part="menu-item"]):not(
-      [data-part="field-row"]
-    ),
-    a[data-lift]
+    :is(
+      [data-part="button"],
+      [data-part="icon-button"],
+      [data-part="chip"],
+      [data-part="icon-picker-option"],
+      [data-lift]
+    ):not(:disabled):not([data-variant="ghost"])
   )[aria-pressed="true"] {
   --t: calc(var(--lift) * -1);
 }
@@ -323,25 +370,25 @@
   color: var(--danger);
 }
 
-/* SegmentedControl, como `ThemeSwitch` de colaboradocs: la elegida va invertida
+/* SegmentedRow, como `ThemeSwitch` de colaboradocs: la elegida va invertida
    (la lib ya pega las opciones). */
 :where(:root[data-pg-theme="colaboradocs"])
   [data-part="segmented-options"]
-  > button {
+  > [data-part="chip"] {
   border-color: var(--line);
   color: var(--fg);
 }
 
 :where(:root[data-pg-theme="colaboradocs"])
   [data-part="segmented-options"]
-  > button:hover {
+  > [data-part="chip"]:hover {
   z-index: 1;
   background: color-mix(in srgb, var(--fg) 5%, var(--bg));
 }
 
 :where(:root[data-pg-theme="colaboradocs"])
   [data-part="segmented-options"]
-  > button[aria-pressed="true"] {
+  > [data-part="chip"][aria-pressed="true"] {
   z-index: 1;
   --lift-color: color-mix(in srgb, var(--fg) 70%, var(--bg));
   border-color: var(--lift-color);

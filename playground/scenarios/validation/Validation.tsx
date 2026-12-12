@@ -1,17 +1,24 @@
 // Un solo formulario con cada tipo de campo, todos obligatorios, para ver cada
 // variante vacía, con error y llena. Cada grupo y varios campos traen su nota.
+
+import BookOpen from 'lucide-solid/icons/book-open';
+import Calendar from 'lucide-solid/icons/calendar';
+import Clock from 'lucide-solid/icons/clock';
+import Repeat from 'lucide-solid/icons/repeat';
+import Tag from 'lucide-solid/icons/tag';
+import User from 'lucide-solid/icons/user';
 import {
   Button,
   CheckRow,
   ChipsRow,
-  ColorPicker,
+  ColorRow,
   FieldInput,
   FieldRow,
-  FilePicker,
+  FileRow,
   Group,
-  IconPicker,
+  IconRow,
   PickerRow,
-  SegmentedControl,
+  SegmentedRow,
   SelectRow,
   SliderRow,
   SwitchRow,
@@ -30,6 +37,7 @@ import {
   TOPIC_GROUPS,
   TOPICS,
 } from './validation.options';
+import { countText, dateText } from './validation.utils';
 
 export default function Validation() {
   const { values, setValues, errorOf, submit, load, reset } =
@@ -112,22 +120,26 @@ export default function Validation() {
       <Group title="Cuándo" hint="Fecha y hora del primer aviso.">
         <PickerRow
           label="Fecha"
+          icon={Calendar}
           type="date"
           text={values.date || 'Elegir…'}
           value={values.date}
+          valueText={dateText(values.date)}
           onInput={(date) => setValues('date', date)}
           error={errorOf('date')}
         />
         <PickerRow
           label="Hora"
+          icon={Clock}
           type="time"
           text={values.time || 'Elegir…'}
           value={values.time}
           onInput={(time) => setValues('time', time)}
           error={errorOf('time')}
         />
-        <SegmentedControl
+        <SegmentedRow
           label="Periodo"
+          icon={Repeat}
           hint="Se repite cada periodo"
           options={PERIODS}
           value={values.period}
@@ -138,6 +150,7 @@ export default function Validation() {
       <Group title="Elegir" hint="Cada una abre su hoja.">
         <SelectRow
           label="Persona"
+          icon={User}
           items={PEOPLE}
           selection="single"
           placeholder="Nadie"
@@ -148,6 +161,7 @@ export default function Validation() {
         />
         <SelectRow
           label="Etiquetas"
+          icon={Tag}
           items={TAGS}
           selection="multiple"
           placeholder="Ninguna"
@@ -158,6 +172,7 @@ export default function Validation() {
         />
         <SelectRow
           label="Tema"
+          icon={BookOpen}
           items={TOPICS}
           groups={TOPIC_GROUPS}
           selection="single"
@@ -168,14 +183,14 @@ export default function Validation() {
         />
       </Group>
       <Group title="Apariencia" hint="Se ven en la tarjeta del elemento.">
-        <ColorPicker
+        <ColorRow
           label="Color"
           options={COLORS}
           value={values.color}
           onChange={(color) => setValues('color', color)}
           error={errorOf('color')}
         />
-        <IconPicker
+        <IconRow
           label="Ícono"
           options={ICONS}
           value={values.icon}
@@ -189,14 +204,13 @@ export default function Validation() {
           max={10}
           step={1}
           value={values.level}
-          format={(n) => `Nivel ${n}`}
           ends={['Nada', 'Mucho']}
           onChange={(level) => setValues('level', level)}
           error={errorOf('level')}
         />
       </Group>
       <Group title="Archivos y opciones">
-        <FilePicker
+        <FileRow
           label="Archivo"
           accept=".docx,.md,.json"
           zoneHint="Hasta 5 MB"
@@ -212,6 +226,7 @@ export default function Validation() {
           hint="Elige todos los que apliquen"
           options={INTERESTS}
           value={values.interests}
+          valueText={countText(values.interests.length, INTERESTS.length)}
           onChange={(interests) => setValues('interests', interests)}
           error={errorOf('interests')}
         />

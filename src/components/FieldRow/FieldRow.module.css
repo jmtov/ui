@@ -17,7 +17,8 @@
     gap: var(--space-4);
     min-height: var(--row-height);
     margin: 0;
-    padding: var(--row-pad) var(--space-4);
+    padding: var(--_pad-top, var(--row-pad)) var(--_pad-end, var(--space-4))
+      var(--_pad-bottom, var(--row-pad)) var(--space-4);
     border: none;
     background: var(--surface);
     font-size: var(--field-font-size, var(--font-size-sm));
@@ -42,8 +43,56 @@
 
   .label {
     flex: none;
+    white-space: nowrap;
     min-width: var(--field-label-width, 4rem);
     color: var(--field-label-color, inherit);
+  }
+
+  /* del alto de un renglón, así la etiqueta no crece */
+  .icon {
+    display: inline-flex;
+    align-items: center;
+    width: var(--field-icon-size, 1.125rem);
+    height: 1lh;
+    margin-inline-end: var(--space-3);
+    vertical-align: top;
+    color: var(--field-icon-color, var(--muted));
+  }
+
+  .icon > svg {
+    width: var(--field-icon-size, 1.125rem);
+    height: var(--field-icon-size, 1.125rem);
+  }
+
+  /* qué fila falla: junto a la etiqueta, del alto de un renglón */
+  .alert {
+    display: inline-flex;
+    align-items: center;
+    height: 1lh;
+    margin-inline-start: var(--space-2);
+    vertical-align: top;
+    color: var(--danger);
+    transition: opacity var(--duration-medium) var(--ease);
+  }
+
+  @starting-style {
+    .alert {
+      opacity: 0;
+    }
+  }
+
+  .alert > svg {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+
+  /* la nota y el error arrancan donde el texto de la etiqueta */
+  .row--icon .error__text,
+  .row--icon .hint__text {
+    margin-inline-start: calc(
+      var(--field-icon-size, 1.125rem) +
+      var(--space-3)
+    );
   }
 
   /* con error o nota, la fila pasa a dos líneas; el mensaje ocupa todo el ancho */
@@ -52,17 +101,26 @@
     row-gap: var(--space-1);
   }
 
-  /* Un puntal sin ancho da a la primera línea el alto de la fila, así todo se
-     centra igual que sin error. El margen anula el gap que le seguiría. */
-  .row--lines::before {
-    content: "";
-    height: var(--row-line);
-    margin-inline-end: calc(-1 * var(--space-4));
+  /* la primera línea mide lo que la fila sin mensaje, así todo se centra igual
+     que sin error */
+  .row--lines > .label {
+    min-height: var(--row-line);
+    align-content: center;
+  }
+
+  /* dos columnas: el valor ocupa lo que necesita, hasta la mitad; la nota o el
+     error, el resto. Los dos parten de renglón si no caben */
+  .footer {
+    flex: 0 0 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) fit-content(50%);
+    align-items: start;
+    min-width: 0;
   }
 
   /* El mensaje se despliega: la altura pasa de 0 a la suya sin saltos. */
-  .row > .error {
-    flex: 0 0 100%;
+  .footer > .slot {
+    min-width: 0;
     display: grid;
     grid-template-rows: 0fr;
     opacity: 0;
@@ -72,7 +130,7 @@
       opacity var(--duration-medium) var(--ease);
   }
 
-  .row > .error[data-open] {
+  .footer > .slot[data-open] {
     grid-template-rows: 1fr;
     /* para acercarlo o alejarlo de la línea */
     margin-block-start: var(--field-helper-offset, 0px);
@@ -81,31 +139,49 @@
 
   /* la primera vez entra desde cerrado */
   @starting-style {
-    .row > .error[data-open] {
+    .footer > .slot[data-open] {
       grid-template-rows: 0fr;
       opacity: 0;
     }
   }
 
-  .error__clip {
+  .slot__clip {
     min-height: 0;
     overflow: hidden;
   }
 
+  /* qué significa lo elegido: bajo el control, a la derecha */
+  /* en su columna aunque no haya mensaje; el aire va acá y no como `gap`, para
+     que sin valor no quede un hueco */
+  .footer > .value {
+    grid-column: 2;
+  }
+
+  .value__text {
+    display: block;
+    color: var(--muted);
+    font-size: var(--field-error-font-size, var(--font-size-xs));
+    padding-inline-start: var(--space-3);
+    text-align: end;
+    text-wrap: balance;
+    /* un nombre de archivo largo no tiene dónde partir */
+    overflow-wrap: anywhere;
+  }
+
   /* el margen lateral ya lo pone la fila */
-  .error .error__text,
-  .error .hint__text {
+  .slot .error__text,
+  .slot .hint__text {
     padding-inline: 0;
     padding-block: 0 var(--field-helper-padding, 0px);
   }
 
   /* la nota va con el mismo tamaño que el error (gana al de HelperText) */
-  .error .hint__text {
+  .slot .hint__text {
     font-size: var(--field-error-font-size, var(--font-size-xs));
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .row > .error {
+    .footer > .slot {
       transition: none;
     }
   }
@@ -123,8 +199,40 @@
     min-width: 0;
   }
 
-  .row--stacked::before {
-    content: none;
+  .row--stacked.row--lines > .label {
+    min-height: 0;
+  }
+
+  /* El control se desplaza y llega al borde derecho: ese lado no lleva relleno,
+     lo pone el propio control por dentro. El que le deja al foco arriba, abajo y
+     a la izquierda se descuenta del de la fila. */
+  .row--bleed {
+    --_pad-end: 0px;
+    --_pad-top: calc(var(--row-pad) - var(--space-1));
+    --_pad-bottom: calc(var(--row-pad) - var(--space-1));
+    column-gap: calc(var(--space-4) - var(--space-1));
+  }
+
+  /* abajo queda el mensaje, no el control */
+  .row--bleed.row--lines {
+    --_pad-bottom: var(--row-pad);
+    row-gap: 0;
+  }
+
+  .row--bleed > .footer {
+    padding-inline-end: var(--space-4);
+  }
+
+  .row--bleed > :not(.label, .legend, .footer) {
+    flex: 1 1 0;
+    min-width: 0;
+    padding-inline-end: var(--space-4);
+    scroll-padding-inline: var(--space-4);
+  }
+
+  /* a la derecha; con `justify-content` el desborde recortaría el principio */
+  .row--bleed > :not(.label, .legend, .footer) > :first-child {
+    margin-inline-start: auto;
   }
 
   /* solo para lectores de pantalla en la variante fieldset */

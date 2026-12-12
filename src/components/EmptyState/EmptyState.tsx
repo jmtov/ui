@@ -12,8 +12,6 @@ export default function EmptyState(props: EmptyStateProps) {
       class={`${styles.root} ${props.class ?? ''}`}
       classList={{
         [styles.compact]: !!props.compact,
-        [styles['no-icon']]: !props.icon,
-        [styles['no-description']]: !props.description,
       }}
       data-part="empty-state"
       data-compact={props.compact ? '' : undefined}
@@ -26,26 +24,31 @@ export default function EmptyState(props: EmptyStateProps) {
           </span>
         )}
       </Show>
-      <Dynamic component={props.compact ? 'p' : 'h2'} class={styles.title}>
-        {props.title}
-      </Dynamic>
-      <Show when={props.description}>
-        <p class={styles.description}>{props.description}</p>
-      </Show>
-      <Show when={props.action}>
-        {(action) => (
-          <Button
-            class={styles.action}
-            variant="outline"
-            size={props.compact ? 'sm' : 'md'}
-            icon={action().icon}
-            href={action().href}
-            onClick={action().onClick}
-          >
-            {action().label}
-          </Button>
-        )}
-      </Show>
+      {/* en compacto, texto y acción van juntos para que ella pueda bajar */}
+      <div class={styles.body}>
+        <div class={styles.text}>
+          <Dynamic component={props.compact ? 'p' : 'h2'} class={styles.title}>
+            {props.title}
+          </Dynamic>
+          <Show when={props.description}>
+            <p class={styles.description}>{props.description}</p>
+          </Show>
+        </div>
+        <Show when={props.action}>
+          {(action) => (
+            <Button
+              class={styles.action}
+              variant="outline"
+              size={props.compact ? 'sm' : 'md'}
+              icon={action().icon}
+              href={action().href}
+              onClick={action().onClick}
+            >
+              {action().label}
+            </Button>
+          )}
+        </Show>
+      </div>
     </div>
   );
 }

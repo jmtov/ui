@@ -1,16 +1,15 @@
-import type { JSX } from 'solid-js';
+import type { Component } from 'solid-js';
+import type { SwitchProps } from '../Switch/Switch.types';
 
-export interface SwitchRowProps
-  extends Omit<
-    JSX.InputHTMLAttributes<HTMLInputElement>,
-    'type' | 'checked' | 'onChange' | 'class' | 'role'
-  > {
+export interface SwitchRowProps extends Omit<SwitchProps, 'class'> {
   label: string;
-  checked: boolean;
-  onChange: (checked: boolean) => void;
+  /** Ícono delante de la etiqueta. */
+  icon?: Component;
   /** Qué está mal; la fila lo dice debajo y el interruptor queda aria-invalid. */
   error?: string;
   /** Nota debajo de la fila; el error la reemplaza. */
   hint?: string;
+  /** Qué significa lo elegido; debajo del control, a la derecha. */
+  valueText?: string;
   class?: string; // a la fila
 }

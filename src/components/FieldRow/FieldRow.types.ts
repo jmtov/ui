@@ -1,4 +1,4 @@
-import type { JSX } from 'solid-js';
+import type { Component, JSX } from 'solid-js';
 
 // 'div' cuando la fila tiene varios controles, cada uno con su propio label;
 // 'button' cuando la fila entera es una acción (con onClick)
@@ -6,12 +6,19 @@ export type FieldRowAs = 'label' | 'fieldset' | 'div' | 'button';
 
 interface FieldRowBase {
   label: string;
+  /** Ícono delante de la etiqueta. */
+  icon?: Component;
   // mensaje de error: debajo de la fila, a todo el ancho
   error?: string;
   // nota debajo de la fila, a todo el ancho; el error la reemplaza mientras hay
   hint?: string;
+  // qué significa lo elegido (la fecha escrita, cuántos van); debajo del control,
+  // a la derecha. Convive con la nota y el error
+  valueText?: string;
   // la etiqueta arriba y el control debajo, a todo el ancho (varios controles)
   stacked?: boolean;
+  /** El control se desplaza en horizontal y llega hasta el borde derecho. */
+  bleed?: boolean;
   class?: string; // a la raíz
   // clase extra para la etiqueta
   labelClass?: string;

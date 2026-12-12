@@ -1,0 +1,26 @@
+@layer reset, ui;
+@layer ui.tokens, ui.theme, ui.components;
+
+@layer ui.components {
+  .value {
+    display: grid;
+    align-items: center;
+    justify-items: end;
+    font-size: var(--font-size-md);
+  }
+
+  .value > * {
+    grid-area: 1 / 1;
+    white-space: nowrap;
+  }
+
+  /* encima del texto, invisible: recibe el toque. 16px: con menos, iOS hace zoom */
+  .input {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    opacity: 0;
+    font-size: var(--font-size-md);
+    cursor: pointer;
+  }
+}

@@ -7,11 +7,17 @@ import styles from './Checkbox.module.css';
 import type { CheckboxProps } from './Checkbox.types';
 
 export default function Checkbox(props: CheckboxProps) {
-  const [local, native] = splitProps(props, ['checked', 'onChange', 'class']);
+  const [local, native] = splitProps(props, [
+    'checked',
+    'onChange',
+    'tone',
+    'class',
+  ]);
 
   return (
     <span
       data-part="checkbox"
+      data-tone={local.tone ?? 'default'}
       class={[styles.box, local.class].filter(Boolean).join(' ')}
     >
       <input

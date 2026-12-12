@@ -289,7 +289,10 @@ test('la nota del grupo y el error son HelperText, con icono solo en el error', 
   expect(await nota.getAttribute('data-tone')).toBe('muted');
   expect(await error.getAttribute('data-tone')).toBe('danger');
   expect(await nota.locator('svg').count()).toBe(0);
-  expect(await error.locator('svg[aria-hidden=true]').count()).toBe(1);
+  expect(await error.locator('svg').count()).toBe(0);
+  expect(
+    await grupo.locator('[data-part=field-row-error-icon] svg').count(),
+  ).toBe(1);
   // la nota queda alineada con las etiquetas de las filas
   const etiqueta = await caja(
     grupo.locator('[data-part=field-row-label]').first(),

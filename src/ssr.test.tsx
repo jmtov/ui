@@ -10,40 +10,53 @@ import Button from './components/Button/Button';
 import Checkbox from './components/Checkbox/Checkbox';
 import CheckRow from './components/CheckRow/CheckRow';
 import Chip from './components/Chip/Chip';
+import ChipGroup from './components/ChipGroup/ChipGroup';
 import ChipsRow from './components/ChipsRow/ChipsRow';
+import Collapsible from './components/Collapsible/Collapsible';
 import ColorPicker from './components/ColorPicker/ColorPicker';
+import ColorRow from './components/ColorRow/ColorRow';
 import ConfirmDialog from './components/ConfirmDialog/ConfirmDialog';
 import EmptyState from './components/EmptyState/EmptyState';
 import FieldInput from './components/FieldInput/FieldInput';
 import FieldRow from './components/FieldRow/FieldRow';
-import FilePicker from './components/FilePicker/FilePicker';
+import FieldRowSlot from './components/FieldRow/FieldRowSlot';
+import FileInput from './components/FileInput/FileInput';
+import FileRow from './components/FileRow/FileRow';
 import GridItem from './components/GridItem/GridItem';
 import Group from './components/Group/Group';
 import HelperText from './components/HelperText/HelperText';
 import IconButton from './components/IconButton/IconButton';
 import IconPicker from './components/IconPicker/IconPicker';
+import IconRow from './components/IconRow/IconRow';
 import ItemGrid from './components/ItemGrid/ItemGrid';
 import ListRow from './components/ListRow/ListRow';
 import Menu from './components/Menu/Menu';
 import NavBar from './components/NavBar/NavBar';
+import PageTabs from './components/PageTabs/PageTabs';
+import PickerInput from './components/PickerInput/PickerInput';
 import PickerRow from './components/PickerRow/PickerRow';
 import Row from './components/Row/Row';
 import ScreenHeader from './components/ScreenHeader/ScreenHeader';
 import SearchInput from './components/SearchInput/SearchInput';
 import SectionTitle from './components/SectionTitle/SectionTitle';
 import SegmentedControl from './components/SegmentedControl/SegmentedControl';
+import SegmentedRow from './components/SegmentedRow/SegmentedRow';
 import SelectRow from './components/SelectRow/SelectRow';
 import SelectSheet from './components/SelectSheet/SelectSheet';
 import Sheet from './components/Sheet/Sheet';
 import GridItemSkeleton from './components/Skeletons/GridItem/GridItemSkeleton';
 import RowSkeleton from './components/Skeletons/Row/RowSkeleton';
 import Skeleton from './components/Skeletons/Skeleton/Skeleton';
+import Slider from './components/Slider/Slider';
 import SliderRow from './components/SliderRow/SliderRow';
 import Snackbar from './components/Snackbar/Snackbar';
 import StatusChip from './components/StatusChip/StatusChip';
 import SwipeRow from './components/SwipeRow/SwipeRow';
+import Switch from './components/Switch/Switch';
 import SwitchRow from './components/SwitchRow/SwitchRow';
+import TabContent from './components/TabContent/TabContent';
 import Tabs from './components/Tabs/Tabs';
+import TextArea from './components/TextArea/TextArea';
 import TextAreaRow from './components/TextAreaRow/TextAreaRow';
 import TextMarquee from './components/TextMarquee/TextMarquee';
 import TextRow from './components/TextRow/TextRow';
@@ -60,6 +73,7 @@ import FollowTopSheet from './topSheet/FollowTopSheet';
 
 const noop = () => {};
 const yes = () => true;
+const TONES = ['default', 'accent', 'success', 'warning', 'danger'] as const;
 
 const cases: Record<string, () => JSX.Element> = {
   Sheet: () => (
@@ -73,6 +87,7 @@ const cases: Record<string, () => JSX.Element> = {
       x
     </Group>
   ),
+  FieldRowSlot: () => <FieldRowSlot open>Texto</FieldRowSlot>,
   FieldRow: () => (
     <>
       <FieldRow label="Fila" error="Falta el monto">
@@ -81,12 +96,27 @@ const cases: Record<string, () => JSX.Element> = {
       <FieldRow label="Varios" as="div">
         x
       </FieldRow>
-      <FieldRow label="Con nota" hint="Formato" stacked>
+      <FieldRow
+        label="Con nota"
+        icon={() => <svg aria-hidden="true" />}
+        hint="Formato"
+        valueText="2 de 4"
+        stacked
+      >
         x
       </FieldRow>
     </>
   ),
   FieldInput: () => <FieldInput value="x" onInput={noop} class="extra" />,
+  PickerInput: () => (
+    <PickerInput
+      aria-label="Fecha"
+      text="4 mar"
+      type="date"
+      value="2026-03-04"
+      onInput={noop}
+    />
+  ),
   PickerRow: () => (
     <PickerRow
       label="Fecha"
@@ -128,10 +158,40 @@ const cases: Record<string, () => JSX.Element> = {
       />
     </OverlayProvider>
   ),
+  TextArea: () => <TextArea aria-label="Notas" value="Texto" onInput={noop} />,
   TextAreaRow: () => (
     <TextAreaRow label="Notas" value="Texto" onInput={noop} error="Falta" />
   ),
-  Checkbox: () => <Checkbox checked onChange={noop} aria-label="Activa" />,
+  Checkbox: () => (
+    <>
+      {TONES.map((tone) => (
+        <>
+          <Checkbox checked tone={tone} onChange={noop} aria-label="Activa" />
+          <Checkbox
+            checked={false}
+            tone={tone}
+            onChange={noop}
+            aria-label="Apagada"
+          />
+        </>
+      ))}
+    </>
+  ),
+  Switch: () => (
+    <>
+      {TONES.map((tone) => (
+        <>
+          <Switch checked tone={tone} onChange={noop} aria-label="Encendido" />
+          <Switch
+            checked={false}
+            tone={tone}
+            onChange={noop}
+            aria-label="Apagado"
+          />
+        </>
+      ))}
+    </>
+  ),
   SwitchRow: () => (
     <SwitchRow
       label="Avisos"
@@ -143,6 +203,14 @@ const cases: Record<string, () => JSX.Element> = {
   ),
   ColorPicker: () => (
     <ColorPicker
+      aria-label="Color"
+      options={[{ id: 'rojo', color: '#e5484d', name: 'Rojo' }]}
+      value="rojo"
+      onChange={noop}
+    />
+  ),
+  ColorRow: () => (
+    <ColorRow
       label="Color"
       options={[{ id: 'rojo', color: '#e5484d', name: 'Rojo' }]}
       value="rojo"
@@ -152,11 +220,28 @@ const cases: Record<string, () => JSX.Element> = {
   ),
   IconPicker: () => (
     <IconPicker
+      aria-label="Ícono"
+      options={[{ id: 'a', icon: () => 'x', name: 'A' }]}
+      value="a"
+      onChange={noop}
+      showNames
+    />
+  ),
+  IconRow: () => (
+    <IconRow
       label="Ícono"
       options={[{ id: 'a', icon: () => 'x', name: 'A' }]}
       value="a"
       onChange={noop}
       showNames
+    />
+  ),
+  Slider: () => (
+    <Slider
+      aria-label="Intensidad"
+      value={3}
+      onChange={noop}
+      ends={['Nada', 'Mucho']}
     />
   ),
   SliderRow: () => (
@@ -168,14 +253,31 @@ const cases: Record<string, () => JSX.Element> = {
       error="Elige un nivel"
     />
   ),
-  FilePicker: () => (
-    <FilePicker
+  FileInput: () => (
+    <FileInput
+      accept=".md"
+      file={{ name: 'nota.md', size: 2048 }}
+      onFile={noop}
+      zoneHint="Markdown"
+      aria-label="Archivo"
+    />
+  ),
+  FileRow: () => (
+    <FileRow
       label="Archivo"
       accept=".md"
       file={{ name: 'nota.md', size: 2048 }}
       onFile={noop}
       zoneHint="Markdown"
       hint="Nota"
+    />
+  ),
+  ChipGroup: () => (
+    <ChipGroup
+      aria-label="Temas"
+      options={[{ id: 'a', name: 'A', icon: () => 'x' }]}
+      value={['a']}
+      onChange={noop}
     />
   ),
   ChipsRow: () => (
@@ -192,6 +294,14 @@ const cases: Record<string, () => JSX.Element> = {
   ),
   SegmentedControl: () => (
     <SegmentedControl
+      aria-label="Vista"
+      options={[{ id: 'a', name: 'A' }]}
+      value="a"
+      onChange={noop}
+    />
+  ),
+  SegmentedRow: () => (
+    <SegmentedRow
       label="Vista"
       options={[{ id: 'a', name: 'A' }]}
       value="a"
@@ -199,6 +309,24 @@ const cases: Record<string, () => JSX.Element> = {
     />
   ),
   SectionTitle: () => <SectionTitle count={0}>Sección</SectionTitle>,
+  Collapsible: () => (
+    <Collapsible title="Fijados" note="(1)" noteAlways>
+      Contenido
+    </Collapsible>
+  ),
+  PageTabs: () => (
+    <PageTabs
+      label="Secciones"
+      tabs={[{ key: 'a', name: 'Una', count: 2 }]}
+      active="a"
+      onSelect={() => {}}
+    />
+  ),
+  TabContent: () => (
+    <TabContent current="a" order={['a']}>
+      {(shown) => <p>{shown()}</p>}
+    </TabContent>
+  ),
   Avatar: () => <Avatar name="Luz Espejo" />,
   EmptyState: () => (
     <EmptyState title="Nada" action={{ label: 'Crear', onClick: noop }} />

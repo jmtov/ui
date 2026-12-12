@@ -9,6 +9,7 @@ import { callFocus } from './TextRow.utils';
 export default function TextRow(props: TextRowProps) {
   const [local, rest] = splitProps(props, [
     'label',
+    'icon',
     'value',
     'onInput',
     'selectOnFocus',
@@ -16,6 +17,7 @@ export default function TextRow(props: TextRowProps) {
     'class',
     'error',
     'hint',
+    'valueText',
   ]);
 
   const selection = useSelectOnFocus(() => local.selectOnFocus);
@@ -23,9 +25,11 @@ export default function TextRow(props: TextRowProps) {
   return (
     <FieldRow
       label={local.label}
+      icon={local.icon}
       class={local.class}
       error={local.error}
       hint={local.hint}
+      valueText={local.valueText}
     >
       <FieldInput
         autocomplete="off"

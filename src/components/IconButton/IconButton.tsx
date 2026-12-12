@@ -42,6 +42,7 @@ export default function IconButton(props: IconButtonProps) {
       ref={setButton}
       type="button"
       data-part="icon-button"
+      data-variant={local.variant ?? 'ghost'}
       class={[
         styles['icon-btn'],
         styles[`icon-btn--${local.size ?? 'sm'}`],

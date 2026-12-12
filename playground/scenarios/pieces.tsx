@@ -1,18 +1,30 @@
 import CalendarPlus from 'lucide-solid/icons/calendar-plus';
+import Check from 'lucide-solid/icons/check';
 import FolderOpen from 'lucide-solid/icons/folder-open';
+import House from 'lucide-solid/icons/house';
 import Inbox from 'lucide-solid/icons/inbox';
 import ListMusic from 'lucide-solid/icons/list-music';
 import Plus from 'lucide-solid/icons/plus';
 import Receipt from 'lucide-solid/icons/receipt';
+import Trash from 'lucide-solid/icons/trash';
 import Users from 'lucide-solid/icons/users';
 import type { JSX } from 'solid-js';
 import {
   Avatar,
+  Button,
   EmptyState,
+  GridItem,
   GridItemSkeleton,
+  ItemGrid,
   RowSkeleton,
+  ScreenHeader,
   SectionTitle,
   Skeleton,
+  SnackbarOutlet,
+  showToast,
+  TextMarquee,
+  Toast,
+  useOverlay,
 } from '../../src';
 import { logLine } from '../log';
 
@@ -41,7 +53,7 @@ function Scenario(props: {
 function Avatares() {
   return (
     <Scenario
-      title="1. Avatar"
+      title="Avatar"
       note="Sin imagen, muestra las iniciales (la @ no cuenta). Con una imagen rota, cae a las iniciales."
     >
       <div class="pg__row">
@@ -67,8 +79,8 @@ function Vacios() {
   const onAction = () => logLine('EmptyState: acción tocada');
   return (
     <Scenario
-      title="2. EmptyState"
-      note="Normal: ícono, descripción y acción. Compacto: ícono y acción a los lados; sin ícono, la acción va a la derecha. Angosto (<640px): la acción baja."
+      title="EmptyState"
+      note="Normal: ícono, descripción y acción. Compacto: ícono y acción a los lados; sin ícono, la acción va a la derecha. Si no cabe al lado del texto, la acción baja."
     >
       <EmptyState
         icon={Inbox}
@@ -102,7 +114,7 @@ function Vacios() {
 function Titulos() {
   return (
     <Scenario
-      title="3. SectionTitle"
+      title="SectionTitle"
       note="Simple, con ícono y contador, con contador en 0, y como h3 (el nivel de la página lo decide quien lo usa)."
     >
       <SectionTitle>Simple</SectionTitle>
@@ -122,7 +134,7 @@ function Titulos() {
 function Huesos() {
   return (
     <Scenario
-      title="4. Skeleton"
+      title="Skeleton"
       note="Ancho, alto y radio por props (--skeleton-w/h/r). El style de quien lo usa gana sobre ellos."
     >
       <Skeleton width="100%" height="1rem" />
@@ -139,9 +151,103 @@ function Huesos() {
       </p>
       <strong>RowSkeleton</strong>
       <RowSkeleton itemCount={2} />
-      <strong>GridItemSkeleton</strong>
-      <GridItemSkeleton itemCount={3} aspectRatio="2 / 3" />
     </Scenario>
+  );
+}
+
+function Card(props: { title: string; children: JSX.Element }) {
+  return (
+    <div class="pg__card">
+      <strong>{props.title}</strong>
+      <div class="pg__row">{props.children}</div>
+    </div>
+  );
+}
+
+function Grilla() {
+  return (
+    <Card title="GridItem · GridItemSkeleton">
+      <div style={{ width: '100%' }}>
+        <GridItemSkeleton itemCount={3} aspectRatio="2 / 3" />
+        <ItemGrid>
+          <GridItem
+            title="Póster"
+            subtitle="2 / 3"
+            aspectRatio="2 / 3"
+            onClick={() => logLine('celda')}
+          />
+        </ItemGrid>
+      </div>
+    </Card>
+  );
+}
+
+function Avisos() {
+  const overlay = useOverlay();
+  return (
+    <>
+      <Card title="Snackbar">
+        <Button
+          onClick={() =>
+            overlay.snackbar({
+              icon: <House />,
+              message: 'Sin conexión',
+              detail: 'Lo que anotes se guarda en este dispositivo.',
+              action: {
+                label: 'Reintentar',
+                icon: <Check />,
+                onClick: () => logLine('snackbar: reintentar'),
+              },
+              onDismiss: () => logLine('snackbar: cerrado con la X'),
+            })
+          }
+        >
+          Abrir
+        </Button>
+        <Button
+          onClick={() =>
+            overlay.snackbar({
+              tone: 'danger',
+              icon: <Trash />,
+              message:
+                'Un mensaje largo que no cabe en el ancho del aviso y se desliza',
+              detail:
+                'Y un detalle largo que tampoco cabe y se desliza con el mismo ritmo',
+            })
+          }
+        >
+          Abrir largo
+        </Button>
+        {/* dónde se dibujan: fijo abajo, como encima de una barra de navegación */}
+        <SnackbarOutlet class="pg__snackbars" />
+      </Card>
+      <Card title="Toast">
+        <Button onClick={() => showToast('Agregada a la lista')}>Info</Button>
+        <Button onClick={() => showToast('No se pudo conectar', 'error')}>
+          Error
+        </Button>
+        <Toast />
+      </Card>
+    </>
+  );
+}
+
+function Varios() {
+  return (
+    <>
+      <Card title="TextMarquee">
+        <div style={{ width: '12rem' }}>
+          <TextMarquee text="Cabe en el ancho: queda quieto" />
+          <TextMarquee text="Este texto no cabe en el ancho y se desliza en loop con una pausa entre vueltas" />
+        </div>
+      </Card>
+      <Card title="ScreenHeader">
+        <div style={{ width: '100%' }}>
+          <ScreenHeader title="Detalle" onBack={() => logLine('volver')} />
+          <ScreenHeader title="Biblioteca" size="lg" />
+        </div>
+      </Card>
+    </>
   );
 }
 
@@ -149,9 +255,12 @@ export default function Pieces() {
   return (
     <div class="pg__long">
       <Avatares />
-      <Vacios />
       <Titulos />
+      <Vacios />
       <Huesos />
+      <Grilla />
+      <Avisos />
+      <Varios />
     </div>
   );
 }

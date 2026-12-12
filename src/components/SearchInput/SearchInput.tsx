@@ -13,7 +13,13 @@ export default function SearchInput(props: SearchInputProps) {
   });
 
   return (
-    <div class={styles.field}>
+    <div
+      class={styles.field}
+      classList={{
+        [styles['field--sm']]: props.size === 'sm',
+        [styles['field--lg']]: props.size === 'lg',
+      }}
+    >
       <span class={styles.icon}>
         <Search />
       </span>

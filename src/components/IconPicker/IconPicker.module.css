@@ -4,26 +4,17 @@
 @layer ui.components {
   /* Una línea de cuadrados que se desplaza de lado; con nombres, rejilla. */
   .options {
-    display: flex;
-    flex: 1 1 0;
-    gap: var(--space-3);
+    /* un fieldset sin su borde, margen ni mínimo */
+    border: 0;
+    margin: 0;
     min-width: 0;
+    display: flex;
+    gap: var(--space-3);
+    /* aire para el foco: lo que se salga del control se recorta */
+    padding: var(--space-1);
     overflow-x: auto;
     overscroll-behavior-x: contain;
-    /* aire para el foco: lo que se salga de la fila se recorta */
-    /* Llega hasta el borde derecho de la fila, para que al desplazar nada se
-       corte antes; en reposo el último queda al margen de siempre. El aire de
-       arriba y abajo es para el foco y no suma al de la fila. */
-    padding: var(--space-1) var(--space-4) var(--space-1) var(--space-1);
-    margin: calc(-1 * var(--space-1)) calc(-1 * var(--space-4))
-      calc(-1 * var(--space-1)) calc(-1 * var(--space-1));
-    scroll-padding-inline: var(--space-4);
     scrollbar-width: none;
-  }
-
-  /* a la derecha; con `justify-content` el desborde recortaría el principio */
-  .options > .option:first-child {
-    margin-inline-start: auto;
   }
 
   .option {
@@ -59,8 +50,8 @@
   }
 
   .option[aria-pressed="true"] {
-    border-color: var(--icon-picker-color, var(--accent));
-    color: var(--icon-picker-color, var(--accent));
+    border-color: var(--icon-picker-color, var(--fg));
+    color: var(--icon-picker-color, var(--fg));
   }
 
   .option:focus-visible {
@@ -73,8 +64,8 @@
   }
 
   .icon svg {
-    width: calc(1.25rem * var(--text-scale));
-    height: calc(1.25rem * var(--text-scale));
+    width: calc(var(--font-size-base) * 1.25);
+    height: calc(var(--font-size-base) * 1.25);
   }
 
   .option--names .name {

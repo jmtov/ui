@@ -8,18 +8,22 @@ import type { CheckRowProps } from './CheckRow.types';
 export default function CheckRow(props: CheckRowProps) {
   const [local, native] = splitProps(props, [
     'label',
+    'icon',
     'checked',
     'onChange',
     'error',
     'hint',
+    'valueText',
     'class',
   ]);
 
   return (
     <FieldRow
       label={local.label}
+      icon={local.icon}
       error={local.error}
       hint={local.hint}
+      valueText={local.valueText}
       class={local.class}
       labelClass={styles.label}
     >

@@ -90,6 +90,7 @@ export default function Button(props: ButtonProps) {
       aria-label={local.label ?? local['aria-label']}
       aria-pressed={local.pressed ?? local['aria-pressed']}
       data-part="button"
+      data-variant={local.variant ?? 'outline'}
       onClick={onClick}
       on:mousedown={keepFocus}
       on:pointerenter={tooltip.onPointerEnter}

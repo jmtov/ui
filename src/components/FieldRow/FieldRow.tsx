@@ -2,15 +2,18 @@
 // hay error, la nota `hint`) va dentro de la raíz, debajo de la línea de la fila:
 // la raíz sigue siendo el hijo directo de Group y lleva el fondo, así que el
 // redondeo no cambia.
+import AlertIcon from 'lucide-solid/icons/circle-exclamation-point';
 import { Show } from 'solid-js';
 import { Dynamic } from 'solid-js/web';
 import HelperText from '../HelperText/HelperText';
-import { useErrorMessage } from './FieldRow.hooks';
+import { useRetainedText } from './FieldRow.hooks';
 import styles from './FieldRow.module.css';
 import type { FieldRowProps } from './FieldRow.types';
+import FieldRowSlot from './FieldRowSlot';
 
 export default function FieldRow(props: FieldRowProps) {
-  const message = useErrorMessage(() => props.error);
+  const message = useRetainedText(() => props.error);
+  const valueText = useRetainedText(() => props.valueText);
   const isGroup = () => props.as === 'fieldset';
   const isButton = () => props.as === 'button';
   // <label for> solo en la variante div; en las demás no hay label que anidar
@@ -25,14 +28,39 @@ export default function FieldRow(props: FieldRowProps) {
     [
       styles.row,
       isButton() && styles['row--button'],
-      (message() || props.hint) && styles['row--lines'],
+      (message() || props.hint || valueText()) && styles['row--lines'],
       props.stacked && styles['row--stacked'],
+      props.bleed && styles['row--bleed'],
+      props.icon && styles['row--icon'],
       props.class,
     ]
       .filter(Boolean)
       .join(' ');
   const labelCls = () =>
     [styles.label, props.labelClass].filter(Boolean).join(' ');
+
+  // va dentro de la etiqueta: se alinea con ella en todas las variantes
+  const icon = () => (
+    <Show when={props.icon}>
+      {(component) => (
+        <span class={styles.icon} data-part="field-row-icon" aria-hidden="true">
+          <Dynamic component={component()} />
+        </span>
+      )}
+    </Show>
+  );
+
+  const errorIcon = () => (
+    <Show when={props.error}>
+      <span
+        class={styles.alert}
+        data-part="field-row-error-icon"
+        aria-hidden="true"
+      >
+        <AlertIcon />
+      </span>
+    </Show>
+  );
 
   return (
     <Dynamic
@@ -55,7 +83,9 @@ export default function FieldRow(props: FieldRowProps) {
             class={labelCls()}
             aria-hidden={hidden()}
           >
+            {icon()}
             {props.label}
+            {errorIcon()}
           </span>
         }
       >
@@ -65,27 +95,36 @@ export default function FieldRow(props: FieldRowProps) {
           class={labelCls()}
           aria-hidden={hidden()}
         >
+          {icon()}
           {props.label}
+          {errorIcon()}
         </label>
       </Show>
       {props.children}
-      {/* Una vez hubo error, el hueco se queda montado para poder plegarse. */}
-      <Show when={message() || props.hint}>
-        <span
-          class={styles.error}
-          data-open={open() ? '' : undefined}
-          aria-hidden={open() ? undefined : 'true'}
-        >
-          <span class={styles.error__clip}>
-            <HelperText
-              tone={isHint() ? 'muted' : 'danger'}
-              role={props.error ? 'alert' : undefined}
-              data-part={isHint() ? 'field-row-hint' : 'field-row-error'}
-              class={isHint() ? styles.hint__text : styles.error__text}
-            >
-              {text()}
-            </HelperText>
-          </span>
+      {/* Una sola línea: nota o error a la izquierda, texto del valor a la
+          derecha. Una vez hubo texto, su hueco se queda montado para plegarse. */}
+      <Show when={message() || props.hint || valueText()}>
+        <span class={styles.footer}>
+          <Show when={message() || props.hint}>
+            <FieldRowSlot open={open()}>
+              <HelperText
+                tone={isHint() ? 'muted' : 'danger'}
+                icon={false}
+                role={props.error ? 'alert' : undefined}
+                data-part={isHint() ? 'field-row-hint' : 'field-row-error'}
+                class={isHint() ? styles.hint__text : styles.error__text}
+              >
+                {text()}
+              </HelperText>
+            </FieldRowSlot>
+          </Show>
+          <Show when={valueText()}>
+            <FieldRowSlot open={!!props.valueText} class={styles.value}>
+              <span data-part="field-row-value-text" class={styles.value__text}>
+                {valueText()}
+              </span>
+            </FieldRowSlot>
+          </Show>
         </span>
       </Show>
     </Dynamic>

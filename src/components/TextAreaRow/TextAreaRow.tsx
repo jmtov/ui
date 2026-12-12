@@ -1,38 +1,35 @@
 // Fila con un texto de varias líneas. Alto según el contenido; la etiqueta va
-// alineada con la primera línea.
+// alineada con la primera línea. El marcado y el CSS del control están en TextArea.
 import { splitProps } from 'solid-js';
 import FieldRow from '../FieldRow/FieldRow';
-import { useAutoSize } from './TextAreaRow.hooks';
+import TextArea from '../TextArea/TextArea';
 import styles from './TextAreaRow.module.css';
 import type { TextAreaRowProps } from './TextAreaRow.types';
 
 export default function TextAreaRow(props: TextAreaRowProps) {
-  const [local, native] = splitProps(props, [
+  const [local, control] = splitProps(props, [
     'label',
-    'value',
-    'onInput',
+    'icon',
     'error',
     'hint',
+    'valueText',
     'class',
   ]);
-  const setRef = useAutoSize(() => local.value);
 
   return (
     <FieldRow
       label={local.label}
+      icon={local.icon}
       error={local.error}
       hint={local.hint}
+      valueText={local.valueText}
       class={[styles.row, local.class].filter(Boolean).join(' ')}
       labelClass={styles.label}
     >
-      <textarea
-        rows={1}
-        {...native}
-        ref={setRef}
-        class={styles.area}
-        value={local.value}
+      <TextArea
+        {...control}
+        class={styles.control}
         aria-invalid={local.error ? 'true' : undefined}
-        onInput={(event) => local.onInput(event.currentTarget.value)}
       />
     </FieldRow>
   );

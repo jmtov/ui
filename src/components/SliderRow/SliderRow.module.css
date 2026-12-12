@@ -2,14 +2,7 @@
 @layer ui.tokens, ui.theme, ui.components;
 
 @layer ui.components {
-  .box {
-    display: flex;
-    flex: 1 1 0;
-    flex-direction: column;
-    gap: var(--space-1);
-    min-width: 0;
-  }
-
+  /* la etiqueta ocupa su altura de fila y se alinea arriba */
   .label {
     display: flex;
     align-self: flex-start;
@@ -17,128 +10,10 @@
     min-height: var(--row-line);
   }
 
-  .line {
-    min-height: var(--row-line);
-    display: flex;
-    align-items: center;
-    gap: var(--space-3);
-  }
-
-  /* el control nativo y su dibujo comparten celda */
+  /* el deslizador ocupa lo que sobra; su línea mide lo que la fila */
   .control {
-    --_thumb-w: 2.25rem;
-    --_thumb-h: 1.5rem;
-    --_track-h: 0.5rem;
-    display: grid;
     flex: 1 1 0;
     min-width: 0;
-  }
-
-  .control > * {
-    grid-area: 1 / 1;
-    min-width: 0;
-  }
-
-  .input {
-    appearance: none;
-    width: 100%;
-    height: var(--space-6);
-    margin: 0;
-    opacity: 0;
-    cursor: pointer;
-  }
-
-  /* del mismo ancho que la dibujada: así el dedo agarra donde se ve */
-  .input::-webkit-slider-thumb {
-    appearance: none;
-    width: var(--_thumb-w);
-    height: var(--space-6);
-  }
-
-  .input::-moz-range-thumb {
-    width: var(--_thumb-w);
-    height: var(--space-6);
-    border: 0;
-  }
-
-  .visual {
-    display: grid;
-    align-items: center;
-    pointer-events: none;
-  }
-
-  .visual > * {
-    grid-area: 1 / 1;
-  }
-
-  .track,
-  .fill {
-    height: var(--_track-h);
-    border-radius: min(var(--radius-pill), var(--_track-h));
-  }
-
-  .track {
-    background: color-mix(in srgb, var(--fg) 16%, transparent);
-  }
-
-  /* llega hasta el centro de la perilla */
-  .fill {
-    justify-self: start;
-    width: calc(var(--_thumb-w) / 2 + (100% - var(--_thumb-w)) * var(--_ratio));
-    background: var(--slider-row-color, var(--fg));
-    transition: width var(--duration-medium) var(--ease-smooth);
-  }
-
-  .thumb {
-    justify-self: start;
-    width: var(--_thumb-w);
-    height: var(--_thumb-h);
-    margin-left: calc((100% - var(--_thumb-w)) * var(--_ratio));
-    border-radius: min(var(--radius-pill), var(--_thumb-h));
-    background: var(--slider-row-thumb, #fff);
-    box-shadow: 0 1px 4px rgb(0 0 0 / 40%);
-    transition: margin-left var(--duration-medium) var(--ease-smooth);
-  }
-
-  /* sin valor, apagado: dónde está la perilla todavía no dice nada */
-  .box[data-empty] .fill,
-  .box[data-empty] .thumb {
-    background: var(--muted);
-  }
-
-  .input:focus-visible + .visual .thumb {
-    outline: var(--border-w-strong) solid var(--fg);
-    outline-offset: 2px;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .fill,
-    .thumb {
-      transition: none;
-    }
-  }
-
-  .value {
-    flex: none;
-    min-width: 2.5rem;
-    color: var(--fg);
-    font-size: var(--font-size-xl);
-    font-weight: var(--font-weight-bold);
-    font-variant-numeric: tabular-nums;
-    text-align: end;
-  }
-
-  .box[data-empty] .value {
-    color: var(--muted);
-  }
-
-  .ends {
-    /* bajo la pista, sin la columna del valor */
-    margin-inline-end: calc(2.5rem + var(--space-3));
-    display: flex;
-    justify-content: space-between;
-    gap: var(--space-3);
-    color: var(--muted);
-    font-size: var(--font-size-xs);
+    --slider-line: var(--row-line);
   }
 }

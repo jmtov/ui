@@ -47,3 +47,18 @@ export function validate(values: FormValues): FormErrors {
   if (!errors.url && !isUrl(values.url)) errors.url = URL_INVALID;
   return errors;
 }
+
+/** `2026-12-12` como «sábado, 12 de diciembre de 2026»; vacío sin fecha. */
+export function dateText(iso: string): string | undefined {
+  if (!iso) return undefined;
+  // en UTC los dos: la fecha no se corre de día según la zona
+  return new Intl.DateTimeFormat('es', {
+    dateStyle: 'full',
+    timeZone: 'UTC',
+  }).format(new Date(`${iso}T00:00:00Z`));
+}
+
+/** «2 de 4 elegidos»; vacío sin ninguno. */
+export function countText(picked: number, total: number): string | undefined {
+  return picked ? `${picked} de ${total} elegidos` : undefined;
+}

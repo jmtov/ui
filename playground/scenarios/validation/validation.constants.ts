@@ -1,4 +1,4 @@
-import type { FilePickerFile } from '../../../src';
+import type { FileInputFile } from '../../../src';
 import type { FormValues } from './validation.types';
 
 export const DESCRIPTION_MAX = 200;
@@ -24,7 +24,7 @@ export const EMPTY: FormValues = {
   accepted: false,
 };
 
-export const SAMPLE_FILE: FilePickerFile = { name: 'notas.md', size: 2048 };
+export const SAMPLE_FILE: FileInputFile = { name: 'notas.md', size: 2048 };
 
 export const SAMPLE: FormValues = {
   name: 'Ana Ejemplo',

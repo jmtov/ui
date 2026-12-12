@@ -28,17 +28,17 @@
   }
 
   .chip__icon svg {
-    width: calc(1rem * var(--text-scale));
-    height: calc(1rem * var(--text-scale));
+    width: var(--font-size-base);
+    height: var(--font-size-base);
   }
 
   .chip--md {
-    min-height: calc(2.25rem * var(--text-scale));
+    min-height: var(--control-size-sm);
     padding-inline: var(--space-3);
   }
 
   .chip--active {
-    border-color: var(--accent);
+    border-color: var(--fg);
     color: var(--fg);
   }
 

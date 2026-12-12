@@ -49,11 +49,11 @@
 
   /* estado sostenido (toggle), mismo lenguaje que .icon-btn--on en ha-pwa */
   .btn--outline.btn--active {
-    border-color: var(--button-tone, var(--success));
-    color: var(--button-tone, var(--success));
+    border-color: var(--button-tone, var(--fg));
+    color: var(--button-tone, var(--fg));
     background: color-mix(
       in srgb,
-      var(--button-tone, var(--success)) 15%,
+      var(--button-tone, var(--fg)) 15%,
       transparent
     );
   }
@@ -64,37 +64,34 @@
   }
 
   .btn.btn--xs {
-    padding: calc(var(--space-1) / 2 * var(--text-scale))
-      calc(var(--space-1) * var(--text-scale));
+    padding: calc(var(--space-1) / 2) var(--space-1);
     font-size: var(--font-size-xs);
   }
 
-  /* mide al menos lo que un IconButton sm (2.125rem): con solo ícono no queda
-     más chico que eso */
+  /* con solo ícono mide lo que un IconButton del mismo tamaño */
   .btn--sm {
-    min-width: calc(2.125rem * var(--text-scale));
-    min-height: calc(2.125rem * var(--text-scale));
-    padding: calc(var(--space-1) * var(--text-scale))
-      calc(var(--space-2) * var(--text-scale));
+    min-width: var(--control-size-sm);
+    min-height: var(--control-size-sm);
+    padding: var(--space-1) var(--space-2);
     font-size: var(--font-size-sm);
   }
 
   .btn--md,
   .btn--lg {
-    padding: var(--button-padding-y, calc(var(--space-3) * var(--text-scale)))
-      var(--button-padding-x, calc(var(--space-4) * var(--text-scale)));
+    padding: var(--button-padding-y, var(--space-3))
+      var(--button-padding-x, var(--space-4));
   }
 
   .btn--md {
-    height: calc(var(--control-size) * var(--text-scale));
-    min-width: calc(var(--control-size) * var(--text-scale));
+    min-height: var(--control-size-md);
+    min-width: var(--control-size-md);
     font-size: var(--font-size-md);
   }
 
   /* como md, más alto y con texto más grande */
   .btn--lg {
-    height: calc(3.5rem * var(--text-scale));
-    min-width: calc(3.5rem * var(--text-scale));
+    min-height: var(--control-size-lg);
+    min-width: var(--control-size-lg);
     font-size: var(--font-size-lg);
   }
 
@@ -103,8 +100,7 @@
   .btn--ghost {
     border: var(--border-w) solid transparent;
     border-radius: var(--button-radius, var(--radius-action));
-    padding: calc(var(--space-1) * 1.5 * var(--text-scale))
-      calc(var(--space-1) * 3.5 * var(--text-scale));
+    padding: calc(var(--space-1) * 1.5) calc(var(--space-1) * 3.5);
     color: var(--button-tone, var(--muted));
     font-size: var(--font-size-sm);
   }
@@ -157,8 +153,8 @@
   }
 
   .btn__icon svg {
-    width: calc(1rem * var(--text-scale));
-    height: calc(1rem * var(--text-scale));
+    width: var(--font-size-base);
+    height: var(--font-size-base);
   }
 
   /* el recorte del texto (con "…") va aquí, no en el botón: así una sombra que
@@ -171,5 +167,9 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+    /* con interlineado 1 el recorte se come las colas de la «g»: la caja crece
+       y el margen lo compensa, así el botón mide lo mismo */
+    padding-block: 0.15em;
+    margin-block: -0.15em;
   }
 }

@@ -1,3 +1,5 @@
+import type { JSX } from 'solid-js';
+
 export interface ColorOption {
   id: string;
   // el color de la muestra (cualquier valor CSS)
@@ -6,14 +8,17 @@ export interface ColorOption {
   name: string;
 }
 
-export interface ColorPickerProps {
-  label: string;
+export interface ColorPickerProps
+  extends Pick<
+    JSX.HTMLAttributes<HTMLDivElement>,
+    | 'id'
+    | 'aria-label'
+    | 'aria-labelledby'
+    | 'aria-describedby'
+    | 'aria-invalid'
+  > {
   options: readonly ColorOption[];
   value: string;
   onChange: (id: string) => void;
-  /** Qué está mal; la fila lo dice debajo. */
-  error?: string;
-  /** Nota debajo de la fila; el error la reemplaza. */
-  hint?: string;
   class?: string;
 }

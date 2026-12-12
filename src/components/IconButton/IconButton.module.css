@@ -36,7 +36,7 @@
   }
 
   .icon-btn--filled {
-    border: var(--border-w) solid var(--line);
+    border: var(--border-w) solid var(--border);
     background: var(--surface-glass);
     backdrop-filter: var(--surface-glass-filter);
   }
@@ -65,8 +65,8 @@
   }
 
   .icon-btn--xxs {
-    width: calc(1.5rem * var(--text-scale));
-    height: calc(1.5rem * var(--text-scale));
+    width: calc(var(--font-size-base) * 1.5);
+    height: calc(var(--font-size-base) * 1.5);
     padding: 0;
   }
 
@@ -75,27 +75,27 @@
   }
 
   .icon-btn--xs {
-    width: calc(2rem * var(--text-scale));
-    height: calc(2rem * var(--text-scale));
-    padding: calc(var(--space-1) * var(--text-scale));
+    width: calc(var(--font-size-base) * 2);
+    height: calc(var(--font-size-base) * 2);
+    padding: var(--space-1);
   }
   .icon-btn--xs svg {
     height: 100%;
   }
   .icon-btn--sm {
-    width: calc(2.5rem * var(--text-scale));
-    height: calc(2.5rem * var(--text-scale));
-    padding: calc(var(--space-1) / 4 * var(--text-scale));
+    width: var(--control-size-sm);
+    height: var(--control-size-sm);
+    padding: calc(var(--space-1) / 4);
   }
   .icon-btn--md {
-    width: calc(var(--control-size) * var(--text-scale));
-    height: calc(var(--control-size) * var(--text-scale));
-    padding: calc(var(--space-1) / 2 * var(--text-scale));
+    width: var(--control-size-md);
+    height: var(--control-size-md);
+    padding: calc(var(--space-1) / 2);
   }
   .icon-btn--lg {
-    width: calc(4rem * var(--text-scale));
-    height: calc(4rem * var(--text-scale));
-    padding: calc(var(--space-1) * var(--text-scale));
+    width: var(--control-size-lg);
+    height: var(--control-size-lg);
+    padding: var(--space-1);
   }
 
   .icon-btn--auto-width {
@@ -107,7 +107,8 @@
   }
 
   .icon-btn--on {
-    color: var(--accent);
-    background: color-mix(in srgb, var(--accent), transparent 90%);
+    border-color: var(--fg);
+    color: var(--fg);
+    background: color-mix(in srgb, var(--fg), transparent 90%);
   }
 }

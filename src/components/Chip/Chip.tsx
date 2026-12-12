@@ -17,6 +17,7 @@ export default function Chip(props: Props) {
     <button
       type="button"
       class={styles.chip}
+      data-part="chip"
       classList={{
         [styles['chip--md']]: props.size === 'md',
         [styles['chip--active']]: !!props.active,

@@ -1,4 +1,4 @@
-import type { FilePickerFile } from '../../../src';
+import type { FileInputFile } from '../../../src';
 
 export interface FormValues {
   name: string;
@@ -15,7 +15,7 @@ export interface FormValues {
   color: string;
   icon: string;
   level: number | undefined;
-  file: FilePickerFile | null;
+  file: FileInputFile | null;
   interests: string[];
   notify: boolean;
   accepted: boolean;

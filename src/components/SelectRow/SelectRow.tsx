@@ -24,10 +24,12 @@ export default function SelectRow(props: SelectRowProps) {
   return (
     <FieldRow
       label={props.label}
+      icon={props.icon}
       as="button"
       class={props.class}
       error={props.error}
       hint={props.hint}
+      valueText={props.valueText}
       onClick={row.open}
     >
       <span

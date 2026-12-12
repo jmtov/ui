@@ -1,0 +1,21 @@
+@layer reset, ui;
+@layer ui.tokens, ui.theme, ui.components;
+
+@layer ui.components {
+  .options {
+    border: 0;
+    margin: 0;
+    /* aire para el foco: lo que se salga se recorta */
+    padding: var(--space-1);
+    min-width: 0;
+    display: flex;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    gap: var(--space-2);
+  }
+
+  .options > * {
+    flex: none;
+  }
+}

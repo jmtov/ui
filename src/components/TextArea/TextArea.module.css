@@ -1,0 +1,29 @@
+@layer reset, ui;
+@layer ui.tokens, ui.theme, ui.components;
+
+@layer ui.components {
+  /* Crece con el texto: sin tirador, sin tope de alto. 16px o más: iOS no hace zoom. */
+  .area {
+    field-sizing: content;
+    min-height: 1.5rem;
+    margin: 0;
+    padding: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--fg);
+    font: inherit;
+    font-size: var(--font-size-md);
+    line-height: var(--leading-normal);
+    text-align: right;
+    resize: none;
+  }
+
+  .area:disabled {
+    color: var(--muted);
+  }
+
+  .area::placeholder {
+    color: var(--muted);
+  }
+}

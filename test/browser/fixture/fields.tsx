@@ -1,12 +1,12 @@
-// Página mínima para las pruebas de TextRow, SegmentedControl, Group y ScreenHeader.
+// Página mínima para las pruebas de TextRow, SegmentedRow, Group y ScreenHeader.
 import { createSignal } from 'solid-js';
 import { render } from 'solid-js/web';
 import '../../../src/styles/tokens.css';
 import {
   Group,
   ScreenHeader,
-  SegmentedControl,
   type SegmentedOption,
+  SegmentedRow,
   TextRow,
 } from '../../../src';
 
@@ -36,7 +36,7 @@ function App() {
           onFocus={() => setFoco((n) => n + 1)}
         />
         <TextRow label="Nombre" value={nombre()} onInput={setNombre} />
-        <SegmentedControl
+        <SegmentedRow
           label="Vista"
           options={MODOS}
           value={modo()}
@@ -51,7 +51,7 @@ function App() {
         </Group>
       </div>
       <Group>
-        <SegmentedControl
+        <SegmentedRow
           label="Bloqueado"
           options={MODOS}
           value="dia"

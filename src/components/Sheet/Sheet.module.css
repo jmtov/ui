@@ -81,7 +81,9 @@
   }
 
   /* la página de atrás no se desplaza */
-  :global(:root:has(dialog[open]:not([data-state="closing"]))) {
+  :global(
+    :root:has(dialog[open]:not([data-state="closing"]):not([data-modeless]))
+  ) {
     overflow: hidden;
   }
 
@@ -93,6 +95,23 @@
   .sheet--fullscreen.sheet--edge {
     height: 100vh;
     max-height: 100vh;
+  }
+
+  /* a la derecha: alto completo, redondeada del lado de la página */
+  .sheet.sheet--right {
+    width: var(--sheet-width, 26rem);
+    max-width: calc(100vw - 2rem);
+    height: 100dvh;
+    max-height: 100dvh;
+    margin: 0 0 0 auto;
+    border-block: 0;
+    border-inline-end: 0;
+    border-radius: var(--sheet-radius, var(--radius-surface)) 0 0
+      var(--sheet-radius, var(--radius-surface));
+  }
+
+  .sheet.sheet--right:not([data-state="open"]) {
+    transform: translateX(110%);
   }
 
   .sheet.sheet--dragging {
@@ -132,8 +151,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    width: var(--control-size);
-    height: var(--control-size);
+    width: var(--control-size-md);
+    height: var(--control-size-md);
     border-radius: var(--sheet-icon-radius, var(--radius-action));
     background: var(--surface-page);
     color: var(--muted);
@@ -192,5 +211,15 @@
   /* teclado abierto: relleno al final para subir hasta el último campo */
   .sheet[data-keyboard] > .sheet__body {
     padding-bottom: var(--kb);
+  }
+
+  .sheet.sheet--right .sheet__handle {
+    padding-block-start: calc(env(safe-area-inset-top, 0px) + var(--space-4));
+    cursor: auto;
+    touch-action: auto;
+  }
+
+  .sheet.sheet--right .sheet__grabber {
+    display: none;
   }
 }

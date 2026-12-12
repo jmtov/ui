@@ -2,18 +2,10 @@ import { type Accessor, createEffect, onCleanup } from 'solid-js';
 import { isServer } from 'solid-js/web';
 import { FIELDS } from '../../hooks/useSheetKeyboard/useSheetKeyboard';
 import { registerSheet } from '../../topSheet/topSheet.store';
+import { transitionMs } from '../../transitionMs/transitionMs.utils';
 
 /** Margen sobre la transición antes de cerrar a la fuerza (si no llega `transitionend`). */
 const CLOSE_GRACE_MS = 80;
-
-/** Duración de la transición según el CSS (0 si no hay o se pidió menos movimiento). */
-function transitionMs(element: HTMLElement): number {
-  const first =
-    getComputedStyle(element).transitionDuration.split(',')[0]?.trim() ?? '';
-  const value = Number.parseFloat(first);
-  if (!Number.isFinite(value)) return 0;
-  return first.endsWith('ms') ? value : value * 1000;
-}
 
 /**
  * La vida del `<dialog>`: `showModal` al abrir y la salida animada. El estado lo
@@ -24,6 +16,7 @@ export function useSheetDialog(options: {
   dialog: Accessor<HTMLDialogElement | undefined>;
   open: Accessor<boolean>;
   autofocus: Accessor<boolean>;
+  modal: Accessor<boolean>;
   onClose: () => void;
 }) {
   let timer: ReturnType<typeof setTimeout> | undefined;
@@ -43,8 +36,17 @@ export function useSheetDialog(options: {
     if (dialog.open) dialog.close();
     delete dialog.dataset.released;
     opener = document.activeElement as HTMLElement | null;
-    dialog.showModal();
-    unregister = registerSheet(dialog);
+    if (options.modal()) {
+      delete dialog.dataset.modeless;
+      dialog.showModal();
+      unregister = registerSheet(dialog);
+    } else {
+      // antes de abrir, para que el CSS no llegue a frenar el desplazamiento
+      dialog.dataset.modeless = '';
+      dialog.show();
+      // no es modal: lo que flota no necesita mudarse dentro
+      unregister = () => {};
+    }
     const field = options.autofocus()
       ? dialog.querySelector<HTMLElement>(FIELDS)
       : null;
@@ -80,8 +82,10 @@ export function useSheetDialog(options: {
     if (!unregister) return;
     leaveStack();
     // Con otra hoja debajo sigue modal: si no, saldría por detrás de ella.
-    const alone = document.querySelectorAll('dialog[open]').length === 1;
-    if (alone) {
+    const modals = 'dialog[open]:not([data-modeless])';
+    const modeless = dialog.dataset.modeless !== undefined;
+    const alone = document.querySelectorAll(modals).length === 1;
+    if (alone && !modeless) {
       release(dialog);
       // reabierto no tiene de dónde transicionar (Chromium saltaba al final):
       // primero se calcula abierto y recién después sale
@@ -120,7 +124,15 @@ export function useSheetDialog(options: {
     },
     // un clic sobre el velo (`::backdrop`) llega con el propio <dialog> como destino
     onClick: (event: MouseEvent) => {
-      if (event.target === options.dialog()) options.onClose();
+      if (event.target !== options.dialog()) return;
+      if (options.modal()) options.onClose();
+    },
+    // sin modal no hay `cancel`: Esc se atiende acá
+    onKeyDown: (event: KeyboardEvent) => {
+      if (event.key !== 'Escape' || event.defaultPrevented) return;
+      if (options.modal()) return;
+      event.preventDefault();
+      options.onClose();
     },
     // Escape: no se cierra solo, sino por `open`, para que salga animado
     onCancel: (event: Event) => {

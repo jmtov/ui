@@ -135,7 +135,7 @@
   }
 
   .item--checked {
-    color: var(--accent);
+    color: var(--fg);
     font-weight: var(--font-weight-semibold);
   }
 

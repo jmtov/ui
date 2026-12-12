@@ -1,6 +1,12 @@
 // Los tokens que declara la lib y cuáles llega a usar, leídos de sus fuentes.
 const sources = import.meta.glob<string>(
-  ['../src/**/*.{css,ts,tsx}', '!../src/**/*.test.*'],
+  [
+    '../src/**/*.{css,ts,tsx}',
+    '!../src/**/*.test.*',
+    // las declaraciones nombran variables sin usarlas
+    '!../src/theme/**',
+    '!../src/**/*.tokens.ts',
+  ],
   { query: '?raw', import: 'default', eager: true },
 );
 

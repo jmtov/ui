@@ -29,14 +29,27 @@
   .input {
     flex: 1;
     min-width: 0;
-    padding: var(--space-2) calc(var(--space-1) * 9);
-    border: var(--border-w) solid var(--line);
+    box-sizing: border-box;
+    min-height: var(--control-size-md);
+    padding: var(--space-1) calc(var(--space-1) * 9);
+    border: var(--border-w) solid var(--border);
     border-radius: var(--search-radius, var(--radius-action));
     color: var(--fg);
     font: inherit;
-    font-size: var(--font-size-sm);
+    /* 16px o más: con menos, iOS hace zoom al enfocar */
+    font-size: max(1rem, var(--font-size-md));
     background-color: transparent;
     appearance: none;
+  }
+
+  .field--sm > .input {
+    min-height: var(--control-size-sm);
+    font-size: max(1rem, var(--font-size-sm));
+  }
+
+  .field--lg > .input {
+    min-height: var(--control-size-lg);
+    font-size: max(1rem, var(--font-size-lg));
   }
 
   /* el navegador dibuja su propia "x" en type=search; se usa la de arriba */

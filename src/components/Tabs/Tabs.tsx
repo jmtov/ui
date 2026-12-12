@@ -6,12 +6,15 @@
 import { createEffect, createMemo, createSignal, For, Show } from 'solid-js';
 import { useAnimatedHeight } from '../../hooks/useAnimatedHeight/useAnimatedHeight';
 import { usePill } from '../../hooks/usePill/usePill';
+import fade from '../../scrollFade/scrollFade.module.css';
+import { useScrollFade } from '../../scrollFade/useScrollFade';
 import { ANIMATE_TAB_HEIGHT } from './Tabs.constants';
 import styles from './Tabs.module.css';
 import type { TabsProps } from './Tabs.types';
 
 export default function Tabs<K extends string>(props: TabsProps<K>) {
   let list!: HTMLDivElement;
+  const fadeRef = useScrollFade();
   const controlled = () => props.onSelect !== undefined;
   const firstKey = () => props.tabs[0]?.key;
   const [internal, setInternal] = createSignal<K | undefined>(
@@ -65,45 +68,52 @@ export default function Tabs<K extends string>(props: TabsProps<K>) {
   const focusable = (key: K) =>
     active() === undefined ? key === firstKey() : key === active();
 
+  // la pista lleva el fondo; la lista, dentro, es lo que se desplaza
   const bar = () => (
     <div
-      ref={(element) => {
-        list = element;
-        pill.ref(element);
-      }}
-      class={`${styles.list} ${props.className ?? ''}`}
+      class={`${styles.track} ${props.className ?? ''}`}
       data-compact={props.compact ? '' : undefined}
-      role="tablist"
-      aria-label={props.label}
-      onKeyDown={onKeyDown}
     >
-      <span
-        class={styles.pill}
-        data-animated={pill.animated() ? '' : undefined}
-        style={pill.style()}
-        aria-hidden="true"
-      />
-      <For each={props.tabs}>
-        {(tab) => (
-          <button
-            type="button"
-            role="tab"
-            class={styles.tab}
-            aria-selected={tab.key === active()}
-            aria-label={tab.icon ? tab.name : undefined}
-            title={tab.icon ? tab.name : undefined}
-            tabIndex={focusable(tab.key) ? 0 : -1}
-            onClick={() => select(tab.key)}
-          >
-            <Show when={tab.icon} fallback={tab.name}>
-              {(Icon) => {
-                const Glyph = Icon();
-                return <Glyph />;
-              }}
-            </Show>
-          </button>
-        )}
-      </For>
+      <div
+        ref={(element) => {
+          list = element;
+          pill.ref(element);
+          // acá y no al montar el componente: con `children` es otro nodo
+          fadeRef(element);
+        }}
+        class={`${styles.list} ${fade.fade}`}
+        role="tablist"
+        aria-label={props.label}
+        onKeyDown={onKeyDown}
+      >
+        <span
+          class={styles.pill}
+          data-animated={pill.animated() ? '' : undefined}
+          style={pill.style()}
+          aria-hidden="true"
+        />
+        <For each={props.tabs}>
+          {(tab) => (
+            <button
+              type="button"
+              role="tab"
+              class={styles.tab}
+              aria-selected={tab.key === active()}
+              aria-label={tab.icon ? tab.name : undefined}
+              title={tab.icon ? tab.name : undefined}
+              tabIndex={focusable(tab.key) ? 0 : -1}
+              onClick={() => select(tab.key)}
+            >
+              <Show when={tab.icon} fallback={tab.name}>
+                {(Icon) => {
+                  const Glyph = Icon();
+                  return <Glyph />;
+                }}
+              </Show>
+            </button>
+          )}
+        </For>
+      </div>
     </div>
   );
 

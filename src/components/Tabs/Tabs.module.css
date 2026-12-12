@@ -5,6 +5,7 @@
   .tabs {
     display: flex;
     flex-direction: column;
+    min-width: 0;
     gap: var(--space-3);
   }
 
@@ -15,31 +16,44 @@
     contain: layout paint;
   }
 
-  .list {
+  .track {
     --tabs-padding: var(--space-1);
-    --pill-duration: var(--duration-slow);
-    position: relative;
     display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: 1fr;
+    grid-template-columns: minmax(0, auto);
+    min-width: 0;
+    max-width: 100%;
     padding: var(--tabs-padding);
     background: var(--surface);
     border-radius: var(--tabs-radius, var(--radius-pill));
   }
 
-  .list[data-compact] {
+  .track[data-compact] {
     display: inline-grid;
   }
 
   /* en una columna, la barra compacta se centra */
-  .tabs > .list[data-compact] {
+  .tabs > .track[data-compact] {
     align-self: center;
+  }
+
+  /* una sola línea; si no caben, se desplaza */
+  .list {
+    --pill-duration: var(--duration-slow);
+    position: relative;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(max-content, 1fr);
+    min-width: 0;
+    overflow: auto hidden;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    border-radius: var(--tabs-radius, var(--radius-pill));
   }
 
   /* ancla del fondo que se desliza */
   .pill {
     position: absolute;
-    inset-block: var(--tabs-padding);
+    inset-block: 0;
     left: 0;
     border-radius: var(--tabs-radius, var(--radius-pill));
     background: var(--surface-hover-strong);
@@ -55,6 +69,8 @@
   .tab {
     position: relative;
     margin: 0;
+    /* con el relleno de la pista, la barra mide un control `sm` */
+    min-height: calc(var(--control-size-sm) - 2 * var(--tabs-padding));
     padding: var(--space-2) var(--space-3);
     border: none;
     border-radius: var(--tabs-radius, var(--radius-pill));
@@ -62,7 +78,14 @@
     color: var(--muted);
     font: inherit;
     font-size: var(--font-size-sm);
+    white-space: nowrap;
     cursor: pointer;
+  }
+
+  /* hacia adentro: la lista recorta lo que se salga */
+  .tab:focus-visible {
+    outline: var(--border-w-strong) solid var(--fg);
+    outline-offset: -2px;
   }
 
   .tab[aria-selected="true"] {

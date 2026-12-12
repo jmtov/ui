@@ -1,3 +1,4 @@
+import type { Component } from 'solid-js';
 import type {
   SelectGroup,
   SelectItem,
@@ -7,6 +8,8 @@ import type {
 
 export interface SelectRowProps {
   label: string;
+  /** Ícono delante de la etiqueta. */
+  icon?: Component;
   items: SelectItem[];
   groups?: SelectGroup[];
   selection: SelectSelection;
@@ -23,6 +26,8 @@ export interface SelectRowProps {
   error?: string;
   /** Nota debajo de la fila; el error la reemplaza. */
   hint?: string;
+  /** Qué significa lo elegido; debajo del control, a la derecha. */
+  valueText?: string;
   class?: string;
   /** Opciones de la hoja que se abre. El título, por omisión, es `label`. */
   sheet?: SelectSheetOptions & { title?: string };

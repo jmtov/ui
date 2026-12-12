@@ -22,6 +22,11 @@
     position: relative;
     display: flex;
     flex-direction: row;
+    /* mide lo que sus tabs, centrada; nunca más que su contenedor */
+    box-sizing: border-box;
+    width: fit-content;
+    max-width: 100%;
+    margin-inline: auto;
     gap: var(--space-2);
     /* el fondo del primero y del último queda a `--space-1` del borde */
     padding: var(--space-1) calc(var(--space-1) + var(--pill-grow));
@@ -64,6 +69,7 @@
     align-items: center;
     gap: var(--space-1);
     min-width: 3.5rem;
+    white-space: nowrap;
     margin: 0;
     padding: var(--space-2) 0;
     border: none;

@@ -2,11 +2,35 @@
 @layer ui.tokens, ui.theme, ui.components;
 
 @layer ui.components {
+  /* El tono da el color de la casilla encendida y el de su marca. Por omisión,
+     el texto del tema (`--fg`, con `--bg` encima). */
   .box {
+    --_tone: var(--fg);
+    --_on: var(--bg);
     flex: none;
     display: inline-grid;
     width: var(--checkbox-size, 1.25rem);
     height: var(--checkbox-size, 1.25rem);
+  }
+
+  .box[data-tone="accent"] {
+    --_tone: var(--accent);
+    --_on: var(--on-accent);
+  }
+
+  .box[data-tone="success"] {
+    --_tone: var(--success);
+    --_on: var(--bg);
+  }
+
+  .box[data-tone="warning"] {
+    --_tone: var(--warning);
+    --_on: var(--bg);
+  }
+
+  .box[data-tone="danger"] {
+    --_tone: var(--danger);
+    --_on: var(--on-danger);
   }
 
   /* la casilla y la marca comparten celda */
@@ -29,9 +53,10 @@
       border-color var(--duration-fast) var(--ease);
   }
 
+  /* la variable del tema, si la hay, gana al tono por omisión */
   .input:checked {
-    border-color: var(--checkbox-color, var(--accent));
-    background: var(--checkbox-color, var(--accent));
+    border-color: var(--checkbox-color, var(--_tone));
+    background: var(--checkbox-color, var(--_tone));
   }
 
   .input:focus-visible {
@@ -49,7 +74,7 @@
     width: 75%;
     height: 75%;
     stroke-width: 3;
-    color: var(--checkbox-mark, var(--on-accent));
+    color: var(--checkbox-mark, var(--_on));
     pointer-events: none;
     opacity: 0;
   }

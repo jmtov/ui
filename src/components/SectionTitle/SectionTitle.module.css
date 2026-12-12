@@ -18,4 +18,12 @@
   .icon {
     display: inline-flex;
   }
+
+  /* a la altura de una mayúscula: el dibujo de un ícono deja margen dentro de su
+     caja, de ahí que la caja sea mayor. El trazo, más grueso para que no se pierda al achicar */
+  .icon > svg {
+    width: var(--section-title-icon-size, 1.5cap);
+    height: var(--section-title-icon-size, 1.5cap);
+    stroke-width: 2.5;
+  }
 }

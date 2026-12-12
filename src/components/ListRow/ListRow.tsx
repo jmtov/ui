@@ -32,7 +32,6 @@ export default function ListRow(props: {
         type={props.onClick ? 'button' : undefined}
         class={styles.row__main}
         classList={{
-          [styles['row__main--hide-art']]: props.hideArt,
           [styles['row__main--static']]: !props.onClick,
         }}
         disabled={props.onClick ? props.disabled : undefined}

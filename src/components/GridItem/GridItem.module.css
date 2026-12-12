@@ -4,6 +4,7 @@
 @layer ui.components {
   .cell {
     position: relative;
+    min-width: 0;
   }
 
   .item {
@@ -18,7 +19,8 @@
     text-align: left;
     cursor: pointer;
     transition: transform 125ms;
-    max-width: 100%;
+    /* sin esto un botón mide lo que su texto, y la portada con él */
+    width: 100%;
     transform-origin: bottom;
     perspective: 1000px;
     perspective-origin: center center;
@@ -32,7 +34,7 @@
   .item__art {
     width: 100%;
     aspect-ratio: 1;
-    border-radius: var(--space-2);
+    border-radius: min(var(--radius-surface), var(--space-2));
     object-fit: cover;
     background: var(--surface-inset);
     transition: all 1000ms var(--ease-smooth);
@@ -47,6 +49,12 @@
   .item__art--empty {
     border: var(--border-w) solid var(--line);
   }
+  .item__texts {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
   .item__name {
     font-size: var(--font-size-sm);
     margin: 0;
@@ -58,7 +66,6 @@
     font-size: calc(var(--font-size-sm) * 0.9);
     color: var(--muted);
     margin: 0;
-    margin-top: calc(var(--space-1) * -1);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;

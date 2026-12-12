@@ -1,18 +1,14 @@
-import type { JSX } from 'solid-js';
+import type { Component } from 'solid-js';
+import type { PickerInputProps } from '../PickerInput/PickerInput.types';
 
-export interface PickerRowProps
-  extends Omit<
-    JSX.InputHTMLAttributes<HTMLInputElement>,
-    'type' | 'value' | 'onInput' | 'class'
-  > {
+export interface PickerRowProps extends Omit<PickerInputProps, 'class'> {
   label: string;
-  // lo que se lee en la fila
-  text: string;
-  type: 'date' | 'time';
-  value: string;
-  onInput: (value: string) => void;
-  class?: string; // a la fila
+  /** Ícono delante de la etiqueta. */
+  icon?: Component;
   error?: string;
   // nota debajo de la fila; el error la reemplaza
   hint?: string;
+  /** Qué significa lo elegido; debajo del control, a la derecha. */
+  valueText?: string;
+  class?: string; // a la fila
 }

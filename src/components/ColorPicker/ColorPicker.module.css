@@ -5,25 +5,13 @@
   /* Una sola línea de muestras; si no caben, se desplaza en horizontal. */
   .options {
     display: flex;
-    flex: 1 1 0;
     align-items: center;
     gap: var(--space-3);
-    min-width: 0;
+    /* aire para el foco: el aro de la muestra no se corta */
+    padding: var(--space-1);
     overflow-x: auto;
-    /* Llega hasta el borde derecho de la fila, para que al desplazar nada se
-       corte antes; en reposo el último queda al margen de siempre. El aire de
-       arriba y abajo es para el foco y no suma al de la fila. */
-    padding: var(--space-1) var(--space-4) var(--space-1) var(--space-1);
-    margin: calc(-1 * var(--space-1)) calc(-1 * var(--space-4))
-      calc(-1 * var(--space-1)) calc(-1 * var(--space-1));
-    scroll-padding-inline: var(--space-4);
     overscroll-behavior-x: contain;
     scrollbar-width: none;
-  }
-
-  /* a la derecha; con `justify-content` el desborde recortaría el principio */
-  .options > .swatch:first-child {
-    margin-inline-start: auto;
   }
 
   .swatch {

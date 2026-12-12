@@ -6,7 +6,12 @@ import styles from './HelperText.module.css';
 import type { HelperTextProps } from './HelperText.types';
 
 export default function HelperText(props: HelperTextProps) {
-  const [local, rest] = splitProps(props, ['tone', 'class', 'children']);
+  const [local, rest] = splitProps(props, [
+    'tone',
+    'icon',
+    'class',
+    'children',
+  ]);
   const tone = () => local.tone ?? 'muted';
 
   return (
@@ -16,7 +21,7 @@ export default function HelperText(props: HelperTextProps) {
       class={[styles.helper, local.class].filter(Boolean).join(' ')}
       {...rest}
     >
-      <Show when={tone() === 'danger'}>
+      <Show when={tone() === 'danger' && local.icon !== false}>
         <AlertIcon class={styles.icon} aria-hidden="true" />
       </Show>
       {local.children}

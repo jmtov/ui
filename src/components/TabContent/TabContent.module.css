@@ -1,0 +1,36 @@
+@layer reset, ui;
+@layer ui.tokens, ui.theme, ui.components;
+
+@layer ui.components {
+  .content {
+    --_shift: var(--tab-content-shift, 1.5rem);
+    min-width: 0;
+    transition:
+      opacity var(--duration-medium) var(--ease-smooth),
+      transform var(--duration-medium) var(--ease-smooth);
+  }
+
+  .content[data-dir="back"] {
+    --_shift: calc(-1 * var(--tab-content-shift, 1.5rem));
+  }
+
+  .content[data-phase="leaving"] {
+    pointer-events: none;
+    opacity: 0;
+    transform: translateX(calc(-1 * var(--_shift)));
+  }
+
+  /* punto de partida de la que entra: sin transición */
+  .content[data-phase="entering"] {
+    pointer-events: none;
+    opacity: 0;
+    transform: translateX(var(--_shift));
+    transition: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .content {
+      transition-duration: 0s;
+    }
+  }
+}

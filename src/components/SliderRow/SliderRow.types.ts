@@ -1,21 +1,24 @@
-export interface SliderRowProps {
+import type { Component } from 'solid-js';
+import type { SliderProps } from '../Slider/Slider.types';
+
+export interface SliderRowProps
+  extends Omit<
+    SliderProps,
+    | 'id'
+    | 'aria-label'
+    | 'aria-labelledby'
+    | 'aria-describedby'
+    | 'aria-invalid'
+    | 'class'
+  > {
   label: string;
-  /** Sin valor (undefined) el deslizador se ve sin elegir; el primer toque lo fija. */
-  value: number | undefined;
-  onChange: (value: number) => void;
-  /** Por omisión 0. */
-  min?: number;
-  /** Por omisión 10. */
-  max?: number;
-  /** Por omisión 1. */
-  step?: number;
-  /** Cómo se lee el valor a la derecha; por omisión, el número. */
-  format?: (value: number) => string;
-  /** Textos bajo los extremos, por ejemplo «Nada» y «Mucho». */
-  ends?: [string, string];
+  /** Ícono delante de la etiqueta. */
+  icon?: Component;
   /** Qué está mal; la fila lo dice debajo. */
   error?: string;
   /** Nota debajo de la fila; el error la reemplaza. */
   hint?: string;
-  class?: string;
+  /** Qué significa lo elegido; debajo del control, a la derecha. */
+  valueText?: string;
+  class?: string; // a la fila
 }

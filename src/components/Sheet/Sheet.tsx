@@ -1,10 +1,13 @@
-// Hoja inferior sobre `<dialog>` modal: capa superior, foco atrapado, el resto
-// inerte y velo en `::backdrop`, todo del navegador. Se cierra con Esc, el velo
-// o arrastrando la cabecera.
+// Hoja sobre `<dialog>`, abajo o a la derecha. Modal (por omisión): capa superior,
+// foco atrapado, el resto inerte y velo en `::backdrop`, todo del navegador; se
+// cierra con Esc, el velo o arrastrando la cabecera. Con `modal={false}` la
+// página sigue usable y se cierra con Esc (con el foco dentro) o desde quien la usa.
+import X from 'lucide-solid/icons/x';
 import { children, createSignal, type JSX, Show } from 'solid-js';
 import { retainWhileOpen } from '../../hooks/retainWhileOpen/retainWhileOpen';
 import { useSheetDrag } from '../../hooks/useSheetDrag/useSheetDrag';
 import { useSheetKeyboard } from '../../hooks/useSheetKeyboard/useSheetKeyboard';
+import IconButton from '../IconButton/IconButton';
 import { useSheetDialog } from './Sheet.hooks';
 import styles from './Sheet.module.css';
 import type { SheetProps } from './Sheet.types';
@@ -18,6 +21,12 @@ export default function Sheet(props: SheetProps) {
   const subtitle = retainWhileOpen(isOpen, () => props.subtitle);
   const fullScreen = retainWhileOpen(isOpen, () => props.fullScreen);
   const edgeToEdge = retainWhileOpen(isOpen, () => props.edgeToEdge);
+  const side = retainWhileOpen(isOpen, () => props.side ?? 'bottom');
+  // sin velo o a un costado no se puede arrastrar ni tocar fuera: hace falta
+  const closable = retainWhileOpen(
+    isOpen,
+    () => props.closeButton ?? (side() === 'right' || props.modal === false),
+  );
   const icon = retainWhileOpen(
     isOpen,
     children(() => props.icon),
@@ -32,7 +41,7 @@ export default function Sheet(props: SheetProps) {
   );
 
   const drag = useSheetDrag({
-    handle: handleRef,
+    handle: () => (side() === 'right' ? undefined : handleRef()),
     height: () => dialogRef()?.offsetHeight ?? 0,
     onDismiss: () => props.onClose(),
     onStart: (event) =>
@@ -46,6 +55,7 @@ export default function Sheet(props: SheetProps) {
     dialog: dialogRef,
     open: isOpen,
     autofocus: () => props.autofocus ?? true,
+    modal: () => props.modal ?? true,
     onClose: () => props.onClose(),
   });
 
@@ -58,7 +68,6 @@ export default function Sheet(props: SheetProps) {
   };
 
   return (
-    // biome-ignore lint/a11y/useKeyWithClickEvents: Escape ya cierra el <dialog>
     <dialog
       ref={setDialogRef}
       class={styles.sheet}
@@ -66,11 +75,14 @@ export default function Sheet(props: SheetProps) {
         [styles['sheet--dragging']]: drag.dragging(),
         [styles['sheet--fullscreen']]: fullScreen(),
         [styles['sheet--edge']]: edgeToEdge(),
+        [styles['sheet--right']]: side() === 'right',
       }}
       style={style()}
+      data-side={side()}
       data-keyboard={keyboard() > 0 ? '' : undefined}
       aria-label={title()}
       onClick={dialog.onClick}
+      onKeyDown={dialog.onKeyDown}
       onTransitionEnd={dialog.onTransitionEnd}
       on:cancel={dialog.onCancel}
       on:close={dialog.onNativeClose}
@@ -96,8 +108,14 @@ export default function Sheet(props: SheetProps) {
               <p class={styles.sheet__subtitle}>{subtitle()}</p>
             </Show>
           </div>
-          <Show when={headerRight()}>
-            <span class={styles.sheet__aside}>{headerRight()}</span>
+          <Show when={headerRight() || closable()}>
+            {/* en fila invertida: el primero queda al extremo */}
+            <span class={styles.sheet__aside}>
+              <Show when={closable()}>
+                <IconButton label="Cerrar" icon={X} onClick={props.onClose} />
+              </Show>
+              {headerRight()}
+            </span>
           </Show>
         </div>
       </div>

@@ -1,39 +1,32 @@
-// Pastillas de selección múltiple que saltan de renglón.
-
-import { For } from 'solid-js';
-import { Dynamic } from 'solid-js/web';
-import Chip from '../Chip/Chip';
+// Fila de pastillas: la etiqueta va en la fila (FieldRow, como grupo) y el control
+// (ChipGroup) ocupa el resto. El marcado y el CSS del control están en ChipGroup.
+import { splitProps } from 'solid-js';
+import ChipGroup from '../ChipGroup/ChipGroup';
 import FieldRow from '../FieldRow/FieldRow';
-import styles from './ChipsRow.module.css';
 import type { ChipsRowProps } from './ChipsRow.types';
-import { toggleId } from './ChipsRow.utils';
 
 export default function ChipsRow(props: ChipsRowProps) {
+  const [local, control] = splitProps(props, [
+    'label',
+    'icon',
+    'error',
+    'hint',
+    'valueText',
+    'class',
+  ]);
+
   return (
     <FieldRow
-      label={props.label}
+      label={local.label}
+      icon={local.icon}
       as="fieldset"
-      class={props.class}
-      error={props.error}
-      hint={props.hint}
+      class={local.class}
+      bleed
+      error={local.error}
+      hint={local.hint}
+      valueText={local.valueText}
     >
-      <div class={styles.options} data-part="chips-row-options">
-        <For each={props.options}>
-          {(option) => (
-            <Chip
-              size="md"
-              active={props.value.includes(option.id)}
-              disabled={props.disabled}
-              icon={
-                option.icon ? <Dynamic component={option.icon} /> : undefined
-              }
-              onClick={() => props.onChange(toggleId(props.value, option.id))}
-            >
-              {option.name}
-            </Chip>
-          )}
-        </For>
-      </div>
+      <ChipGroup {...control} />
     </FieldRow>
   );
 }

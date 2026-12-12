@@ -12,8 +12,10 @@
     flex: 1;
     min-width: 0;
     min-height: var(--row-min-height, 3.25rem);
+    position: relative;
     display: flex;
     align-items: stretch;
+    gap: var(--space-3);
     text-align: left;
     background: none;
     border: none;
@@ -32,16 +34,11 @@
     cursor: default;
   }
 
-  .row__main--hide-art {
-    position: relative;
-  }
-
   .row__art-wrap {
     position: relative;
     flex-shrink: 0;
     display: flex;
     align-items: center;
-    margin-right: var(--space-3);
   }
 
   .row__art {
@@ -49,7 +46,10 @@
     height: var(--row-art-size, 2.75rem);
     aspect-ratio: 1;
     flex-shrink: 0;
-    border-radius: calc(var(--row-art-size, 2.75rem) * 0.125);
+    border-radius: min(
+      var(--radius-surface),
+      calc(var(--row-art-size, 2.75rem) * 0.125)
+    );
     object-fit: cover;
     background: var(--surface-inset);
   }
@@ -67,8 +67,11 @@
     height: 1.25rem;
   }
 
+  /* fuera del flujo, para que no sume un `gap` antes de la portada */
   .row__badge-area {
-    position: relative;
+    position: absolute;
+    inset-block: 0;
+    left: 0;
     display: flex;
     align-items: center;
     justify-content: center;

@@ -2,19 +2,24 @@
 @layer ui.tokens, ui.theme, ui.components;
 
 @layer ui.components {
-  /* Un solo control, a la derecha: las opciones van pegadas y solo los extremos
-     llevan redondeo. No saltan de renglón; si no caben, parte el texto. */
+  /* Las opciones van pegadas y solo los extremos llevan redondeo. Una sola
+     línea; si no caben, se desplaza. */
   .options {
-    flex: 1;
-    display: flex;
-    justify-content: flex-end;
+    border: 0;
+    margin: 0;
     min-width: 0;
+    display: flex;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    /* aire para el foco: lo que se salga se recorta */
+    padding: var(--space-1);
   }
 
   .options > button {
-    flex: 0 1 auto;
-    min-width: 0;
-    min-height: var(--segmented-height, calc(2.25rem * var(--text-scale)));
+    flex: none;
+    white-space: nowrap;
+    min-height: var(--segmented-height, var(--control-size-sm));
     border-radius: var(
       --segmented-radius,
       var(--chip-radius, var(--radius-action))
