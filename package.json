@@ -3,6 +3,9 @@
   "version": "0.11.1",
   "private": true,
   "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
   "description": "Componentes y tokens compartidos entre finanzas y ha-pwa (Solid + CSS Modules). Se publica como fuente: la app que lo consume lo compila.",
   "exports": {
     ".": {
@@ -20,7 +23,7 @@
     "dev": "vite",
     "tokens": "bun scripts/tokens.ts",
     "test": "bun test --conditions=solid",
-    "test:browser": "bun test --timeout 30000 ./test/browser/sheet.browser.ts ./test/browser/fields.browser.ts ./test/browser/pieces.browser.ts ./test/browser/buttons.browser.ts ./test/browser/rows.browser.ts ./test/browser/menu.browser.ts",
+    "test:browser": "s=0; for f in sheet fields pieces buttons rows menu layout playground; do bun test --timeout 30000 ./test/browser/$f.browser.ts || s=1; done; exit $s",
     "typecheck": "tsc --noEmit",
     "lint": "biome check .",
     "lint:fix": "biome check --write .",

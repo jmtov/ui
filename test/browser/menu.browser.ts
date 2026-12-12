@@ -155,8 +155,8 @@ test('cerca del borde inferior el menú abre hacia arriba y queda dentro de la v
   const disparador = await caja(boton('Abajo'));
   expect(m.y).toBeGreaterThanOrEqual(0);
   expect(m.y + m.height).toBeLessThanOrEqual(alto);
-  // abre hacia arriba: queda entero encima del botón
-  expect(m.y + m.height).toBeLessThanOrEqual(disparador.y);
+  // abre hacia arriba: queda entero encima del botón (WebKit redondea distinto)
+  expect(m.y + m.height).toBeLessThanOrEqual(disparador.y + 0.5);
 });
 
 test('con poco espacio a ambos lados el menú no se sale y se puede desplazar', async () => {

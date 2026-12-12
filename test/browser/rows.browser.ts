@@ -13,6 +13,9 @@ beforeAll(async () => {
   env = await startBrowser();
   page = env.page;
   url = env.url;
+  // los mensajes de una fila se despliegan animados, también al cargar: aquí
+  // se mide el estado final
+  await page.emulateMedia({ reducedMotion: 'reduce' });
 }, 30_000);
 
 afterAll(async () => {

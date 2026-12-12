@@ -160,8 +160,9 @@ test('IconButton por defecto es ghost y sm', async () => {
     };
   });
   expect(estilo.fondo).toBe('rgba(0, 0, 0, 0)');
-  expect(estilo.ancho).toBe('40px');
-  expect(estilo.alto).toBe('40px');
+  // --control-size-sm: la letra sm (0.875rem) por --control-ratio (2.75)
+  expect(estilo.ancho).toBe('38.5px');
+  expect(estilo.alto).toBe('38.5px');
 });
 
 test('IconButton pressed se anuncia con aria-pressed', async () => {

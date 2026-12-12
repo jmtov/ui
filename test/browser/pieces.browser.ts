@@ -103,26 +103,29 @@ test('EmptyState compacto no agrega un encabezado', async () => {
   expect(await page.locator('#vacio-normal h2').count()).toBe(1);
 });
 
-test('EmptyState compacto en ancho angosto baja la acción bajo el texto y en viewport ancho queda a la derecha', async () => {
+test('EmptyState compacto baja la acción cuando no cabe al lado del texto', async () => {
   await abrir();
   const titulo = page.locator('#vacio-compacto p').nth(0);
   const descripcion = page.locator('#vacio-compacto p').nth(1);
   const accion = page.getByRole('button', { name: 'Agregar gasto' });
   try {
-    // 390px: la acción va bajo la descripción, alineada con el título
-    const t390 = await caja(titulo);
-    const d390 = await caja(descripcion);
-    const a390 = await caja(accion);
-    expect(a390.y).toBeGreaterThanOrEqual(d390.y + d390.height - 1);
-    expect(Math.abs(a390.x - t390.x)).toBeLessThan(1);
+    // angosto: la acción va bajo la descripción, alineada con el título
+    await page.setViewportSize({ width: 280, height: 780 });
+    const t = await caja(titulo);
+    const d = await caja(descripcion);
+    const a = await caja(accion);
+    expect(a.y).toBeGreaterThanOrEqual(d.y + d.height - 1);
+    expect(Math.abs(a.x - t.x)).toBeLessThan(1);
 
-    // 900px: la acción queda a la derecha del título, en la misma franja
-    await page.setViewportSize({ width: 900, height: 780 });
-    const t900 = await caja(titulo);
-    const d900 = await caja(descripcion);
-    const a900 = await caja(accion);
-    expect(a900.x).toBeGreaterThanOrEqual(t900.x + t900.width - 1);
-    expect(a900.y).toBeLessThan(d900.y + d900.height);
+    // donde cabe (390 y 900px): a la derecha del texto, en la misma franja
+    for (const width of [390, 900]) {
+      await page.setViewportSize({ width, height: 780 });
+      const t2 = await caja(titulo);
+      const d2 = await caja(descripcion);
+      const a2 = await caja(accion);
+      expect(a2.x).toBeGreaterThanOrEqual(t2.x + t2.width - 1);
+      expect(a2.y).toBeLessThan(d2.y + d2.height);
+    }
   } finally {
     await page.setViewportSize({ width: 390, height: 780 });
   }
