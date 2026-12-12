@@ -42,7 +42,7 @@ export default function Menus() {
         </p>
         <div class="pg__row" ref={anchor}>
           <Button
-            icon={<Ellipsis />}
+            icon={Ellipsis}
             onClick={() =>
               overlay.menu(anchor, () => [
                 {

@@ -46,7 +46,7 @@ export default function App() {
           {(name) => (
             <Button
               size="sm"
-              active={page() === name}
+              pressed={page() === name}
               onClick={() => {
                 window.location.hash = encodeURIComponent(name);
               }}

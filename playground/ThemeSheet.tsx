@@ -72,7 +72,7 @@ export default function ThemeSheet(props: SheetLayerProps) {
             {(name) => (
               <Button
                 size="sm"
-                active={theme() === name}
+                pressed={theme() === name}
                 onClick={() => load(name)}
               >
                 {name}
@@ -83,7 +83,7 @@ export default function ThemeSheet(props: SheetLayerProps) {
         <div class="pg__row">
           <Button
             size="sm"
-            active={slow()}
+            pressed={slow()}
             onClick={() => {
               setSlow(!slow());
               force(['--sheet-duration'], '3000ms', slow());
@@ -93,7 +93,7 @@ export default function ThemeSheet(props: SheetLayerProps) {
           </Button>
           <Button
             size="sm"
-            active={reduced()}
+            pressed={reduced()}
             onClick={() => {
               setReduced(!reduced());
               force(['--sheet-duration', '--menu-duration'], '0ms', reduced());

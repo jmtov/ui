@@ -52,11 +52,10 @@ export default function Snackbar(props: SnackbarProps) {
             label={action().label}
             size="xs"
             variant="ghost"
-            className={styles.snackbar__button}
+            class={styles.snackbar__button}
+            icon={() => action().icon}
             onClick={action().onClick}
-          >
-            {action().icon}
-          </IconButton>
+          />
         )}
       </Show>
       <Show when={props.onClose}>
@@ -65,11 +64,10 @@ export default function Snackbar(props: SnackbarProps) {
             label={props.closeLabel ?? 'Cerrar'}
             size="xs"
             variant="ghost"
-            className={styles.snackbar__button}
+            class={styles.snackbar__button}
+            icon={X}
             onClick={close()}
-          >
-            <X />
-          </IconButton>
+          />
         )}
       </Show>
     </div>

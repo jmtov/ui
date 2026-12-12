@@ -55,11 +55,14 @@ export default function Components() {
       <Group title="Button · variantes">
         <Button>Outline</Button>
         <Button variant="solid">Solid</Button>
-        <Button variant="text">Text</Button>
-        <Button variant="text" active>
-          Text activo
+        <Button variant="ghost">Ghost</Button>
+        <Button variant="ghost" pressed>
+          Ghost activo
         </Button>
-        <Button tone="danger" icon={<Trash />}>
+        <Button tone="accent">Accent</Button>
+        <Button tone="success">Success</Button>
+        <Button tone="warning">Warning</Button>
+        <Button tone="danger" icon={Trash}>
           Eliminar
         </Button>
         <Button disabled>Deshabilitado</Button>
@@ -70,27 +73,19 @@ export default function Components() {
         <Button size="md">md</Button>
       </Group>
       <Group title="IconButton · tamaños y variantes">
-        <IconButton label="xxs" size="xxs">
-          <Search />
-        </IconButton>
-        <IconButton label="xs" size="xs">
-          <Search />
-        </IconButton>
-        <IconButton label="sm" size="sm">
-          <Search />
-        </IconButton>
-        <IconButton label="md" size="md">
-          <Search />
-        </IconButton>
-        <IconButton label="lg" size="lg">
-          <Search />
-        </IconButton>
-        <IconButton label="ghost" variant="ghost">
-          <Search />
-        </IconButton>
-        <IconButton label="activo" on>
-          <Search />
-        </IconButton>
+        <IconButton label="xxs" size="xxs" variant="filled" icon={Search} />
+        <IconButton label="xs" size="xs" variant="filled" icon={Search} />
+        <IconButton label="sm" size="sm" variant="filled" icon={Search} />
+        <IconButton label="md" size="md" variant="filled" icon={Search} />
+        <IconButton label="lg" size="lg" variant="filled" icon={Search} />
+        <IconButton label="ghost" size="md" variant="ghost" icon={Search} />
+        <IconButton
+          label="activo"
+          size="md"
+          variant="filled"
+          pressed
+          icon={Search}
+        />
       </Group>
       <Group title="Chip y StatusChip">
         <Chip active={chip()} onClick={() => setChip(!chip())}>

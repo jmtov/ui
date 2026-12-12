@@ -1,53 +1,78 @@
 // Botón redondo con un solo ícono. Único lugar donde se gestiona el tamaño y el
-// estado activo de los botones-ícono.
-import { createSignal } from 'solid-js';
+// estado activo de los botones-ícono. Los atributos nativos van al <button>; los
+// listeners del tooltip van con `on:` (nativos), así no pisan los de la app.
+import { createSignal, splitProps } from 'solid-js';
+import { Dynamic } from 'solid-js/web';
 import { useTap } from '../../hooks/useTap/useTap';
 import { useTooltip } from '../../hooks/useTooltip/useTooltip';
 import styles from './IconButton.module.css';
 import type { IconButtonProps } from './IconButton.types';
 
 export default function IconButton(props: IconButtonProps) {
+  const [local, native] = splitProps(props, [
+    'label',
+    'icon',
+    'onClick',
+    'size',
+    'variant',
+    'autoSize',
+    'pressed',
+    'class',
+    'disabled',
+    'aria-pressed',
+  ]);
+
   // La acción corre en el `touchend` (ver useTap): en el celular el `click` a
   // veces no llega.
   const tap = useTap({
-    onTap: () => props.onClick?.(),
+    onTap: () => local.onClick?.(),
     handleTouch: () => true,
-    disabled: () => !!props.disabled,
+    disabled: () => !!local.disabled,
   });
 
   // Su `label` también es su tooltip: con el mouse al dejarlo encima, en el
   // celular con un long-press (que no ejecuta la acción del botón).
-  const [button, setButton] = createSignal<HTMLButtonElement>();
-  const tooltip = useTooltip(button, () => props.label);
+  const [button, setButton] = createSignal<HTMLElement>();
+  const tooltip = useTooltip(button, () => local.label);
 
   return (
-    <button
+    <Dynamic
+      component="button"
+      {...native}
       ref={setButton}
       type="button"
-      class={`${styles['icon-btn']} ${styles[`icon-btn--${props.size ?? 'md'}`]} ${styles[`icon-btn--${props.variant ?? 'filled'}`]} ${props.className ?? ''}`}
+      data-part="icon-button"
+      class={[
+        styles['icon-btn'],
+        styles[`icon-btn--${local.size ?? 'sm'}`],
+        styles[`icon-btn--${local.variant ?? 'ghost'}`],
+        local.class,
+      ]
+        .filter(Boolean)
+        .join(' ')}
       classList={{
-        [styles['icon-btn--on']]: !!props.on,
+        [styles['icon-btn--on']]: !!local.pressed,
         [styles['icon-btn--auto-width']]:
-          props.autoSize === 'width' || props.autoSize === 'both',
+          local.autoSize === 'width' || local.autoSize === 'both',
         [styles['icon-btn--auto-height']]:
-          props.autoSize === 'height' || props.autoSize === 'both',
+          local.autoSize === 'height' || local.autoSize === 'both',
       }}
-      aria-label={props.label}
-      aria-pressed={props.on}
-      disabled={props.disabled}
+      aria-label={local.label}
+      aria-pressed={local.pressed ?? local['aria-pressed']}
+      disabled={local.disabled}
       onClick={tap.onClick}
-      onPointerEnter={tooltip.onPointerEnter}
-      onPointerLeave={tooltip.onPointerLeave}
-      onPointerDown={tooltip.onPointerDown}
-      onFocus={tooltip.onFocus}
-      onBlur={tooltip.onBlur}
-      onContextMenu={tooltip.onContextMenu}
-      onTouchStart={(event) => {
+      on:pointerenter={tooltip.onPointerEnter}
+      on:pointerleave={tooltip.onPointerLeave}
+      on:pointerdown={tooltip.onPointerDown}
+      on:focus={tooltip.onFocus}
+      on:blur={tooltip.onBlur}
+      on:contextmenu={tooltip.onContextMenu}
+      on:touchstart={(event) => {
         tap.onTouchStart(event);
         tooltip.onTouchStart(event);
       }}
-      onTouchMove={tooltip.onTouchMove}
-      onTouchEnd={(event) => {
+      on:touchmove={tooltip.onTouchMove}
+      on:touchend={(event) => {
         // un long-press abrió el tooltip: no es un tap, y se cancela el click
         // que vendría después
         if (tooltip.endTouch()) {
@@ -56,12 +81,12 @@ export default function IconButton(props: IconButtonProps) {
         }
         tap.onTouchEnd(event);
       }}
-      onTouchCancel={(event) => {
+      on:touchcancel={(event) => {
         tap.onTouchCancel(event);
         tooltip.onTouchCancel();
       }}
     >
-      {props.children}
-    </button>
+      <Dynamic component={local.icon} />
+    </Dynamic>
   );
 }

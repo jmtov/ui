@@ -1,12 +1,16 @@
 @layer reset, ui;
 @layer ui.tokens, ui.theme, ui.components;
 
+/* Tono: la clase del tono pone --button-tone (el color) y --button-on-tone (el
+   texto sobre ese color). Sin tono, cada variante usa su valor por defecto con
+   var(--button-tone, …). Así no hay una regla por tono y variante. */
 @layer ui.components {
   /* Los :hover van solo en dispositivos con hover real (`@media (hover: hover)`):
      en el celular Safari deja el :hover "pegado" tras un toque y, si eso cambia
      cómo se ve el elemento, se come el primer toque (hay que tocar dos veces
      para que dispare el click). */
   .btn {
+    box-sizing: border-box;
     /* no se encoge dentro de una fila flex: el texto no se recorta con "…" */
     flex: 0 0 auto;
     display: inline-flex;
@@ -20,18 +24,13 @@
     cursor: pointer;
     line-height: 1;
     text-align: center;
+    text-decoration: none;
     /* un long-press pide el tooltip (ver IconButton) */
     -webkit-touch-callout: none;
-    overflow: hidden;
     transition:
       background-color var(--duration-base) var(--ease),
       color var(--duration-base) var(--ease),
       transform var(--duration-fast) var(--ease);
-  }
-
-  .btn.btn--solid {
-    background: var(--fg);
-    color: var(--bg);
   }
 
   .btn:active {
@@ -44,14 +43,24 @@
   }
 
   .btn--outline {
-    border: var(--border-w) solid var(--border);
-    color: var(--fg);
+    border: var(--border-w) solid var(--button-tone, var(--border));
+    color: var(--button-tone, var(--fg));
   }
+
   /* estado sostenido (toggle), mismo lenguaje que .icon-btn--on en ha-pwa */
-  .btn--active {
-    border-color: var(--success);
-    color: var(--success);
-    background: color-mix(in srgb, var(--success) 15%, transparent);
+  .btn--outline.btn--active {
+    border-color: var(--button-tone, var(--success));
+    color: var(--button-tone, var(--success));
+    background: color-mix(
+      in srgb,
+      var(--button-tone, var(--success)) 15%,
+      transparent
+    );
+  }
+
+  .btn--solid {
+    background: var(--button-tone, var(--fg));
+    color: var(--button-on-tone, var(--bg));
   }
 
   .btn.btn--xs {
@@ -60,65 +69,86 @@
     font-size: var(--font-size-xs);
   }
 
+  /* mide al menos lo que un IconButton sm (2.125rem): con solo ícono no queda
+     más chico que eso */
   .btn--sm {
+    min-width: calc(2.125rem * var(--text-scale));
+    min-height: calc(2.125rem * var(--text-scale));
     padding: calc(var(--space-1) * var(--text-scale))
       calc(var(--space-2) * var(--text-scale));
     font-size: var(--font-size-sm);
   }
 
+  .btn--md,
+  .btn--lg {
+    padding: var(--button-padding-y, calc(var(--space-3) * var(--text-scale)))
+      var(--button-padding-x, calc(var(--space-4) * var(--text-scale)));
+  }
+
   .btn--md {
     height: calc(var(--control-size) * var(--text-scale));
     min-width: calc(var(--control-size) * var(--text-scale));
-    padding: var(--button-padding-y, calc(var(--space-3) * var(--text-scale)))
-      var(--button-padding-x, calc(var(--space-4) * var(--text-scale)));
     font-size: var(--font-size-md);
   }
 
-  /* variante "text": el look de los tabs — transparente, sin borde, bordes menos
+  /* como md, más alto y con texto más grande */
+  .btn--lg {
+    height: calc(3.5rem * var(--text-scale));
+    min-width: calc(3.5rem * var(--text-scale));
+    font-size: var(--font-size-lg);
+  }
+
+  /* variante "ghost": el look de los tabs — transparente, sin borde, bordes menos
      redondos. active = seleccionado (fondo neutro, no el verde de --active). */
-  .btn--text {
+  .btn--ghost {
     border: var(--border-w) solid transparent;
     border-radius: var(--button-radius, var(--radius-action));
     padding: calc(var(--space-1) * 1.5 * var(--text-scale))
       calc(var(--space-1) * 3.5 * var(--text-scale));
-    color: var(--muted);
+    color: var(--button-tone, var(--muted));
     font-size: var(--font-size-sm);
   }
 
   @media (hover: hover) {
-    .btn--text:hover {
+    .btn--ghost:hover {
       background: var(--surface-hover);
     }
   }
 
-  .btn--text.btn--active {
+  .btn--ghost.btn--active {
     background: var(--surface-page);
     border-color: transparent;
-    color: var(--fg);
+    color: var(--button-tone, var(--fg));
   }
 
-  /* tono "danger": lo que elimina o descarta, en rojo. Va aparte de la variante
-     (outline/text/solid) porque se combina con cualquiera — los selectores
-     compuestos ganan en especificidad a los de cada variante. */
-  .btn--danger.btn--outline {
-    border-color: var(--danger);
-    color: var(--danger);
+  /* tonos: lo que elimina o descarta (danger), lo que destaca (accent) o
+     confirma (success, warning). Van aparte de la variante porque se combinan con
+     cualquiera. Los compuestos ganan en especificidad a los de cada variante. */
+  .btn--accent {
+    --button-tone: var(--accent);
+    --button-on-tone: var(--on-accent);
+  }
+
+  .btn--success {
+    --button-tone: var(--success);
+    --button-on-tone: var(--bg);
+  }
+
+  .btn--warning {
+    --button-tone: var(--warning);
+    --button-on-tone: var(--bg);
+  }
+
+  .btn--danger {
+    --button-tone: var(--danger);
+    --button-on-tone: var(--on-danger);
   }
 
   @media (hover: hover) {
-    .btn--danger.btn--outline:hover:not(:disabled),
-    .btn--danger.btn--text:hover:not(:disabled) {
-      background: color-mix(in srgb, var(--danger) 12%, transparent);
+    .btn--toned.btn--outline:hover:not(:disabled),
+    .btn--toned.btn--ghost:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--button-tone) 12%, transparent);
     }
-  }
-
-  .btn--danger.btn--text {
-    color: var(--danger);
-  }
-
-  .btn.btn--danger.btn--solid {
-    background: var(--danger);
-    color: var(--on-danger);
   }
 
   .btn__icon {
@@ -131,10 +161,14 @@
     height: calc(1rem * var(--text-scale));
   }
 
+  /* el recorte del texto (con "…") va aquí, no en el botón: así una sombra que
+     el tema le pone al botón no se corta */
   .btn__label {
     display: inline-flex;
     align-items: center;
     gap: var(--space-1);
+    min-width: 0;
+    overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
   }

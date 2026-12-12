@@ -19,12 +19,11 @@ export default function PopoverMenu(props: PopoverMenuProps) {
         label={props.label}
         variant="ghost"
         size="sm"
+        icon={Ellipsis}
         onClick={() => {
           if (anchorRef) overlay.menu(anchorRef, () => props.options);
         }}
-      >
-        <Ellipsis />
-      </IconButton>
+      />
     </span>
   );
 }

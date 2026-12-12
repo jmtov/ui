@@ -73,13 +73,17 @@ const cases: Record<string, () => JSX.Element> = {
   EmptyState: () => (
     <EmptyState title="Nada" action={{ label: 'Crear', onClick: noop }} />
   ),
-  Button: () => <Button label="Guardar">Guardar</Button>,
+  Button: () => (
+    <Button label="Guardar" icon={() => 'x'} tone="accent" pressed>
+      Guardar
+    </Button>
+  ),
   Chip: () => <Chip onClick={noop}>Chip</Chip>,
   ConfirmDialog: () => (
     <ConfirmDialog open title="¿Seguro?" onConfirm={noop} onClose={noop} />
   ),
   GridItem: () => <GridItem title="Celda" onClick={noop} />,
-  IconButton: () => <IconButton label="Ícono">x</IconButton>,
+  IconButton: () => <IconButton label="Ícono" icon={() => 'x'} pressed />,
   ItemGrid: () => <ItemGrid>x</ItemGrid>,
   ListRow: () => <ListRow title="Fila" favorite onClick={noop} />,
   NavBar: () => (

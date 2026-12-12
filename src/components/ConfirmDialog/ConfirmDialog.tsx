@@ -18,7 +18,7 @@ export default function ConfirmDialog(props: ConfirmDialogProps) {
         <div class={styles.actions}>
           <Button
             variant="outline"
-            className={styles.actionButton}
+            class={styles.actionButton}
             disabled={props.pending}
             onClick={props.onClose}
           >
@@ -27,7 +27,7 @@ export default function ConfirmDialog(props: ConfirmDialogProps) {
           <Button
             variant="solid"
             tone="danger"
-            className={styles.actionButton}
+            class={styles.actionButton}
             disabled={props.pending}
             onClick={props.onConfirm}
           >

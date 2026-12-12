@@ -1,66 +1,121 @@
-// Botón con texto (y opcional ícono). Tonto. Copiado de ha-pwa
-// (components/Button) — mismo look (pastilla con borde), mismas variantes.
-import type { JSX } from 'solid-js';
-import { createSignal, Show } from 'solid-js';
+// Botón con texto (y opcional ícono). Tonto: los atributos nativos (onClick,
+// type, disabled, aria-*, data-*, ref…) van al <button>; con `href`, a un <a>.
+// Los listeners del tooltip van con `on:` (nativos), así no pisan los de la app.
+import { createSignal, Show, splitProps } from 'solid-js';
+import { Dynamic } from 'solid-js/web';
 import { useTooltip } from '../../hooks/useTooltip/useTooltip';
 import styles from './Button.module.css';
+import type { ButtonProps } from './Button.types';
+import { isPlainClick, joinClasses } from './Button.utils';
 
-type Props = {
-  className?: string;
-  onClick?: () => void;
-  type?: 'button' | 'submit'; // default "button"
-  children?: JSX.Element;
-  variant?: 'outline' | 'text' | 'solid'; // text = look de tab (transparente, sin borde)
-  // significado del botón, aparte de su estilo: 'danger' (rojo) para lo que
-  // elimina o descarta. Se combina con cualquier `variant`.
-  tone?: 'default' | 'danger'; // default "default"
-  size?: 'xs' | 'sm' | 'md'; // default "md"
-  icon?: JSX.Element; // al inicio
-  active?: boolean; // estado sostenido (toggle) — tinta el botón
-  disabled?: boolean;
-  // nombre accesible y tooltip para un botón que es solo ícono
-  label?: string;
-};
+type ClickHandler = (event: MouseEvent) => void;
 
-export default function Button(props: Props) {
-  const [button, setButton] = createSignal<HTMLButtonElement>();
-  const tooltip = useTooltip(button, () => props.label ?? '');
+export default function Button(props: ButtonProps) {
+  const [local, native] = splitProps(props, [
+    'class',
+    'variant',
+    'tone',
+    'size',
+    'icon',
+    'pressed',
+    'label',
+    'href',
+    'target',
+    'rel',
+    'keepFocus',
+    'children',
+    'onClick',
+    'type',
+    'disabled',
+    'ref',
+    'aria-label',
+    'aria-pressed',
+  ]);
+
+  const [element, setElement] = createSignal<HTMLElement>();
+  const tooltip = useTooltip(element, () => local.label ?? '');
+
+  const isLink = () => !!local.href && !local.disabled;
+
+  const setRef = (el: HTMLElement) => {
+    setElement(el);
+    const ref = local.ref;
+    if (typeof ref === 'function') ref(el as HTMLButtonElement);
+  };
+
+  const callApp = (event: MouseEvent) => {
+    const onClick = local.onClick as ClickHandler | undefined;
+    onClick?.(event);
+  };
+
+  // Con enlace y clic normal: se evita la navegación y se llama a onClick
+  // (navegar sin recargar). Con modificadores, o sin onClick, lo hace el navegador.
+  const onClick = (event: MouseEvent) => {
+    if (isLink()) {
+      if (!isPlainClick(event, local.target)) return;
+      if (!local.onClick) return;
+      event.preventDefault();
+    }
+    callApp(event);
+  };
+
+  const keepFocus = (event: MouseEvent) => {
+    if (local.keepFocus) event.preventDefault();
+  };
+
+  const tone = (): string | undefined =>
+    local.tone && local.tone !== 'default'
+      ? styles[`btn--${local.tone}`]
+      : undefined;
 
   return (
-    <button
-      ref={setButton}
-      type={props.type ?? 'button'}
-      class={`${styles.btn} ${styles[`btn--${props.variant ?? 'outline'}`]} ${styles[`btn--${props.size ?? 'md'}`]} ${props.className || ''}`}
-      classList={{
-        [styles['btn--active']]: !!props.active,
-        [styles['btn--danger']]: props.tone === 'danger',
-      }}
-      aria-pressed={props.active}
-      aria-label={props.label}
-      disabled={props.disabled}
-      onClick={() => props.onClick?.()}
-      onPointerEnter={tooltip.onPointerEnter}
-      onPointerLeave={tooltip.onPointerLeave}
-      onPointerDown={tooltip.onPointerDown}
-      onFocus={tooltip.onFocus}
-      onBlur={tooltip.onBlur}
-      onContextMenu={tooltip.onContextMenu}
-      onTouchStart={tooltip.onTouchStart}
-      onTouchMove={tooltip.onTouchMove}
-      onTouchEnd={(event) => {
+    <Dynamic
+      component={isLink() ? 'a' : 'button'}
+      {...native}
+      ref={setRef}
+      href={isLink() ? local.href : undefined}
+      target={isLink() ? local.target : undefined}
+      rel={isLink() ? local.rel : undefined}
+      type={isLink() ? undefined : (local.type ?? 'button')}
+      disabled={local.disabled}
+      class={joinClasses(
+        styles.btn,
+        styles[`btn--${local.variant ?? 'outline'}`],
+        styles[`btn--${local.size ?? 'md'}`],
+        tone(),
+        local.tone && local.tone !== 'default' && styles['btn--toned'],
+        local.pressed && styles['btn--active'],
+        local.class,
+      )}
+      aria-label={local.label ?? local['aria-label']}
+      aria-pressed={local.pressed ?? local['aria-pressed']}
+      data-part="button"
+      onClick={onClick}
+      on:mousedown={keepFocus}
+      on:pointerenter={tooltip.onPointerEnter}
+      on:pointerleave={tooltip.onPointerLeave}
+      on:pointerdown={tooltip.onPointerDown}
+      on:focus={tooltip.onFocus}
+      on:blur={tooltip.onBlur}
+      on:contextmenu={tooltip.onContextMenu}
+      on:touchstart={tooltip.onTouchStart}
+      on:touchmove={tooltip.onTouchMove}
+      on:touchend={(event: TouchEvent) => {
         // un long-press abrió el tooltip: se cancela el click que vendría después
         if (tooltip.endTouch() && event.cancelable) event.preventDefault();
       }}
-      onTouchCancel={tooltip.onTouchCancel}
+      on:touchcancel={tooltip.onTouchCancel}
     >
-      <Show when={props.icon}>
-        <span class={styles.btn__icon} aria-hidden="true">
-          {props.icon}
-        </span>
+      <Show when={local.icon}>
+        {(icon) => (
+          <span class={styles.btn__icon} aria-hidden="true">
+            <Dynamic component={icon()} />
+          </span>
+        )}
       </Show>
-      <Show when={props.children}>
-        <span class={styles.btn__label}>{props.children}</span>
+      <Show when={local.children}>
+        <span class={styles.btn__label}>{local.children}</span>
       </Show>
-    </button>
+    </Dynamic>
   );
 }

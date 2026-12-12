@@ -34,9 +34,13 @@ export default function ScreenHeader(props: ScreenHeaderProps) {
       >
         <Show when={props.onBack}>
           {(onBack) => (
-            <IconButton label="Volver" size="sm" onClick={() => onBack()()}>
-              <ArrowLeft />
-            </IconButton>
+            <IconButton
+              label="Volver"
+              size="sm"
+              variant="filled"
+              icon={ArrowLeft}
+              onClick={() => onBack()()}
+            />
           )}
         </Show>
         <h2 class={`${styles.title} ${styles[`title--${size()}`]}`}>

@@ -1,16 +1,10 @@
 // Estado vacío: título, descripción opcional, ícono y una acción. Tonto.
 // Compacto para dentro de un panel: el título pasa a <p> para no sumar encabezado.
-import type { Component } from 'solid-js';
 import { Show } from 'solid-js';
 import { Dynamic } from 'solid-js/web';
 import Button from '../Button/Button';
 import styles from './EmptyState.module.css';
 import type { EmptyStateProps } from './EmptyState.types';
-
-// Sin ícono no hay nada que pintar.
-function renderIcon(icon: Component | undefined) {
-  return icon ? <Dynamic component={icon} /> : undefined;
-}
 
 export default function EmptyState(props: EmptyStateProps) {
   return (
@@ -40,11 +34,12 @@ export default function EmptyState(props: EmptyStateProps) {
       <Show when={props.action}>
         {(action) => (
           <Button
-            className={styles.action}
+            class={styles.action}
             variant="outline"
             size={props.compact ? 'sm' : 'md'}
-            icon={renderIcon(action().icon)}
-            onClick={() => action().onClick()}
+            icon={action().icon}
+            href={action().href}
+            onClick={action().onClick}
           >
             {action().label}
           </Button>
