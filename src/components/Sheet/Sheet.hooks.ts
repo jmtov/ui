@@ -79,10 +79,15 @@ export function useSheetDialog(options: {
   function hide(dialog: HTMLDialogElement) {
     if (!unregister) return;
     leaveStack();
-    dialog.dataset.state = 'closing';
     // Con otra hoja debajo sigue modal: si no, saldría por detrás de ella.
     const alone = document.querySelectorAll('dialog[open]').length === 1;
-    if (alone) release(dialog);
+    if (alone) {
+      release(dialog);
+      // reabierto no tiene de dónde transicionar (Chromium saltaba al final):
+      // primero se calcula abierto y recién después sale
+      dialog.getBoundingClientRect();
+    }
+    dialog.dataset.state = 'closing';
     const ms = transitionMs(dialog);
     if (ms <= 0) finish(dialog);
     else timer = setTimeout(() => finish(dialog), ms + CLOSE_GRACE_MS);

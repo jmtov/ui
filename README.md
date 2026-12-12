@@ -84,6 +84,7 @@ Compila directo desde `src/` (no pasa por `node_modules` de ninguna app, así qu
 - `package.json` lleva la condición `solid` en `exports`: es lo que le avisa a `vite-plugin-solid` que este paquete trae JSX para compilar con Solid (sin eso, el dev server lo trata como React y falla con «React is not defined»).
 - `bun test` compila el JSX en modo servidor (`test/preload.ts`). Todo componente nuevo se suma a `src/ssr.test.tsx` (la prueba falla si falta): en servidor no se toca el DOM.
 - Toda hoja CSS empieza con la declaración del orden de capas y va en `@layer ui.*` (lo comprueba `src/styles/layers.test.ts`).
+- Lo que solo pasa en un navegador (hojas, capas, foco) va en `test/browser`: `bun run test:browser`, o con `BROWSER_ENGINE=webkit`.
 - Imports **relativos** dentro del paquete (nada de `@/`: chocaría con el alias de la app).
 - Un componente entra acá si lo usan dos o más apps. Nada de dominio (finanzas, media).
 - Cambio visual → tag nuevo → bump en cada app.
