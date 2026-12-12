@@ -33,9 +33,10 @@ export type {
 } from './components/SegmentedControl/SegmentedControl.types';
 export { default as Sheet } from './components/Sheet/Sheet';
 export type { SheetProps } from './components/Sheet/Sheet.types';
-export { default as Bone } from './components/Skeletons/Bone/Bone';
 export { default as GridItemSkeleton } from './components/Skeletons/GridItem/GridItemSkeleton';
 export { default as RowSkeleton } from './components/Skeletons/Row/RowSkeleton';
+export { default as Skeleton } from './components/Skeletons/Skeleton/Skeleton';
+export type { SkeletonProps } from './components/Skeletons/Skeleton/Skeleton.types';
 export { default as Snackbar } from './components/Snackbar/Snackbar';
 export type {
   SnackbarAction,

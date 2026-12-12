@@ -1,7 +1,7 @@
 // Placeholder de carga para una lista de filas (ListRow): arte + dos líneas de
 // texto, para que el layout no salte cuando llegan los datos.
 import { For } from 'solid-js';
-import Bone from '../Bone/Bone';
+import Skeleton from '../Skeleton/Skeleton';
 import styles from './RowSkeleton.module.css';
 
 export default function RowSkeleton(props: { itemCount?: number }) {
@@ -10,10 +10,10 @@ export default function RowSkeleton(props: { itemCount?: number }) {
       <For each={Array.from({ length: props.itemCount ?? 6 })}>
         {() => (
           <li class={styles.row}>
-            <Bone className={styles.art} />
+            <Skeleton class={styles.art} />
             <div class={styles.titles}>
-              <Bone className={styles.title} />
-              <Bone className={styles.subtitle} />
+              <Skeleton class={styles.title} />
+              <Skeleton class={styles.subtitle} />
             </div>
           </li>
         )}

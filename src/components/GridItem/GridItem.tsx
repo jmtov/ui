@@ -4,7 +4,7 @@
 // principal, no hijo: un botón no puede anidar otro botón (igual que
 // ListRow.trailing).
 import { createSignal, type JSX, Show } from 'solid-js';
-import { boneClass } from '../Skeletons/Bone/Bone';
+import { skeletonClass } from '../Skeletons/Skeleton/Skeleton';
 import styles from './GridItem.module.css';
 
 export default function GridItem(props: {
@@ -46,13 +46,15 @@ export default function GridItem(props: {
         >
           <img
             class={styles.item__art}
-            classList={{ [boneClass]: !loaded() }}
+            classList={{ [skeletonClass]: !loaded() }}
             src={props.image ?? ''}
             alt=""
             onLoad={() => setLoaded(true)}
             style={{
               'aspect-ratio': props.aspectRatio,
               'view-transition-name': props.artTransitionName,
+              // el pulso no fija el alto: aspect-ratio manda
+              '--skeleton-h': 'auto',
             }}
           />
         </Show>

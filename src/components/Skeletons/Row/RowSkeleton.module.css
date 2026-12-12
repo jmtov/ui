@@ -15,10 +15,10 @@
   }
 
   .art {
-    width: var(--row-art-size, 2.75rem);
-    height: var(--row-art-size, 2.75rem);
+    --skeleton-w: var(--row-art-size, 2.75rem);
+    --skeleton-h: var(--row-art-size, 2.75rem);
+    --skeleton-r: calc(var(--row-art-size, 2.75rem) * 0.125);
     flex-shrink: 0;
-    border-radius: calc(var(--row-art-size, 2.75rem) * 0.125);
   }
 
   .titles {
@@ -34,12 +34,12 @@
   }
 
   .title {
-    height: 0.8rem;
-    width: 60%;
+    --skeleton-h: 0.8rem;
+    --skeleton-w: 60%;
   }
 
   .subtitle {
-    height: 0.65rem;
-    width: 35%;
+    --skeleton-h: 0.65rem;
+    --skeleton-w: 35%;
   }
 }

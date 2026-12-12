@@ -20,9 +20,9 @@ import ScreenHeader from './components/ScreenHeader/ScreenHeader';
 import SearchInput from './components/SearchInput/SearchInput';
 import SegmentedControl from './components/SegmentedControl/SegmentedControl';
 import Sheet from './components/Sheet/Sheet';
-import Bone from './components/Skeletons/Bone/Bone';
 import GridItemSkeleton from './components/Skeletons/GridItem/GridItemSkeleton';
 import RowSkeleton from './components/Skeletons/Row/RowSkeleton';
+import Skeleton from './components/Skeletons/Skeleton/Skeleton';
 import Snackbar from './components/Snackbar/Snackbar';
 import StatusChip from './components/StatusChip/StatusChip';
 import SwipeRow from './components/SwipeRow/SwipeRow';
@@ -87,7 +87,7 @@ const cases: Record<string, () => JSX.Element> = {
   ),
   ScreenHeader: () => <ScreenHeader title="Título" onBack={noop} sticky />,
   SearchInput: () => <SearchInput value="a" onInput={noop} />,
-  Bone: () => <Bone />,
+  Skeleton: () => <Skeleton />,
   GridItemSkeleton: () => <GridItemSkeleton />,
   RowSkeleton: () => <RowSkeleton />,
   Snackbar: () => <Snackbar message="Aviso" onClose={noop} />,

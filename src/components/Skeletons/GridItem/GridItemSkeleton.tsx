@@ -3,7 +3,7 @@
 import { For } from 'solid-js';
 import gridStyles from '../../GridItem/GridItem.module.css';
 import ItemGrid from '../../ItemGrid/ItemGrid';
-import Bone from '../Bone/Bone';
+import Skeleton from '../Skeleton/Skeleton';
 import styles from './GridItemSkeleton.module.css';
 
 export default function GridItemSkeleton(props: {
@@ -17,11 +17,12 @@ export default function GridItemSkeleton(props: {
       <For each={Array.from({ length: props.itemCount ?? 8 })}>
         {() => (
           <div class={gridStyles.item}>
-            <Bone
-              className={gridStyles.item__art}
+            <Skeleton
+              class={gridStyles.item__art}
+              height="auto"
               style={{ 'aspect-ratio': props.aspectRatio }}
             />
-            <Bone className={styles.title} />
+            <Skeleton class={styles.title} />
           </div>
         )}
       </For>
