@@ -1,14 +1,14 @@
-// Prototipo de la hoja sobre `<dialog>`: los cuatro casos que decide la base.
+// Los casos que una hoja sobre `<dialog>` tiene que cumplir.
 import Undo from 'lucide-solid/icons/undo-2';
 import { createSignal, For, type JSX } from 'solid-js';
 import {
   Button,
   PopoverMenu,
+  Sheet,
   type SheetLayerProps,
   showToast,
   useOverlay,
 } from '../../src';
-import Sheet from '../../src/components/Sheet/Sheet';
 import { logLine } from '../log';
 
 const ROWS = Array.from({ length: 12 }, (_, i) => `Campo ${i + 1}`);
@@ -204,7 +204,7 @@ function Stacked() {
 export default function DialogSheets() {
   return (
     <>
-      <h2 class="pg__heading">Prototipo con dialog</h2>
+      <h2 class="pg__heading">Lo que decidió la base</h2>
       <Exit />
       <Floating />
       <FromMenu />

@@ -1,7 +1,6 @@
 // API pública del paquete. Cada componente es un default export en su carpeta;
 // acá se re-exportan con nombre. Los estilos viajan con el componente
 // (`.module.css`); los tokens se importan aparte: `@enrique/ui/tokens.css`.
-export { default as BottomSheet } from './components/BottomSheet/BottomSheet';
 export { default as Button } from './components/Button/Button';
 export { default as Chip } from './components/Chip/Chip';
 export { default as ConfirmDialog } from './components/ConfirmDialog/ConfirmDialog';
@@ -25,6 +24,8 @@ export type {
   ScreenHeaderSize,
 } from './components/ScreenHeader/ScreenHeader.types';
 export { default as SearchInput } from './components/SearchInput/SearchInput';
+export { default as Sheet } from './components/Sheet/Sheet';
+export type { SheetProps } from './components/Sheet/Sheet.types';
 export { default as Bone } from './components/Skeletons/Bone/Bone';
 export { default as GridItemSkeleton } from './components/Skeletons/GridItem/GridItemSkeleton';
 export { default as RowSkeleton } from './components/Skeletons/Row/RowSkeleton';

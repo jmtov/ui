@@ -8,7 +8,7 @@ import {
 
 // Swipe horizontal, cualquiera de los dos lados dispara la misma acción
 // (ver SwipeRow) — portado de ha-pwa, mismo primitivo (useDrag) que
-// useBottomSheet, eje x en vez de y. `offset` es cuánto correr la fila
+// useSheetDrag, eje x en vez de y. `offset` es cuánto correr la fila
 // mientras se arrastra.
 export function useSwipeAction(
   ref: () => HTMLElement | undefined,

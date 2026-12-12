@@ -1,9 +1,9 @@
 // Hoja inferior sobre `<dialog>` modal: capa superior, foco atrapado, el resto
-// inerte y velo en `::backdrop`, todo del navegador. Prototipo que reemplazará a
-// BottomSheet (mismas props); por ahora no se exporta desde el índice.
+// inerte y velo en `::backdrop`, todo del navegador. Se cierra con Esc, el velo
+// o arrastrando la cabecera.
 import { children, createSignal, type JSX, Show } from 'solid-js';
 import { retainWhileOpen } from '../../hooks/retainWhileOpen/retainWhileOpen';
-import { useBottomSheet } from '../../hooks/useBottomSheet/useBottomSheet';
+import { useSheetDrag } from '../../hooks/useSheetDrag/useSheetDrag';
 import { useSheetKeyboard } from '../../hooks/useSheetKeyboard/useSheetKeyboard';
 import { useSheetDialog } from './Sheet.hooks';
 import styles from './Sheet.module.css';
@@ -32,7 +32,7 @@ export default function Sheet(props: SheetProps) {
     children(() => props.children),
   );
 
-  const drag = useBottomSheet({
+  const drag = useSheetDrag({
     handle: handleRef,
     height: () => dialogRef()?.offsetHeight ?? 0,
     onDismiss: () => props.onClose(),

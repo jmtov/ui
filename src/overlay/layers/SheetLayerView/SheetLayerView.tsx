@@ -1,5 +1,5 @@
 // Monta el componente de un sheet abierto con `overlay.sheet`. Le pasa sus
-// props más `open`/`onClose`/`close`; el dibujo (BottomSheet) es del componente.
+// props más `open`/`onClose`/`close`; el dibujo (Sheet) es del componente.
 import { Dynamic } from 'solid-js/web';
 import type { SheetLayer } from '../../overlay.types';
 

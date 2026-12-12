@@ -1,7 +1,7 @@
 import { createSignal, For, type JSX, Show } from 'solid-js';
 import {
-  BottomSheet,
   Button,
+  Sheet,
   type SheetLayerProps,
   sheetCloseMs,
   useOverlay,
@@ -34,7 +34,7 @@ function Simple() {
       note="Scrim, Esc y arrastre. Mira la entrada, la salida y que la página de atrás responda al salir."
     >
       <Button onClick={() => setOpen(true)}>Abrir</Button>
-      <BottomSheet
+      <Sheet
         open={open()}
         onClose={() => {
           logLine('simple: onClose');
@@ -45,7 +45,7 @@ function Simple() {
       >
         <p>Contenido corto.</p>
         <Button onClick={() => setOpen(false)}>Cerrar</Button>
-      </BottomSheet>
+      </Sheet>
     </Scenario>
   );
 }
@@ -58,7 +58,7 @@ function FullScreen() {
       note="Contenido largo: el scroll interno no debe mover la página, y el arrastre del asa sí cierra."
     >
       <Button onClick={() => setOpen(true)}>Abrir</Button>
-      <BottomSheet
+      <Sheet
         open={open()}
         onClose={() => setOpen(false)}
         title="Lista larga"
@@ -67,7 +67,7 @@ function FullScreen() {
         <div class="pg__long">
           <For each={LOREM}>{(row) => <div class="pg__card">{row}</div>}</For>
         </div>
-      </BottomSheet>
+      </Sheet>
     </Scenario>
   );
 }
@@ -80,14 +80,14 @@ function WithInput() {
       note="Autofoco del primer campo. En el celular: que el teclado no tape el campo ni deje la hoja a medias."
     >
       <Button onClick={() => setOpen(true)}>Abrir</Button>
-      <BottomSheet open={open()} onClose={() => setOpen(false)} title="Nombre">
+      <Sheet open={open()} onClose={() => setOpen(false)} title="Nombre">
         <input
           type="text"
           placeholder="Escribe algo"
           style={{ width: '100%', padding: '0.75rem' }}
         />
         <Button onClick={() => setOpen(false)}>Listo</Button>
-      </BottomSheet>
+      </Sheet>
     </Scenario>
   );
 }
@@ -101,7 +101,7 @@ function Bleed() {
       note="El texto pone su margen; la fila lo lleva por dentro y al deslizar llega hasta las orillas de la hoja."
     >
       <Button onClick={() => setOpen(true)}>Abrir</Button>
-      <BottomSheet
+      <Sheet
         open={open()}
         onClose={() => setOpen(false)}
         title="Fila deslizable"
@@ -118,7 +118,7 @@ function Bleed() {
         >
           <For each={LOREM}>{(row) => <Button>{row}</Button>}</For>
         </div>
-      </BottomSheet>
+      </Sheet>
     </Scenario>
   );
 }
@@ -132,7 +132,7 @@ function LongForm() {
       note="En el celular: tocar un campo o su etiqueta no debe hacer saltar la hoja; el campo queda sobre el teclado, el resto se ve a través y se llega hasta el final. Al cerrar el teclado no queda un hueco."
     >
       <Button onClick={() => setOpen(true)}>Abrir</Button>
-      <BottomSheet
+      <Sheet
         open={open()}
         onClose={() => setOpen(false)}
         title="Formulario"
@@ -150,7 +150,7 @@ function LongForm() {
           </For>
           <Button onClick={() => setOpen(false)}>Guardar</Button>
         </div>
-      </BottomSheet>
+      </Sheet>
     </Scenario>
   );
 }
@@ -164,7 +164,7 @@ function Emptied() {
       note="Como EntitySheetOverlay: `selected` pasa a null al cerrar. La hoja debe salir con su contenido, no vacía y encogida."
     >
       <Button onClick={() => setSelected('Luz Espejo')}>Abrir</Button>
-      <BottomSheet
+      <Sheet
         open={selected() != null}
         onClose={() => setSelected(null)}
         title={selected() ?? ''}
@@ -181,7 +181,7 @@ function Emptied() {
             </div>
           )}
         </Show>
-      </BottomSheet>
+      </Sheet>
     </Scenario>
   );
 }
@@ -208,9 +208,9 @@ function MountedOnlyWhileOpen() {
     >
       <Button onClick={open}>Abrir</Button>
       <Show when={mounted()}>
-        <BottomSheet open={want()} onClose={close} title="Agregar a playlist">
+        <Sheet open={want()} onClose={close} title="Agregar a playlist">
           <p>Se desmonta tras la salida.</p>
-        </BottomSheet>
+        </Sheet>
       </Show>
     </Scenario>
   );
@@ -226,21 +226,17 @@ function Nested() {
       note="Como Parlantes dentro de Media Controls: el de adentro debe animar entrada y salida, y el de afuera seguir abierto."
     >
       <Button onClick={() => setOuter(true)}>Abrir</Button>
-      <BottomSheet
+      <Sheet
         open={outer()}
         onClose={() => setOuter(false)}
         title="Reproductor"
         fullScreen
       >
         <Button onClick={() => setInner(true)}>Parlantes</Button>
-        <BottomSheet
-          open={inner()}
-          onClose={() => setInner(false)}
-          title="Parlantes"
-        >
+        <Sheet open={inner()} onClose={() => setInner(false)} title="Parlantes">
           <p>Selecciona parlantes.</p>
-        </BottomSheet>
-      </BottomSheet>
+        </Sheet>
+      </Sheet>
     </Scenario>
   );
 }
@@ -274,16 +270,16 @@ function Stress() {
       >
         Abrir → cerrar → reabrir (queda abierta)
       </Button>
-      <BottomSheet open={open()} onClose={() => setOpen(false)} title="Estrés">
+      <Sheet open={open()} onClose={() => setOpen(false)} title="Estrés">
         <p>¿Quedó bien?</p>
-      </BottomSheet>
+      </Sheet>
     </Scenario>
   );
 }
 
 function ResultSheet(props: { name: string } & SheetLayerProps<'ok' | 'otro'>) {
   return (
-    <BottomSheet
+    <Sheet
       open={props.open}
       onClose={props.onClose}
       title={`overlay.sheet · ${props.name}`}
@@ -292,7 +288,7 @@ function ResultSheet(props: { name: string } & SheetLayerProps<'ok' | 'otro'>) {
         <Button onClick={() => props.close('ok')}>Resolver «ok»</Button>
         <Button onClick={() => props.close('otro')}>Resolver «otro»</Button>
       </div>
-    </BottomSheet>
+    </Sheet>
   );
 }
 
@@ -319,7 +315,7 @@ export default function Sheets() {
   return (
     <div class="pg__long">
       <DialogSheets />
-      <h2 class="pg__heading">Hoja actual (popover)</h2>
+      <h2 class="pg__heading">Más casos</h2>
       <Simple />
       <FullScreen />
       <WithInput />

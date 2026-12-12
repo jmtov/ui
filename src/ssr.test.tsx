@@ -5,7 +5,6 @@ import { readdirSync } from 'node:fs';
 import { basename } from 'node:path';
 import type { JSX } from 'solid-js';
 import { renderToString } from 'solid-js/web';
-import BottomSheet from './components/BottomSheet/BottomSheet';
 import Button from './components/Button/Button';
 import Chip from './components/Chip/Chip';
 import ConfirmDialog from './components/ConfirmDialog/ConfirmDialog';
@@ -41,11 +40,6 @@ const noop = () => {};
 const yes = () => true;
 
 const cases: Record<string, () => JSX.Element> = {
-  BottomSheet: () => (
-    <BottomSheet open title="Hoja" onClose={noop}>
-      <input />
-    </BottomSheet>
-  ),
   Sheet: () => (
     <Sheet open title="Hoja" onClose={noop}>
       <input />

@@ -97,7 +97,7 @@
     --leading-tight: 1.25;
     --leading-normal: 1.4;
 
-    /* Duración y curva de las capas (BottomSheet, menús, confirmaciones). Panel y
+    /* Duración y curva de las capas (Sheet, menús, confirmaciones). Panel y
        scrim usan las mismas, para que se muevan como un solo gesto; el desmontaje
        de la capa (overlay.store) lee `--sheet-duration` de acá, así que cambiarla
        en este lugar es todo lo que hace falta. La curva frena fuerte al final: con

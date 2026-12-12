@@ -39,7 +39,7 @@ export interface MenuLayer extends LayerBase {
 }
 
 // Lo que recibe el componente de un sheet abierto con `overlay.sheet`, además
-// de sus propias props. El componente dibuja su propio BottomSheet usando
+// de sus propias props. El componente dibuja su propio Sheet usando
 // `open` y `onClose`, y termina con `close(resultado)`.
 export interface SheetLayerProps<Result = void> {
   open: boolean;

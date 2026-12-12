@@ -13,14 +13,14 @@ Se consume como **fuente** (sin build): la app que lo instala lo compila con su 
 ```ts
 import '@enrique/ui/tokens.css'; // una vez, en el entry
 import '@enrique/ui/themes/dark.css'; // solo si la app usa el tema oscuro
-import { Button, BottomSheet } from '@enrique/ui';
+import { Button, Sheet } from '@enrique/ui';
 ```
 
 Montar `<TooltipHost />` una vez en `App` (lo usan `Button` e `IconButton` con `label`).
 
 ## Qué hay
 
-- **Componentes:** BottomSheet, Button, Chip (toggle), ConfirmDialog, GridItem (celda de grilla con arte, título y acciones), IconButton, ListRow (fila con arte, título y subtítulo), NavBar (sin router: recibe los tabs, con su nombre bajo el ícono y un fondo que se desliza al activo), Tabs (segmentado de pocas opciones, con texto o solo ícono; con `children` es un selector de vistas, con el contenido debajo y el alto animado, y puede llevar su propio estado o ser controlado), PopoverMenu, ScreenHeader (título + volver + derecha, sticky con blur), SearchInput, Skeletons (`Bone`, `RowSkeleton`, `GridItemSkeleton`), StatusChip (lectura, con tonos), SwipeRow, Toast (`<Toast />` una vez en el layout y `showToast()` desde cualquier lado), TooltipHost.
+- **Componentes:** Sheet, Button, Chip (toggle), ConfirmDialog, GridItem (celda de grilla con arte, título y acciones), IconButton, ListRow (fila con arte, título y subtítulo), NavBar (sin router: recibe los tabs, con su nombre bajo el ícono y un fondo que se desliza al activo), Tabs (segmentado de pocas opciones, con texto o solo ícono; con `children` es un selector de vistas, con el contenido debajo y el alto animado, y puede llevar su propio estado o ser controlado), PopoverMenu, ScreenHeader (título + volver + derecha, sticky con blur), SearchInput, Skeletons (`Bone`, `RowSkeleton`, `GridItemSkeleton`), StatusChip (lectura, con tonos), SwipeRow, Toast (`<Toast />` una vez en el layout y `showToast()` desde cualquier lado), TooltipHost.
 - **Capas:** `OverlayProvider` + `useOverlay()` (menús, confirmaciones, sheets).
 - **Hooks:** `useDrag`, `useTap`, `usePill` (el fondo que se desliza hasta el activo), `useAnimatedHeight`, `useDebouncedValue`, `usePolling`, `useSlowLoading`.
 - **Utilidades:** `relativeTime`, `errorMessage`, `mapWithConcurrency`.
