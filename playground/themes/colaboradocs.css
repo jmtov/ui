@@ -1,5 +1,5 @@
-/* Tema «colaboradocs», copiado de colaboradocs/apps/web/src/index.css según el
-   contrato de TOKENS.md. Va sin capa, como el de una app; su reset, en
+/* Tema «colaboradocs», copiado de colaboradocs/apps/web/src/index.css con los
+   nombres de la lib. Va sin capa, como el de una app; su reset, en
    `@layer reset`. No trae el botón «físico» (fase 3). */
 :root[data-pg-theme="colaboradocs"] {
   color-scheme: light;

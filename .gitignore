@@ -1,2 +1,8 @@
 node_modules
 dist
+
+# planes y notas internas: solo en local
+PLAN.md
+INVENTARIO.md
+TOKENS.md
+scripts/inventory.cjs

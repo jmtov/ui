@@ -1,6 +1,6 @@
 # Diseño: qué variable va en cada cosa
 
-Tokens en `src/styles/tokens.css`, paleta en `src/styles/themes/dark.css`; nombres en [`TOKENS.md`](TOKENS.md). Origen: finanzas.
+Tokens en `src/styles/tokens.css`, paleta en `src/styles/themes/dark.css`. Origen: finanzas.
 
 Todo color, margen y capa sale de una variable de `src/index.css` (`:root`).
 **Un componente no escribe un color suelto**: elige la variable que corresponde a

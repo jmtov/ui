@@ -28,7 +28,7 @@ Montar `<TooltipHost />` una vez en `App` (lo usan `Button` e `IconButton` con `
 
 ## Tema
 
-La lib no trae paleta. `tokens.css` tiene forma, escalas, movimiento y derivados; la paleta (`--bg`, `--fg`, `--accent`, `--on-accent`, `--success`, `--warning`, `--danger`, `--on-danger`) la pone la app o `themes/dark.css`. El contrato de nombres está en [`TOKENS.md`](TOKENS.md). Cualquier variable se cambia en el `:root` de la app, sin capa.
+La lib no trae paleta. `tokens.css` tiene forma, escalas, movimiento y derivados; la paleta (`--bg`, `--fg`, `--accent`, `--on-accent`, `--success`, `--warning`, `--danger`, `--on-danger`) la pone la app o `themes/dark.css`. Cualquier variable se cambia en el `:root` de la app, sin capa.
 
 ### Orden de capas
 
@@ -75,10 +75,6 @@ bun run visual   # qué estilos cambiaron contra HEAD (o `bun run visual <ref>`)
 ```
 
 Compila directo desde `src/` (no pasa por `node_modules` de ninguna app, así que no hay caché de Vite que engañe ni hace falta publicar un tag para probar). Una página por familia en `playground/scenarios/`: componentes (todos los botones, chips, campo, barra, encabezado y fila deslizable, para ver el efecto del tema), sheets (simple, pantalla completa, con campo, contenido que se vacía al cerrar, montado solo mientras está abierto, anidado, abrir/cerrar rápido, `overlay.sheet`), menús y confirmaciones. Arriba, «Tema…» abre una hoja con los presets (ui, colaboradocs claro u oscuro; también con `?tema=`), cada variable editable y la marca de las que la lib no usa; sirve para tunear en vivo la forma (radios, texto, espaciado, o cualquier variable por nombre, para probar el override de un componente), el movimiento (duración y curvas), un preset «Cuadrado», cámara lenta y simular «reducir movimiento». Cuando un comportamiento tenga un caso nuevo (algo que falló en una app), súmalo como escenario. No se publica (`files` solo incluye `src`).
-
-## Medir el avance
-
-`node scripts/inventory.cjs` cuenta los usos de primitivos en los repos vecinos (ver `INVENTARIO.md`).
 
 ## Reglas
 
