@@ -22,6 +22,7 @@ function App() {
   const [deshabilitadaClics, setDeshabilitadaClics] = createSignal(0);
   const [filaClics, setFilaClics] = createSignal(0);
   const [trailingClics, setTrailingClics] = createSignal(0);
+  const [filaBotonClics, setFilaBotonClics] = createSignal(0);
   return (
     <>
       <div id="sin-error">
@@ -141,6 +142,43 @@ function App() {
         />
       </div>
 
+      <div id="fila-boton">
+        <FieldRow
+          label="Fecha"
+          as="button"
+          onClick={() => setFilaBotonClics((n) => n + 1)}
+        >
+          <span>Hoy</span>
+        </FieldRow>
+      </div>
+      <div id="etiqueta-for">
+        <FieldRow label="Rango" as="div" labelFor="rango-desde">
+          <FieldInput
+            id="rango-desde"
+            aria-label="Desde"
+            value=""
+            onInput={() => {}}
+          />
+          <FieldInput aria-label="Hasta" value="" onInput={() => {}} />
+        </FieldRow>
+      </div>
+      <div id="etiqueta-clase">
+        <FieldRow label="Clase" labelClass="extra-etiqueta">
+          <FieldInput aria-label="Con clase" value="" onInput={() => {}} />
+        </FieldRow>
+      </div>
+      <div id="etiqueta-oculta">
+        <FieldRow label="Oculta" as="div" labelFor="oculta-campo" labelHidden>
+          <FieldInput
+            id="oculta-campo"
+            aria-label="Nombre accesible"
+            value=""
+            onInput={() => {}}
+          />
+        </FieldRow>
+      </div>
+
+      <p data-testid="fila-boton-clics">{filaBotonClics()}</p>
       <p data-testid="boton-clics">{botonClics()}</p>
       <p data-testid="enlace-clics">{enlaceClics()}</p>
       <p data-testid="deshabilitada-clics">{deshabilitadaClics()}</p>

@@ -22,6 +22,18 @@
     box-shadow: inset 0 0 0 var(--border-w) var(--accent);
   }
 
+  /* fila que es un botón: ocupa todo el ancho, texto como el de la fila */
+  .row--button {
+    width: 100%;
+    box-sizing: border-box;
+    color: inherit;
+    font-family: inherit;
+    font-weight: inherit;
+    text-align: start;
+    cursor: pointer;
+    outline: none;
+  }
+
   .label {
     flex: none;
     min-width: var(--label-width);

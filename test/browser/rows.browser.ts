@@ -186,3 +186,45 @@ test('el trailing de Row no dispara la acción de la fila', async () => {
     .count();
   expect(anidado).toBe(0);
 });
+
+test('FieldRow como botón ocupa la fila y llama onClick', async () => {
+  const fila = page.locator('#fila-boton [data-part=field-row]');
+  expect(await fila.evaluate((el) => el.tagName)).toBe('BUTTON');
+  expect(await fila.getAttribute('type')).toBe('button');
+  // ocupa todo el ancho de su contenedor
+  const raiz = await caja(page.locator('#fila-boton'));
+  const boton = await caja(fila);
+  expect(Math.abs(boton.width - raiz.width)).toBeLessThan(1);
+  await fila.click();
+  expect(await texto('fila-boton-clics')).toBe('1');
+});
+
+test('FieldRow con labelFor enfoca el control al tocar la etiqueta', async () => {
+  const etiqueta = page.locator('#etiqueta-for label');
+  expect(await etiqueta.getAttribute('for')).toBe('rango-desde');
+  await etiqueta.click();
+  const foco = await page.evaluate(() => document.activeElement?.id ?? null);
+  expect(foco).toBe('rango-desde');
+});
+
+test('FieldRow con labelClass suma la clase a la etiqueta', async () => {
+  const etiqueta = page.locator('#etiqueta-clase .extra-etiqueta');
+  expect(await etiqueta.count()).toBe(1);
+  expect(await etiqueta.innerText()).toBe('Clase');
+  // suma a la clase de la fila, no la reemplaza
+  const clases = (await etiqueta.getAttribute('class')) ?? '';
+  expect(clases.trim().split(/\s+/).length).toBeGreaterThanOrEqual(2);
+});
+
+test('FieldRow con labelHidden oculta la etiqueta a lectores de pantalla', async () => {
+  const etiqueta = page.locator('#etiqueta-oculta label');
+  expect(await etiqueta.getAttribute('aria-hidden')).toBe('true');
+  // sigue visible para quien ve la pantalla
+  expect(await etiqueta.isVisible()).toBe(true);
+  // el control se llama por su aria-label, no por la etiqueta oculta
+  expect(
+    await page
+      .getByRole('textbox', { name: 'Nombre accesible', exact: true })
+      .count(),
+  ).toBe(1);
+});

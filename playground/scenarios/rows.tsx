@@ -170,12 +170,37 @@ function Filas() {
   );
 }
 
+function Boton() {
+  const [veces, setVeces] = createSignal(0);
+  return (
+    <Scenario
+      title="4. Fila que es un botón"
+      note="FieldRow as=button: la fila entera es un botón; el valor va a la derecha."
+    >
+      <Group>
+        <FieldRow
+          label="Fecha"
+          as="button"
+          onClick={() => {
+            setVeces((n) => n + 1);
+            logLine('FieldRow botón');
+          }}
+        >
+          <span>Hoy</span>
+        </FieldRow>
+      </Group>
+      <p class="pg__muted">Clics en la fila: {veces()}</p>
+    </Scenario>
+  );
+}
+
 export default function Rows() {
   return (
     <div class="pg__long">
       <Campos />
       <Repetir />
       <Filas />
+      <Boton />
     </div>
   );
 }

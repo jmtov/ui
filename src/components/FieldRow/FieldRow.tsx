@@ -8,24 +8,46 @@ import type { FieldRowProps } from './FieldRow.types';
 
 export default function FieldRow(props: FieldRowProps) {
   const isGroup = () => props.as === 'fieldset';
+  const isButton = () => props.as === 'button';
+  // <label for> solo en la variante div; en las demás no hay label que anidar
+  const htmlFor = () => (props.as === 'div' ? props.labelFor : undefined);
+  const hidden = () => (isGroup() || props.labelHidden ? 'true' : undefined);
   const cls = () =>
-    [styles.row, props.error && styles['row--error'], props.class]
+    [
+      styles.row,
+      isButton() && styles['row--button'],
+      props.error && styles['row--error'],
+      props.class,
+    ]
       .filter(Boolean)
       .join(' ');
+  const labelCls = () =>
+    [styles.label, props.labelClass].filter(Boolean).join(' ');
 
   return (
     <Dynamic
       component={props.as ?? 'label'}
       data-part="field-row"
       class={cls()}
+      type={isButton() ? 'button' : undefined}
+      onClick={props.as === 'button' ? props.onClick : undefined}
     >
       {/* Un legend no se puede acomodar en la fila: se ve su copia (span). */}
       <Show when={isGroup()}>
         <legend class={styles.legend}>{props.label}</legend>
       </Show>
-      <span class={styles.label} aria-hidden={isGroup() ? 'true' : undefined}>
-        {props.label}
-      </span>
+      <Show
+        when={htmlFor()}
+        fallback={
+          <span class={labelCls()} aria-hidden={hidden()}>
+            {props.label}
+          </span>
+        }
+      >
+        <label for={htmlFor()} class={labelCls()} aria-hidden={hidden()}>
+          {props.label}
+        </label>
+      </Show>
       {props.children}
       <Show when={props.error}>
         <span role="alert" data-part="field-row-error" class={styles.error}>

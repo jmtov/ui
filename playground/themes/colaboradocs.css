@@ -98,7 +98,9 @@
 
 :where(:root[data-pg-theme="colaboradocs"])
   :where(
-    button:not(:disabled):not([data-flat]):not([data-part="menu-item"]),
+    button:not(:disabled):not([data-flat]):not([data-part="menu-item"]):not(
+      [data-part="field-row"]
+    ),
     a[data-lift]
   ) {
   --lift: 3px;
@@ -117,7 +119,9 @@
 
 :where(:root[data-pg-theme="colaboradocs"])
   :where(
-    button:not(:disabled):not([data-flat]):not([data-part="menu-item"]),
+    button:not(:disabled):not([data-flat]):not([data-part="menu-item"]):not(
+      [data-part="field-row"]
+    ),
     a[data-lift]
   )::after {
   content: "";
@@ -137,7 +141,9 @@
 
 :where(:root[data-pg-theme="colaboradocs"])
   :where(
-    button:not(:disabled):not([data-flat]):not([data-part="menu-item"]),
+    button:not(:disabled):not([data-flat]):not([data-part="menu-item"]):not(
+      [data-part="field-row"]
+    ),
     a[data-lift]
   )::before {
   content: "";
@@ -159,7 +165,9 @@
 @media (prefers-reduced-motion: no-preference) {
   :where(:root[data-pg-theme="colaboradocs"])
     :where(
-      button:not(:disabled):not([data-flat]):not([data-part="menu-item"]),
+      button:not(:disabled):not([data-flat]):not([data-part="menu-item"]):not(
+        [data-part="field-row"]
+      ),
       a[data-lift]
     ) {
     transition: --t 120ms ease-out;
@@ -169,7 +177,9 @@
 @media (hover: hover) {
   :where(:root[data-pg-theme="colaboradocs"])
     :where(
-      button:not(:disabled):not([data-flat]):not([data-part="menu-item"]),
+      button:not(:disabled):not([data-flat]):not([data-part="menu-item"]):not(
+        [data-part="field-row"]
+      ),
       a[data-lift]
     ):hover {
     --t: var(--lift);
@@ -177,7 +187,9 @@
 
   :where(:root[data-pg-theme="colaboradocs"])
     :where(
-      button:not(:disabled):not([data-flat]):not([data-part="menu-item"]),
+      button:not(:disabled):not([data-flat]):not([data-part="menu-item"]):not(
+        [data-part="field-row"]
+      ),
       a[data-lift]
     ):hover::after {
     pointer-events: auto;
@@ -185,7 +197,9 @@
 
   :where(:root[data-pg-theme="colaboradocs"])
     :where(
-      button:not(:disabled):not([data-flat]):not([data-part="menu-item"]),
+      button:not(:disabled):not([data-flat]):not([data-part="menu-item"]):not(
+        [data-part="field-row"]
+      ),
       a[data-lift]
     ):active {
     --t: calc(var(--lift) * -1);
@@ -194,7 +208,9 @@
 
 :where(:root[data-pg-theme="colaboradocs"])
   :where(
-    button:not(:disabled):not([data-flat]):not([data-part="menu-item"]),
+    button:not(:disabled):not([data-flat]):not([data-part="menu-item"]):not(
+      [data-part="field-row"]
+    ),
     a[data-lift]
   )[aria-pressed="true"] {
   --t: calc(var(--lift) * -1);
