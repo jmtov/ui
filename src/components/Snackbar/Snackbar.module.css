@@ -1,105 +1,110 @@
-/* El ancho lo da `--snackbar-width` (por defecto, el del contenedor hasta un
-   máximo); dónde se coloca, quien lo usa. */
-.snackbar {
-  box-sizing: border-box;
-  width: var(--snackbar-width, min(100%, 37.5rem));
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  padding: var(--space-2) var(--space-4);
-  font-size: var(--font-size-sm);
-  /* mismo cristal que la barra de navegación */
-  background: var(--surface-glass);
-  -webkit-backdrop-filter: blur(1rem);
-  backdrop-filter: var(--default-blur);
-  border: 1px solid var(--line);
-  border-radius: var(--snackbar-radius, var(--space-4));
-  box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.4);
-  /* sale desde abajo: pensado para ir sobre una barra de navegación */
-  transform-origin: bottom center;
-  animation: snackbar-in var(--snackbar-in-duration, 560ms)
-    var(--transition-fn, ease-out) backwards;
-}
+@layer reset, ui;
+@layer ui.tokens, ui.theme, ui.components;
 
-/* crece un toque de más y vuelve a su tamaño */
-@keyframes snackbar-in {
-  from {
-    opacity: 0;
-    transform: scale(0);
-  }
-
-  70% {
-    opacity: 1;
-    transform: scale(1.03);
-  }
-
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-/* la salida: en reversa, a opacidad y escala 0, y ahí se va */
-.snackbar--closing {
-  pointer-events: none;
-  animation: snackbar-out var(--snackbar-out-duration, 300ms)
-    var(--transition-fn, ease-out) forwards;
-}
-
-@keyframes snackbar-out {
-  to {
-    opacity: 0;
-    transform: scale(0);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
+@layer ui.components {
+  /* El ancho lo da `--snackbar-width` (por defecto, el del contenedor hasta un
+     máximo); dónde se coloca, quien lo usa. */
   .snackbar {
-    animation: none;
+    box-sizing: border-box;
+    width: var(--snackbar-width, min(100%, 37.5rem));
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-2) var(--space-4);
+    font-size: var(--font-size-sm);
+    /* mismo cristal que la barra de navegación */
+    background: var(--surface-glass);
+    -webkit-backdrop-filter: blur(1rem);
+    backdrop-filter: var(--surface-glass-filter);
+    border: var(--border-w) solid var(--line);
+    border-radius: var(--snackbar-radius, var(--space-4));
+    box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.4);
+    /* sale desde abajo: pensado para ir sobre una barra de navegación */
+    transform-origin: bottom center;
+    animation: snackbar-in var(--snackbar-in-duration, 560ms) var(--ease-smooth)
+      backwards;
   }
-}
 
-.snackbar--danger {
-  border-color: var(--danger);
-}
+  /* crece un toque de más y vuelve a su tamaño */
+  @keyframes snackbar-in {
+    from {
+      opacity: 0;
+      transform: scale(0);
+    }
 
-.snackbar__icon {
-  flex: none;
-  display: flex;
-}
+    70% {
+      opacity: 1;
+      transform: scale(1.03);
+    }
 
-.snackbar__icon svg {
-  width: 1.25rem;
-  height: 1.25rem;
-}
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
 
-.snackbar--danger .snackbar__icon {
-  color: var(--danger);
-}
+  /* la salida: en reversa, a opacidad y escala 0, y ahí se va */
+  .snackbar--closing {
+    pointer-events: none;
+    animation: snackbar-out var(--snackbar-out-duration, 300ms)
+      var(--ease-smooth) forwards;
+  }
 
-.snackbar__text {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: calc(var(--space-1) / 2);
-}
+  @keyframes snackbar-out {
+    to {
+      opacity: 0;
+      transform: scale(0);
+    }
+  }
 
-.snackbar__message {
-  font-weight: 600;
-}
+  @media (prefers-reduced-motion: reduce) {
+    .snackbar {
+      animation: none;
+    }
+  }
 
-.snackbar__detail {
-  font-size: var(--font-size-xs);
-  color: var(--muted);
-}
+  .snackbar--danger {
+    border-color: var(--danger);
+  }
 
-.snackbar__button {
-  flex: none;
-}
+  .snackbar__icon {
+    flex: none;
+    display: flex;
+  }
 
-/* el ícono ocupa menos que el botón: si no, lo llena de borde a borde */
-.snackbar .snackbar__button svg {
-  width: 1rem;
-  height: 1rem;
+  .snackbar__icon svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .snackbar--danger .snackbar__icon {
+    color: var(--danger);
+  }
+
+  .snackbar__text {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--space-1) / 2);
+  }
+
+  .snackbar__message {
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .snackbar__detail {
+    font-size: var(--font-size-xs);
+    color: var(--muted);
+  }
+
+  .snackbar__button {
+    flex: none;
+  }
+
+  /* el ícono ocupa menos que el botón: si no, lo llena de borde a borde */
+  .snackbar .snackbar__button svg {
+    width: 1rem;
+    height: 1rem;
+  }
 }

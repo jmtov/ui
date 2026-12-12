@@ -1,40 +1,45 @@
-.list {
-  list-style: none;
-  margin: 0;
-  padding: 0 var(--row-pad-x, 0);
-}
+@layer reset, ui;
+@layer ui.tokens, ui.theme, ui.components;
 
-.row {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-}
+@layer ui.components {
+  .list {
+    list-style: none;
+    margin: 0;
+    padding: 0 var(--row-pad-x, 0);
+  }
 
-.art {
-  width: var(--row-art-size, 2.75rem);
-  height: var(--row-art-size, 2.75rem);
-  flex-shrink: 0;
-  border-radius: calc(var(--row-art-size, 2.75rem) * 0.125);
-}
+  .row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
 
-.titles {
-  display: flex;
-  flex-direction: column;
-  gap: calc(var(--space-1) * 1.5);
-  flex: 1;
-  min-width: 0;
-  padding: var(--row-padding-y, var(--space-3)) 0;
-  min-height: var(--row-min-height, 0);
-  justify-content: center;
-  border-bottom: var(--row-border, 1px solid var(--line));
-}
+  .art {
+    width: var(--row-art-size, 2.75rem);
+    height: var(--row-art-size, 2.75rem);
+    flex-shrink: 0;
+    border-radius: calc(var(--row-art-size, 2.75rem) * 0.125);
+  }
 
-.title {
-  height: 0.8rem;
-  width: 60%;
-}
+  .titles {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--space-1) * 1.5);
+    flex: 1;
+    min-width: 0;
+    padding: var(--row-padding-y, var(--space-3)) 0;
+    min-height: var(--row-min-height, 0);
+    justify-content: center;
+    border-bottom: var(--row-border, var(--border-w) solid var(--line));
+  }
 
-.subtitle {
-  height: 0.65rem;
-  width: 35%;
+  .title {
+    height: 0.8rem;
+    width: 60%;
+  }
+
+  .subtitle {
+    height: 0.65rem;
+    width: 35%;
+  }
 }

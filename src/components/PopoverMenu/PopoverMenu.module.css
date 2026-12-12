@@ -1,3 +1,8 @@
-.anchor {
-  display: inline-flex;
+@layer reset, ui;
+@layer ui.tokens, ui.theme, ui.components;
+
+@layer ui.components {
+  .anchor {
+    display: inline-flex;
+  }
 }

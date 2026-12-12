@@ -1,0 +1,89 @@
+/* Tema «colaboradocs», copiado de colaboradocs/apps/web/src/index.css según el
+   contrato de TOKENS.md. Va sin capa, como el de una app; su reset, en
+   `@layer reset`. No trae el botón «físico» (fase 3). */
+:root[data-pg-theme="colaboradocs"] {
+  color-scheme: light;
+  --bg: #fff;
+  --fg: #070707;
+  --muted: color-mix(in srgb, var(--fg) 62%, var(--bg));
+  --faint: color-mix(in srgb, var(--fg) 45%, var(--bg));
+  --accent: #0a6a85;
+  --on-accent: #fff;
+  --success: #1a7f4b;
+  --warning: #92480a;
+  --danger: #b3261e;
+  --on-danger: #fff;
+  --line: color-mix(in srgb, var(--fg) 8%, var(--bg));
+  --border: var(--line);
+  --scrim: rgb(0 0 0 / 45%);
+
+  --surface-page: var(--bg);
+  --surface: var(--bg);
+  --surface-inset: color-mix(in srgb, var(--fg) 5%, var(--bg));
+  --surface-hover: color-mix(in srgb, var(--fg) 5%, var(--bg));
+  --surface-hover-strong: color-mix(in srgb, var(--fg) 8%, var(--bg));
+  --surface-selected: color-mix(in srgb, var(--fg) 14%, var(--bg));
+  --surface-glass: var(--bg);
+  --surface-glass-strong: var(--bg);
+  --surface-glass-filter: none;
+
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-md: 1.0625rem;
+  --font-size-lg: 1.3125rem;
+  --font-size-xl: 1.75rem;
+  --leading-tight: 1.1;
+  --leading-normal: 1.4;
+
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --gutter: max(1rem, env(safe-area-inset-left, 0px))
+    max(1rem, env(safe-area-inset-right, 0px));
+  --control-size: 2.75rem;
+
+  --radius-action: 0;
+  --radius-menu: 0;
+  --radius-surface: 0;
+  --radius-pill: 0;
+  --shadow-menu: 0 8px 28px rgb(0 0 0 / 22%);
+  --shadow-sheet: 0 -10px 40px rgb(0 0 0 / 25%);
+
+  --duration-fast: 100ms;
+  --duration-base: 150ms;
+  --duration-medium: 200ms;
+  --duration-slow: 260ms;
+  --ease-smooth: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+:root[data-pg-theme="colaboradocs"][data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #070707;
+  --fg: #f5f5f5;
+  --accent: #7fcbe3;
+  --on-accent: var(--bg);
+  --success: #7fd6a0;
+  --warning: #f0b070;
+  --danger: #ff8a80;
+}
+
+:root[data-pg-theme="colaboradocs"] body {
+  font-family: var(--font-sans);
+}
+
+:root[data-pg-theme="colaboradocs"] .lucide {
+  stroke-width: 2;
+}
+
+@layer reset {
+  :root[data-pg-theme="colaboradocs"] :where(button, input, textarea) {
+    font: inherit;
+    color: inherit;
+  }
+
+  :root[data-pg-theme="colaboradocs"] :where(button) {
+    cursor: pointer;
+  }
+}

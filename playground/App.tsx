@@ -6,6 +6,7 @@ import Confirms from './scenarios/confirms';
 import Menus from './scenarios/menus';
 import Sheets from './scenarios/sheets';
 import Tuning from './Tuning';
+import { setTheme, THEMES, type ThemeName, theme } from './theme';
 
 const PAGES: Record<string, () => JSX.Element> = {
   componentes: Components,
@@ -28,6 +29,21 @@ export default function App() {
       <p class="pg__muted">
         Compila directo desde src/. Los cambios se ven al guardar.
       </p>
+
+      <h2>Tema</h2>
+      <nav class="pg__nav">
+        <For each={Object.keys(THEMES) as ThemeName[]}>
+          {(name) => (
+            <Button
+              size="sm"
+              active={theme() === name}
+              onClick={() => setTheme(name)}
+            >
+              {name}
+            </Button>
+          )}
+        </For>
+      </nav>
 
       <h2>Tuning</h2>
       <Tuning />

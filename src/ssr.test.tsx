@@ -1,0 +1,169 @@
+// Render en servidor (pre-render de las apps): sin `document` ni `window`,
+// montar y desmontar cada componente no puede tocar el DOM.
+import { describe, expect, it } from 'bun:test';
+import { readdirSync } from 'node:fs';
+import { basename } from 'node:path';
+import type { JSX } from 'solid-js';
+import { renderToString } from 'solid-js/web';
+import BottomSheet from './components/BottomSheet/BottomSheet';
+import Button from './components/Button/Button';
+import Chip from './components/Chip/Chip';
+import ConfirmDialog from './components/ConfirmDialog/ConfirmDialog';
+import GridItem from './components/GridItem/GridItem';
+import IconButton from './components/IconButton/IconButton';
+import ItemGrid from './components/ItemGrid/ItemGrid';
+import ListRow from './components/ListRow/ListRow';
+import NavBar from './components/NavBar/NavBar';
+import PopoverMenu from './components/PopoverMenu/PopoverMenu';
+import ScreenHeader from './components/ScreenHeader/ScreenHeader';
+import SearchInput from './components/SearchInput/SearchInput';
+import Bone from './components/Skeletons/Bone/Bone';
+import GridItemSkeleton from './components/Skeletons/GridItem/GridItemSkeleton';
+import RowSkeleton from './components/Skeletons/Row/RowSkeleton';
+import Snackbar from './components/Snackbar/Snackbar';
+import StatusChip from './components/StatusChip/StatusChip';
+import SwipeRow from './components/SwipeRow/SwipeRow';
+import Tabs from './components/Tabs/Tabs';
+import TextMarquee from './components/TextMarquee/TextMarquee';
+import Toast from './components/Toast/Toast';
+import TooltipHost from './components/TooltipHost/TooltipHost';
+import ConfirmLayerView from './overlay/layers/ConfirmLayerView/ConfirmLayerView';
+import MenuLayerView from './overlay/layers/MenuLayerView/MenuLayerView';
+import SheetLayerView from './overlay/layers/SheetLayerView/SheetLayerView';
+import SnackbarLayerView from './overlay/layers/SnackbarLayerView/SnackbarLayerView';
+import OverlayHost from './overlay/OverlayHost';
+import OverlayProvider from './overlay/OverlayProvider';
+import SnackbarOutlet from './overlay/SnackbarOutlet';
+
+const noop = () => {};
+const yes = () => true;
+
+const cases: Record<string, () => JSX.Element> = {
+  BottomSheet: () => (
+    <BottomSheet open title="Hoja" onClose={noop}>
+      <input />
+    </BottomSheet>
+  ),
+  Button: () => <Button label="Guardar">Guardar</Button>,
+  Chip: () => <Chip onClick={noop}>Chip</Chip>,
+  ConfirmDialog: () => (
+    <ConfirmDialog open title="¿Seguro?" onConfirm={noop} onClose={noop} />
+  ),
+  GridItem: () => <GridItem title="Celda" onClick={noop} />,
+  IconButton: () => <IconButton label="Ícono">x</IconButton>,
+  ItemGrid: () => <ItemGrid>x</ItemGrid>,
+  ListRow: () => <ListRow title="Fila" favorite onClick={noop} />,
+  NavBar: () => (
+    <NavBar
+      label="Secciones"
+      tabs={[{ label: 'A', icon: () => 'x', active: true, onSelect: noop }]}
+    />
+  ),
+  PopoverMenu: () => (
+    <OverlayProvider>
+      <PopoverMenu label="Más" options={[]} />
+    </OverlayProvider>
+  ),
+  ScreenHeader: () => <ScreenHeader title="Título" onBack={noop} sticky />,
+  SearchInput: () => <SearchInput value="a" onInput={noop} />,
+  Bone: () => <Bone />,
+  GridItemSkeleton: () => <GridItemSkeleton />,
+  RowSkeleton: () => <RowSkeleton />,
+  Snackbar: () => <Snackbar message="Aviso" onClose={noop} />,
+  StatusChip: () => <StatusChip label="Estado">ok</StatusChip>,
+  SwipeRow: () => (
+    <SwipeRow icon="x" onTrigger={noop}>
+      x
+    </SwipeRow>
+  ),
+  Tabs: () => (
+    <Tabs
+      label="Vistas"
+      tabs={[{ key: 'a', name: 'A' }]}
+      active="a"
+      onSelect={noop}
+    />
+  ),
+  TextMarquee: () => <TextMarquee text="Largo" />,
+  Toast: () => <Toast />,
+  TooltipHost: () => <TooltipHost />,
+  ConfirmLayerView: () => (
+    <ConfirmLayerView
+      layer={{
+        kind: 'confirm',
+        id: 1,
+        options: { title: '¿Seguro?' },
+        open: yes,
+        pending: () => false,
+        cancel: noop,
+        accept: async () => {},
+      }}
+    />
+  ),
+  MenuLayerView: () => (
+    <MenuLayerView
+      layer={{
+        kind: 'menu',
+        id: 2,
+        anchor: undefined as unknown as HTMLElement,
+        options: () => [],
+        open: yes,
+        cancel: noop,
+      }}
+    />
+  ),
+  SheetLayerView: () => (
+    <SheetLayerView
+      layer={{
+        kind: 'sheet',
+        id: 3,
+        component: () => <p>x</p>,
+        props: {},
+        open: yes,
+        close: noop,
+        cancel: noop,
+      }}
+    />
+  ),
+  SnackbarLayerView: () => (
+    <SnackbarLayerView
+      layer={{
+        kind: 'snackbar',
+        id: 4,
+        options: () => ({ message: 'Aviso' }),
+        open: yes,
+        cancel: noop,
+      }}
+    />
+  ),
+  OverlayHost: () => <OverlayHost layers={() => []} />,
+  OverlayProvider: () => <OverlayProvider>x</OverlayProvider>,
+  SnackbarOutlet: () => (
+    <OverlayProvider>
+      <SnackbarOutlet />
+    </OverlayProvider>
+  ),
+};
+
+describe('render en servidor', () => {
+  it('corre sin DOM', () => {
+    expect(typeof document).toBe('undefined');
+    expect(typeof window).toBe('undefined');
+  });
+
+  it('cubre todos los componentes de src', () => {
+    const files = readdirSync(import.meta.dir, { recursive: true })
+      .map(String)
+      .filter((file) => file.endsWith('.tsx') && !file.endsWith('.test.tsx'))
+      .map((file) => basename(file, '.tsx'));
+    expect(Object.keys(cases).sort()).toEqual(files.sort());
+  });
+
+  for (const [name, render] of Object.entries(cases)) {
+    it(name, async () => {
+      expect(() => renderToString(render)).not.toThrow();
+      // Solid limpia la raíz en la tarea siguiente: ahí corren los `onCleanup`.
+      await Bun.sleep(0);
+    });
+  }
+});

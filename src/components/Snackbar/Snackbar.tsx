@@ -5,7 +5,7 @@
 // inferior, pensado para salir sobre una barra de navegación, y con `closing`
 // hace la animación en reversa. No decide cuándo se monta: se abre con
 // `overlay.snackbar`, que lo desmonta al terminar la salida.
-import { IconX } from '@tabler/icons-solidjs';
+import X from 'lucide-solid/icons/x';
 import { Show } from 'solid-js';
 import IconButton from '../IconButton/IconButton';
 import TextMarquee from '../TextMarquee/TextMarquee';
@@ -68,7 +68,7 @@ export default function Snackbar(props: SnackbarProps) {
             className={styles.snackbar__button}
             onClick={close()}
           >
-            <IconX />
+            <X />
           </IconButton>
         )}
       </Show>

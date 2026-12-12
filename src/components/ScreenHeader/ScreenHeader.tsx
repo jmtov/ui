@@ -1,7 +1,7 @@
 // Header de pantalla: título + flecha atrás opcional a la izquierda y contenido
 // libre a la derecha. Tonto — `onBack` ya viene resuelto. Sticky, el fondo/blur
 // aparece recién al scrollear.
-import { IconArrowLeft } from '@tabler/icons-solidjs';
+import ArrowLeft from 'lucide-solid/icons/arrow-left';
 import { createSignal, onCleanup, onMount, Show } from 'solid-js';
 import IconButton from '../IconButton/IconButton';
 import { SCROLLED_THRESHOLD_PX } from './ScreenHeader.constants';
@@ -31,7 +31,7 @@ export default function ScreenHeader(props: ScreenHeaderProps) {
         <Show when={props.onBack}>
           {(onBack) => (
             <IconButton label="Volver" size="sm" onClick={() => onBack()()}>
-              <IconArrowLeft />
+              <ArrowLeft />
             </IconButton>
           )}
         </Show>

@@ -8,6 +8,7 @@ import {
   Show,
   untrack,
 } from 'solid-js';
+import { isServer } from 'solid-js/web';
 import { useBottomSheet } from '../../hooks/useBottomSheet/useBottomSheet';
 import { inertOutside } from '../../inert/inertOutside';
 import styles from './BottomSheet.module.css';
@@ -299,7 +300,8 @@ export default function BottomSheet(props: {
       /* popover no soportado (Safari viejo) */
     }
   });
-  onCleanup(() => cancelAnimationFrame(frame));
+  // En el pre-render no hay `cancelAnimationFrame` y los `onCleanup` sí corren.
+  if (!isServer) onCleanup(() => cancelAnimationFrame(frame));
 
   // el navegador lo cierra solo (Esc / light-dismiss) -> sincronizar estado
   createEffect(() => {

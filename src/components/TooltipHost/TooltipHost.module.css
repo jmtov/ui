@@ -1,45 +1,50 @@
-/* Encima del botón, centrado; debajo si el botón está arriba de todo (el header:
-   ahí arriba queda bajo la barra de estado). */
-.tooltip {
-  position: fixed;
-  position-anchor: --tooltip-anchor;
-  position-area: top;
-  position-try-fallbacks: flip-block;
-  margin: var(--space-2) 0;
-  padding: calc(var(--space-1) * 1.5) var(--space-3);
-  border: 1px solid var(--line);
-  border-radius: var(--tooltip-radius, var(--radius-pill));
-  background: var(--surface-glass-strong);
-  -webkit-backdrop-filter: var(--default-blur);
-  backdrop-filter: var(--default-blur);
-  color: var(--fg);
-  font-size: var(--font-size-xs);
-  line-height: 1.25;
-  white-space: nowrap;
-  pointer-events: none;
+@layer reset, ui;
+@layer ui.tokens, ui.theme, ui.components;
 
-  transition:
-    opacity 140ms var(--transition-fn),
-    display 140ms allow-discrete,
-    overlay 140ms allow-discrete;
-}
+@layer ui.components {
+  /* Encima del botón, centrado; debajo si el botón está arriba de todo (el header:
+     ahí arriba queda bajo la barra de estado). */
+  .tooltip {
+    position: fixed;
+    position-anchor: --tooltip-anchor;
+    position-area: top;
+    position-try-fallbacks: flip-block;
+    margin: var(--space-2) 0;
+    padding: calc(var(--space-1) * 1.5) var(--space-3);
+    border: var(--border-w) solid var(--line);
+    border-radius: var(--tooltip-radius, var(--radius-pill));
+    background: var(--surface-glass-strong);
+    -webkit-backdrop-filter: var(--surface-glass-filter);
+    backdrop-filter: var(--surface-glass-filter);
+    color: var(--fg);
+    font-size: var(--font-size-xs);
+    line-height: var(--leading-tight);
+    white-space: nowrap;
+    pointer-events: none;
 
-.tooltip[data-side="bottom"] {
-  position-area: bottom;
-}
+    transition:
+      opacity 140ms var(--ease-smooth),
+      display 140ms allow-discrete,
+      overlay 140ms allow-discrete;
+  }
 
-.tooltip:not(:popover-open) {
-  opacity: 0;
-}
+  .tooltip[data-side="bottom"] {
+    position-area: bottom;
+  }
 
-@starting-style {
-  .tooltip:popover-open {
+  .tooltip:not(:popover-open) {
     opacity: 0;
   }
-}
 
-@media (prefers-reduced-motion: reduce) {
-  .tooltip {
-    transition: none;
+  @starting-style {
+    .tooltip:popover-open {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tooltip {
+      transition: none;
+    }
   }
 }

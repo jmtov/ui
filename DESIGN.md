@@ -1,6 +1,6 @@
 # Diseño: qué variable va en cada cosa
 
-Tokens en `src/styles/tokens.css`. Origen: finanzas.
+Tokens en `src/styles/tokens.css`, paleta en `src/styles/themes/dark.css`; nombres en [`TOKENS.md`](TOKENS.md). Origen: finanzas.
 
 Todo color, margen y capa sale de una variable de `src/index.css` (`:root`).
 **Un componente no escribe un color suelto**: elige la variable que corresponde a
@@ -24,7 +24,7 @@ Un fondo es de una de estas clases, según lo que es. Pregúntate en este orden:
 |---|---|
 | `--surface-page` | La página (`--bg`). Lo que debe verse «como el fondo» |
 | `--surface` | Lo que se levanta de la página |
-| `--surface-glass` | Lo que flota, translúcido, con `--default-blur` |
+| `--surface-glass` | Lo que flota, translúcido, con `--surface-glass-filter` |
 | `--surface-glass-strong` | Lo mismo, casi opaco |
 | `--surface-inset` | Lo que va dentro de una superficie |
 | `--surface-hover` | Hover o toque, sutil |
@@ -59,7 +59,7 @@ entorno, `--font-scale-detail / secondary / code` (em).
 
 ## Espaciado
 
-- **`--page-padding-x`**: el margen a los lados de toda pantalla. Lo usan los
+- **`--gutter`** (puede traer un valor por lado: usarlo con `padding-inline`): el margen a los lados de toda pantalla. Lo usan los
   encabezados, listas, tarjetas, la tabla, la Distribución y la pila de cards.
   Cambiarlo ahí lo cambia en todas las pantallas. Un componente que va de punta
   a punta pone el margen en sí mismo con esta variable, no su padre.
@@ -73,6 +73,6 @@ un número suelto (hoy `--z-fixed`). Huecos de a 10 para meter una nueva en medi
 
 ## Movimiento
 
-- `--transition-fn`: la curva de las animaciones de la app.
+- `--ease` para color y opacidad, `--ease-smooth` para desplazamientos; duraciones `--duration-fast … slow`.
 - Se respeta `prefers-reduced-motion`.
 

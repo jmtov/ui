@@ -1,61 +1,66 @@
-.text-marquee {
-  overflow: hidden;
-  min-width: 0;
-}
+@layer reset, ui;
+@layer ui.tokens, ui.theme, ui.components;
 
-/* Si no cabe, los bordes se desvanecen en vez de cortarse de golpe (como el
-   difuminado de la cabecera). En reposo solo el derecho, para no comerse la
-   primera letra; el izquierdo aparece mientras se desliza. */
-@property --text-marquee-fade-start {
-  syntax: "<length>";
-  inherits: false;
-  initial-value: 0px;
-}
+@layer ui.components {
+  .text-marquee {
+    overflow: hidden;
+    min-width: 0;
+  }
 
-.text-marquee--overflow {
-  --text-marquee-fade: var(--space-4);
-  transition: --text-marquee-fade-start 0.3s;
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent,
-    #000 var(--text-marquee-fade-start),
-    #000 calc(100% - var(--text-marquee-fade)),
-    transparent
-  );
-  mask-image: linear-gradient(
-    to right,
-    transparent,
-    #000 var(--text-marquee-fade-start),
-    #000 calc(100% - var(--text-marquee-fade)),
-    transparent
-  );
-}
+  /* Si no cabe, los bordes se desvanecen en vez de cortarse de golpe (como el
+     difuminado de la cabecera). En reposo solo el derecho, para no comerse la
+     primera letra; el izquierdo aparece mientras se desliza. */
+  @property --text-marquee-fade-start {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 0px;
+  }
 
-.text-marquee--moving {
-  --text-marquee-fade-start: var(--text-marquee-fade);
-}
+  .text-marquee--overflow {
+    --text-marquee-fade: var(--space-4);
+    transition: --text-marquee-fade-start var(--duration-slow) var(--ease);
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 var(--text-marquee-fade-start),
+      #000 calc(100% - var(--text-marquee-fade)),
+      transparent
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 var(--text-marquee-fade-start),
+      #000 calc(100% - var(--text-marquee-fade)),
+      transparent
+    );
+  }
 
-.text-marquee__track {
-  display: inline-flex;
-  /* el JS lo lee del estilo calculado, no hay una constante que mantener igual */
-  gap: calc(var(--space-4) * 2);
-  width: max-content;
-  flex: none; /* dentro de un contenedor flex no se encoge: sería medir mal */
-}
+  .text-marquee--moving {
+    --text-marquee-fade-start: var(--text-marquee-fade);
+  }
 
-.text-marquee__track--animate {
-  /* 1 vuelta por vez, no `infinite` — el reinicio con pausa lo maneja JS
-     (ver TextMarquee.tsx), un % fijo en @keyframes no da "1s" parejo para
-     textos de largo distinto. */
-  animation: text-marquee-scroll var(--marquee-duration, 8s) linear 1;
-}
+  .text-marquee__track {
+    display: inline-flex;
+    /* el JS lo lee del estilo calculado, no hay una constante que mantener igual */
+    gap: calc(var(--space-4) * 2);
+    width: max-content;
+    flex: none; /* dentro de un contenedor flex no se encoge: sería medir mal */
+  }
 
-.text-marquee__text {
-  white-space: nowrap;
-}
+  .text-marquee__track--animate {
+    /* 1 vuelta por vez, no `infinite` — el reinicio con pausa lo maneja JS
+       (ver TextMarquee.tsx), un % fijo en @keyframes no da "1s" parejo para
+       textos de largo distinto. */
+    animation: text-marquee-scroll var(--marquee-duration, 8s) linear 1;
+  }
 
-@keyframes text-marquee-scroll {
-  to {
-    transform: translateX(calc(-1 * var(--marquee-distance, 0px)));
+  .text-marquee__text {
+    white-space: nowrap;
+  }
+
+  @keyframes text-marquee-scroll {
+    to {
+      transform: translateX(calc(-1 * var(--marquee-distance, 0px)));
+    }
   }
 }

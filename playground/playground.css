@@ -18,14 +18,17 @@ body {
     sans-serif;
 }
 
-button {
-  font: inherit;
+@layer reset {
+  button {
+    font: inherit;
+  }
 }
 
 .pg {
   max-width: 760px;
   margin: 0 auto;
-  padding: 1rem var(--page-padding-x) 6rem;
+  padding-block: 1rem 6rem;
+  padding-inline: var(--gutter);
 }
 
 .pg h1 {

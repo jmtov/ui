@@ -1,67 +1,72 @@
-.chip {
-  --chip-color: var(--muted);
-  --chip-border: var(--border);
-  --chip-bg: transparent;
+@layer reset, ui;
+@layer ui.tokens, ui.theme, ui.components;
 
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
-  padding: calc(var(--space-1) / 2) var(--space-2);
-  border: 1px solid var(--chip-border);
-  border-radius: var(--status-chip-radius, var(--radius-action));
-  background: var(--chip-bg);
-  color: var(--chip-color);
-  font-size: var(--font-size-xs);
-  line-height: 1.25;
-  white-space: nowrap;
-}
+@layer ui.components {
+  .chip {
+    --chip-color: var(--muted);
+    --chip-border: var(--border);
+    --chip-bg: transparent;
 
-.chip--subtle {
-  --chip-border: transparent;
-  --chip-bg: var(--surface-inset);
-}
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    padding: calc(var(--space-1) / 2) var(--space-2);
+    border: var(--border-w) solid var(--chip-border);
+    border-radius: var(--status-chip-radius, var(--radius-action));
+    background: var(--chip-bg);
+    color: var(--chip-color);
+    font-size: var(--font-size-xs);
+    line-height: var(--leading-tight);
+    white-space: nowrap;
+  }
 
-.chip--ok {
-  --chip-color: var(--success);
-}
+  .chip--subtle {
+    --chip-border: transparent;
+    --chip-bg: var(--surface-inset);
+  }
 
-.chip--warn {
-  --chip-color: var(--warning);
-}
+  .chip--ok {
+    --chip-color: var(--success);
+  }
 
-.chip--bad {
-  --chip-color: var(--danger);
-}
+  .chip--warn {
+    --chip-color: var(--warning);
+  }
 
-.chip--ok,
-.chip--warn,
-.chip--bad {
-  --chip-border: color-mix(in srgb, var(--chip-color) 45%, var(--line));
-  --chip-bg: color-mix(in srgb, var(--chip-color) 12%, transparent);
-}
+  .chip--bad {
+    --chip-color: var(--danger);
+  }
 
-.icon {
-  display: flex;
-}
+  .chip--ok,
+  .chip--warn,
+  .chip--bad {
+    --chip-border: color-mix(in srgb, var(--chip-color) 45%, var(--line));
+    --chip-bg: color-mix(in srgb, var(--chip-color) 12%, transparent);
+  }
 
-.icon svg {
-  width: 0.875rem;
-  height: 0.875rem;
-}
+  .icon {
+    display: flex;
+  }
 
-.label {
-  text-transform: capitalize;
-}
+  .icon svg {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
 
-/* el valor se destaca; en un chip con tono hereda su color */
-.value {
-  color: var(--fg);
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
+  .label {
+    text-transform: capitalize;
+  }
 
-.chip--ok .value,
-.chip--warn .value,
-.chip--bad .value {
-  color: inherit;
+  /* el valor se destaca; en un chip con tono hereda su color */
+  .value {
+    color: var(--fg);
+    font-weight: var(--font-weight-semibold);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .chip--ok .value,
+  .chip--warn .value,
+  .chip--bad .value {
+    color: inherit;
+  }
 }
