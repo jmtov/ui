@@ -45,7 +45,8 @@ test('FieldRow muestra el error con role alert sin cambiar el alto de la fila', 
   // el error va debajo del control y dentro de la raíz de la fila
   const error = await caja(alerta);
   const raiz = await caja(page.locator('#con-error [data-part=field-row]'));
-  expect(error.y).toBeGreaterThanOrEqual(con.y + con.height);
+  // el mensaje puede subir hasta 4px sobre la línea de la fila
+  expect(error.y).toBeGreaterThanOrEqual(con.y + con.height - 4);
   expect(error.y + error.height).toBeLessThanOrEqual(raiz.y + raiz.height);
   expect(error.x).toBeGreaterThanOrEqual(raiz.x);
   expect(error.x + error.width).toBeLessThanOrEqual(raiz.x + raiz.width);

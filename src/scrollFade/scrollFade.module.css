@@ -1,0 +1,24 @@
+@layer reset, ui;
+@layer ui.tokens, ui.theme, ui.components;
+
+@layer ui.components {
+  .fade {
+    --_start: 0px;
+    --_end: 0px;
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 var(--_start),
+      #000 calc(100% - var(--_end)),
+      transparent
+    );
+  }
+
+  .fade[data-fade-start] {
+    --_start: var(--scroll-fade-size, var(--space-7));
+  }
+
+  .fade[data-fade-end] {
+    --_end: var(--scroll-fade-size, var(--space-7));
+  }
+}

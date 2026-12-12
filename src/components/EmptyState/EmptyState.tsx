@@ -13,6 +13,7 @@ export default function EmptyState(props: EmptyStateProps) {
       classList={{
         [styles.compact]: !!props.compact,
         [styles['no-icon']]: !props.icon,
+        [styles['no-description']]: !props.description,
       }}
       data-part="empty-state"
       data-compact={props.compact ? '' : undefined}

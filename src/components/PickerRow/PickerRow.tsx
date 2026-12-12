@@ -16,10 +16,16 @@ export default function PickerRow(props: PickerRowProps) {
     'onInput',
     'class',
     'error',
+    'hint',
   ]);
 
   return (
-    <FieldRow label={local.label} class={local.class} error={local.error}>
+    <FieldRow
+      label={local.label}
+      class={local.class}
+      error={local.error}
+      hint={local.hint}
+    >
       <span data-part="picker-row-value" class={styles.value}>
         <span aria-hidden="true">{local.text}</span>
         <FieldInput

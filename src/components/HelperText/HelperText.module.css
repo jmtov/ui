@@ -17,6 +17,7 @@
 
   .helper[data-tone="danger"] {
     color: var(--danger);
+    font-size: var(--field-error-font-size, var(--font-size-xs));
   }
 
   .icon {

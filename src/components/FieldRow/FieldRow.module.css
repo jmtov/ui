@@ -5,12 +5,19 @@
   /* La base de una fila: etiqueta a la izquierda, valor a la derecha. */
   .row {
     --row-height: var(--field-row-height, 3rem);
+    /* el mismo aire arriba y abajo en todas las filas, tengan lo que tengan */
+    --row-pad: var(--field-padding-block, var(--space-3));
+    --row-line: calc(var(--row-height) - 2 * var(--row-pad));
+    box-sizing: border-box;
+    /* un `fieldset` no encoge por defecto: sin esto, un control que se desplaza
+       ensancha la página en vez de desplazarse */
+    min-width: 0;
     display: flex;
     align-items: center;
     gap: var(--space-4);
     min-height: var(--row-height);
     margin: 0;
-    padding: 0 var(--space-4);
+    padding: var(--row-pad) var(--space-4);
     border: none;
     background: var(--surface);
     font-size: var(--field-font-size, var(--font-size-sm));
@@ -39,25 +46,85 @@
     color: var(--field-label-color, inherit);
   }
 
-  /* con error, la fila pasa a dos líneas; el mensaje ocupa todo el ancho */
-  .row--error {
+  /* con error o nota, la fila pasa a dos líneas; el mensaje ocupa todo el ancho */
+  .row--lines {
     flex-wrap: wrap;
-    row-gap: 0;
+    row-gap: var(--space-1);
   }
 
   /* Un puntal sin ancho da a la primera línea el alto de la fila, así todo se
      centra igual que sin error. El margen anula el gap que le seguiría. */
-  .row--error::before {
+  .row--lines::before {
     content: "";
-    height: var(--row-height);
+    height: var(--row-line);
     margin-inline-end: calc(-1 * var(--space-4));
   }
 
-  /* el margen lateral ya lo pone la fila */
+  /* El mensaje se despliega: la altura pasa de 0 a la suya sin saltos. */
   .row > .error {
     flex: 0 0 100%;
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows var(--duration-medium) var(--ease),
+      margin var(--duration-medium) var(--ease),
+      opacity var(--duration-medium) var(--ease);
+  }
+
+  .row > .error[data-open] {
+    grid-template-rows: 1fr;
+    /* para acercarlo o alejarlo de la línea */
+    margin-block-start: var(--field-helper-offset, 0px);
+    opacity: 1;
+  }
+
+  /* la primera vez entra desde cerrado */
+  @starting-style {
+    .row > .error[data-open] {
+      grid-template-rows: 0fr;
+      opacity: 0;
+    }
+  }
+
+  .error__clip {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  /* el margen lateral ya lo pone la fila */
+  .error .error__text,
+  .error .hint__text {
     padding-inline: 0;
-    padding-block-end: var(--space-3);
+    padding-block: 0 var(--field-helper-padding, 0px);
+  }
+
+  /* la nota va con el mismo tamaño que el error (gana al de HelperText) */
+  .error .hint__text {
+    font-size: var(--field-error-font-size, var(--font-size-xs));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .row > .error {
+      transition: none;
+    }
+  }
+
+  /* etiqueta arriba, control debajo a todo el ancho: va después de los
+     anteriores para ganarles la separación entre renglones */
+  .row--stacked {
+    flex-wrap: wrap;
+    row-gap: var(--space-2);
+    min-height: 0;
+  }
+
+  .row--stacked > .label {
+    flex: 1 0 100%;
+    min-width: 0;
+  }
+
+  .row--stacked::before {
+    content: none;
   }
 
   /* solo para lectores de pantalla en la variante fieldset */

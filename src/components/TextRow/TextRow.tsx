@@ -15,12 +15,18 @@ export default function TextRow(props: TextRowProps) {
     'onFocus',
     'class',
     'error',
+    'hint',
   ]);
 
   const selection = useSelectOnFocus(() => local.selectOnFocus);
 
   return (
-    <FieldRow label={local.label} class={local.class} error={local.error}>
+    <FieldRow
+      label={local.label}
+      class={local.class}
+      error={local.error}
+      hint={local.hint}
+    >
       <FieldInput
         autocomplete="off"
         {...rest}

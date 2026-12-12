@@ -13,4 +13,6 @@ export interface PickerRowProps
   onInput: (value: string) => void;
   class?: string; // a la fila
   error?: string;
+  // nota debajo de la fila; el error la reemplaza
+  hint?: string;
 }

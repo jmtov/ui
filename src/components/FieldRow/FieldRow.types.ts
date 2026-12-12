@@ -8,6 +8,10 @@ interface FieldRowBase {
   label: string;
   // mensaje de error: debajo de la fila, a todo el ancho
   error?: string;
+  // nota debajo de la fila, a todo el ancho; el error la reemplaza mientras hay
+  hint?: string;
+  // la etiqueta arriba y el control debajo, a todo el ancho (varios controles)
+  stacked?: boolean;
   class?: string; // a la raíz
   // clase extra para la etiqueta
   labelClass?: string;

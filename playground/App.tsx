@@ -7,7 +7,9 @@ import Fields from './scenarios/fields';
 import Menus from './scenarios/menus';
 import Pieces from './scenarios/pieces';
 import Rows from './scenarios/rows';
+import Selects from './scenarios/selects';
 import Sheets from './scenarios/sheets';
+import Validation from './scenarios/validation/Validation';
 import ThemeSheet from './ThemeSheet';
 import { theme } from './theme';
 
@@ -26,6 +28,8 @@ const PAGES: Record<string, () => JSX.Element> = {
   campos: Fields,
   piezas: Pieces,
   filas: Rows,
+  selectores: Selects,
+  validacion: Validation,
   ...Object.fromEntries(
     Object.values(local).map((page) => ['formularios', page]),
   ),

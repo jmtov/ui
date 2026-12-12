@@ -9,5 +9,7 @@ export interface TextRowProps
   selectOnFocus?: boolean;
   // mensaje de error debajo de la fila; el campo queda con aria-invalid
   error?: string;
+  // nota debajo de la fila; el error la reemplaza
+  hint?: string;
   class?: string; // a la fila
 }

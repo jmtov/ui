@@ -4,7 +4,21 @@
 export { default as Avatar } from './components/Avatar/Avatar';
 export type { AvatarProps } from './components/Avatar/Avatar.types';
 export { default as Button } from './components/Button/Button';
+export { default as Checkbox } from './components/Checkbox/Checkbox';
+export type { CheckboxProps } from './components/Checkbox/Checkbox.types';
+export { default as CheckRow } from './components/CheckRow/CheckRow';
+export type { CheckRowProps } from './components/CheckRow/CheckRow.types';
 export { default as Chip } from './components/Chip/Chip';
+export { default as ChipsRow } from './components/ChipsRow/ChipsRow';
+export type {
+  ChipOption,
+  ChipsRowProps,
+} from './components/ChipsRow/ChipsRow.types';
+export { default as ColorPicker } from './components/ColorPicker/ColorPicker';
+export type {
+  ColorOption,
+  ColorPickerProps,
+} from './components/ColorPicker/ColorPicker.types';
 export { default as ConfirmDialog } from './components/ConfirmDialog/ConfirmDialog';
 export { default as EmptyState } from './components/EmptyState/EmptyState';
 export type { EmptyStateProps } from './components/EmptyState/EmptyState.types';
@@ -15,12 +29,22 @@ export type {
   FieldRowAs,
   FieldRowProps,
 } from './components/FieldRow/FieldRow.types';
+export { default as FilePicker } from './components/FilePicker/FilePicker';
+export type {
+  FilePickerFile,
+  FilePickerProps,
+} from './components/FilePicker/FilePicker.types';
 export { default as GridItem } from './components/GridItem/GridItem';
 export { default as Group } from './components/Group/Group';
 export type { GroupProps } from './components/Group/Group.types';
 export { default as HelperText } from './components/HelperText/HelperText';
 export type { HelperTextProps } from './components/HelperText/HelperText.types';
 export { default as IconButton } from './components/IconButton/IconButton';
+export { default as IconPicker } from './components/IconPicker/IconPicker';
+export type {
+  IconOption,
+  IconPickerProps,
+} from './components/IconPicker/IconPicker.types';
 export { default as ItemGrid } from './components/ItemGrid/ItemGrid';
 export { default as ListRow } from './components/ListRow/ListRow';
 export { default as Menu } from './components/Menu/Menu';
@@ -51,12 +75,28 @@ export type {
   SegmentedControlProps,
   SegmentedOption,
 } from './components/SegmentedControl/SegmentedControl.types';
+export { default as SelectRow } from './components/SelectRow/SelectRow';
+export type { SelectRowProps } from './components/SelectRow/SelectRow.types';
+export { default as SelectSheet } from './components/SelectSheet/SelectSheet';
+export type {
+  SelectCreate,
+  SelectGroup,
+  SelectItem,
+  SelectItemTone,
+  SelectManage,
+  SelectMode,
+  SelectSelection,
+  SelectSheetOptions,
+  SelectSheetProps,
+} from './components/SelectSheet/SelectSheet.types';
 export { default as Sheet } from './components/Sheet/Sheet';
 export type { SheetProps } from './components/Sheet/Sheet.types';
 export { default as GridItemSkeleton } from './components/Skeletons/GridItem/GridItemSkeleton';
 export { default as RowSkeleton } from './components/Skeletons/Row/RowSkeleton';
 export { default as Skeleton } from './components/Skeletons/Skeleton/Skeleton';
 export type { SkeletonProps } from './components/Skeletons/Skeleton/Skeleton.types';
+export { default as SliderRow } from './components/SliderRow/SliderRow';
+export type { SliderRowProps } from './components/SliderRow/SliderRow.types';
 export { default as Snackbar } from './components/Snackbar/Snackbar';
 export type {
   SnackbarAction,
@@ -69,8 +109,12 @@ export type {
   StatusChipTone,
 } from './components/StatusChip/StatusChip.types';
 export { default as SwipeRow } from './components/SwipeRow/SwipeRow';
+export { default as SwitchRow } from './components/SwitchRow/SwitchRow';
+export type { SwitchRowProps } from './components/SwitchRow/SwitchRow.types';
 export { default as Tabs } from './components/Tabs/Tabs';
 export type { TabItem, TabsProps } from './components/Tabs/Tabs.types';
+export { default as TextAreaRow } from './components/TextAreaRow/TextAreaRow';
+export type { TextAreaRowProps } from './components/TextAreaRow/TextAreaRow.types';
 export { default as TextMarquee } from './components/TextMarquee/TextMarquee';
 export {
   createMarqueeGroup,

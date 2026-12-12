@@ -1,0 +1,41 @@
+@layer reset, ui;
+@layer ui.tokens, ui.theme, ui.components;
+
+@layer ui.components {
+  /* Con varias líneas, la fila se alinea arriba: la etiqueta y el texto
+     comparten la primera línea. */
+  .row[data-part="field-row"] {
+    align-items: flex-start;
+  }
+
+  .label {
+    padding-block: calc((var(--row-line) - 1lh) / 2);
+  }
+
+  /* Crece con el texto: sin tirador, sin tope de alto. 16px o más: iOS no hace zoom. */
+  .area {
+    field-sizing: content;
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 1.5rem;
+    margin: 0;
+    padding: calc((var(--row-line) - 1lh) / 2) 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--fg);
+    font: inherit;
+    font-size: var(--font-size-md);
+    line-height: var(--leading-normal);
+    text-align: right;
+    resize: none;
+  }
+
+  .area:disabled {
+    color: var(--muted);
+  }
+
+  .area::placeholder {
+    color: var(--muted);
+  }
+}

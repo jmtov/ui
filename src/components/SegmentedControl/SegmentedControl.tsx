@@ -10,7 +10,13 @@ export default function SegmentedControl<Id extends string>(
   props: SegmentedControlProps<Id>,
 ) {
   return (
-    <FieldRow label={props.label} as="fieldset" class={props.class}>
+    <FieldRow
+      label={props.label}
+      as="fieldset"
+      class={props.class}
+      error={props.error}
+      hint={props.hint}
+    >
       <div class={styles.options} data-part="segmented-options">
         <For each={props.options}>
           {(option) => (

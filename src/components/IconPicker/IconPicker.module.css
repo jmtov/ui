@@ -1,0 +1,86 @@
+@layer reset, ui;
+@layer ui.tokens, ui.theme, ui.components;
+
+@layer ui.components {
+  /* Una línea de cuadrados que se desplaza de lado; con nombres, rejilla. */
+  .options {
+    display: flex;
+    flex: 1 1 0;
+    gap: var(--space-3);
+    min-width: 0;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    /* aire para el foco: lo que se salga de la fila se recorta */
+    /* Llega hasta el borde derecho de la fila, para que al desplazar nada se
+       corte antes; en reposo el último queda al margen de siempre. El aire de
+       arriba y abajo es para el foco y no suma al de la fila. */
+    padding: var(--space-1) var(--space-4) var(--space-1) var(--space-1);
+    margin: calc(-1 * var(--space-1)) calc(-1 * var(--space-4))
+      calc(-1 * var(--space-1)) calc(-1 * var(--space-1));
+    scroll-padding-inline: var(--space-4);
+    scrollbar-width: none;
+  }
+
+  /* a la derecha; con `justify-content` el desborde recortaría el principio */
+  .options > .option:first-child {
+    margin-inline-start: auto;
+  }
+
+  .option {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-1);
+    width: var(--icon-picker-size, 2.75rem);
+    height: var(--icon-picker-size, 2.75rem);
+    padding: 0;
+    border: var(--border-w) solid var(--border);
+    border-radius: var(
+      --icon-picker-radius,
+      min(var(--radius-action), var(--space-3))
+    );
+    background: var(--surface);
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    transition:
+      border-color var(--duration-base) var(--ease),
+      color var(--duration-base) var(--ease);
+  }
+
+  .option--names {
+    width: auto;
+    height: auto;
+    min-width: var(--icon-picker-min, 5rem);
+    min-height: 4rem;
+    padding: var(--space-2);
+  }
+
+  .option[aria-pressed="true"] {
+    border-color: var(--icon-picker-color, var(--accent));
+    color: var(--icon-picker-color, var(--accent));
+  }
+
+  .option:focus-visible {
+    outline: var(--border-w-strong) solid var(--fg);
+    outline-offset: 2px;
+  }
+
+  .icon {
+    display: inline-flex;
+  }
+
+  .icon svg {
+    width: calc(1.25rem * var(--text-scale));
+    height: calc(1.25rem * var(--text-scale));
+  }
+
+  .option--names .name {
+    font-size: var(--font-size-xs);
+    line-height: var(--leading-tight);
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+}

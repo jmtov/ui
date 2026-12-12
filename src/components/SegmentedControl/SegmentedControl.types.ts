@@ -12,5 +12,9 @@ export interface SegmentedControlProps<Id extends string> {
   value: Id;
   disabled?: boolean;
   onChange: (id: Id) => void;
+  /** Qué está mal; la fila lo dice debajo. */
+  error?: string;
+  /** Nota debajo de la fila; el error la reemplaza. */
+  hint?: string;
   class?: string;
 }

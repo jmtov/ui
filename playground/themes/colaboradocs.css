@@ -53,6 +53,10 @@
   --field-row-height: 2.75rem;
   --field-font-size: var(--font-size-md);
   --field-label-color: var(--muted);
+  --checkbox-color: var(--fg);
+  --icon-picker-color: var(--fg);
+  --slider-row-thumb: var(--fg);
+  --checkbox-mark: var(--bg);
   --shadow-menu: 0 8px 28px rgb(0 0 0 / 22%);
   --shadow-sheet: 0 -10px 40px rgb(0 0 0 / 25%);
 
@@ -300,11 +304,6 @@
     var(--font-mono);
   letter-spacing: var(--tracking-label);
   text-transform: uppercase;
-}
-
-:where(:root[data-pg-theme="colaboradocs"]) [data-part="field-row-error"] {
-  padding-block: var(--space-2);
-  font-size: var(--font-size-xs);
 }
 
 :where(:root[data-pg-theme="colaboradocs"])

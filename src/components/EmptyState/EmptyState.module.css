@@ -78,6 +78,12 @@
     margin-inline-start: var(--space-3);
   }
 
+  /* Sin descripción, el título ocupa las dos filas y queda centrado. */
+  .compact.no-description .title {
+    grid-row: 1 / span 2;
+    align-self: center;
+  }
+
   /* Sin ícono, el texto pasa a la primera columna y la acción a la segunda. */
   .compact.no-icon {
     grid-template-columns: minmax(0, 1fr) auto;

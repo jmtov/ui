@@ -1,0 +1,72 @@
+@layer reset, ui;
+@layer ui.tokens, ui.theme, ui.components;
+
+@layer ui.components {
+  /* La etiqueta ocupa lo que sobra, como en CheckRow. */
+  .label {
+    flex: 1;
+    min-width: auto;
+  }
+
+  /* la pista y la bolita comparten celda; la bolita se desliza al encenderse */
+  .switch {
+    flex: none;
+    display: inline-grid;
+    width: var(--switch-width, 2.75rem);
+    height: var(--switch-height, 1.625rem);
+  }
+
+  .input,
+  .knob {
+    grid-area: 1 / 1;
+  }
+
+  .input {
+    appearance: none;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    border: var(--border-w-strong) solid var(--muted);
+    border-radius: var(--radius-pill);
+    background: transparent;
+    cursor: pointer;
+    transition:
+      background-color var(--duration-fast) var(--ease),
+      border-color var(--duration-fast) var(--ease);
+  }
+
+  .input:checked {
+    border-color: var(--switch-color, var(--accent));
+    background: var(--switch-color, var(--accent));
+  }
+
+  .input:focus-visible {
+    outline: var(--border-w-strong) solid var(--fg);
+    outline-offset: 2px;
+  }
+
+  .input:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .knob {
+    place-self: center start;
+    width: calc(var(--switch-height, 1.625rem) - var(--space-2) * 2);
+    height: calc(var(--switch-height, 1.625rem) - var(--space-2) * 2);
+    margin-inline-start: var(--space-2);
+    border-radius: var(--radius-pill);
+    background: var(--muted);
+    pointer-events: none;
+    transition:
+      transform var(--duration-fast) var(--ease),
+      background-color var(--duration-fast) var(--ease);
+  }
+
+  .input:checked + .knob {
+    background: var(--switch-knob, var(--on-accent));
+    transform: translateX(
+      calc(var(--switch-width, 2.75rem) - var(--switch-height, 1.625rem))
+    );
+  }
+}
