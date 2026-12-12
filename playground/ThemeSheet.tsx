@@ -66,7 +66,7 @@ export default function ThemeSheet(props: SheetLayerProps) {
       subtitle={`${TOKENS.length} variables, ${UNUSED} sin uso en la lib`}
       autofocus={false}
     >
-      <div class="pg__theme">
+      <div class="pg__theme pg__inset">
         <div class="pg__row">
           <For each={Object.keys(THEMES) as ThemeName[]}>
             {(name) => (

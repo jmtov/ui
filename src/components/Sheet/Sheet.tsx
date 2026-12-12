@@ -17,7 +17,6 @@ export default function Sheet(props: SheetProps) {
   const title = retainWhileOpen(isOpen, () => props.title);
   const subtitle = retainWhileOpen(isOpen, () => props.subtitle);
   const fullScreen = retainWhileOpen(isOpen, () => props.fullScreen);
-  const bleed = retainWhileOpen(isOpen, () => props.bleed);
   const edgeToEdge = retainWhileOpen(isOpen, () => props.edgeToEdge);
   const icon = retainWhileOpen(
     isOpen,
@@ -66,7 +65,6 @@ export default function Sheet(props: SheetProps) {
       classList={{
         [styles['sheet--dragging']]: drag.dragging(),
         [styles['sheet--fullscreen']]: fullScreen(),
-        [styles['sheet--bleed']]: bleed(),
         [styles['sheet--edge']]: edgeToEdge(),
       }}
       style={style()}
