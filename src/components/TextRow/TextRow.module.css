@@ -1,0 +1,27 @@
+@layer reset, ui;
+@layer ui.tokens, ui.theme, ui.components;
+
+@layer ui.components {
+  .input {
+    flex: 1 1 0;
+    align-self: stretch;
+    min-width: 0;
+    padding: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--fg);
+    font: inherit;
+    /* 16px o más: con menos, iOS hace zoom al enfocar */
+    font-size: var(--font-size-md);
+    text-align: right;
+  }
+
+  .input:disabled {
+    color: var(--muted);
+  }
+
+  .input::placeholder {
+    color: var(--muted);
+  }
+}

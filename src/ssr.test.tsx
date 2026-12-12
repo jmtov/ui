@@ -8,6 +8,7 @@ import { renderToString } from 'solid-js/web';
 import Button from './components/Button/Button';
 import Chip from './components/Chip/Chip';
 import ConfirmDialog from './components/ConfirmDialog/ConfirmDialog';
+import FieldRow from './components/FieldRow/FieldRow';
 import GridItem from './components/GridItem/GridItem';
 import Group from './components/Group/Group';
 import IconButton from './components/IconButton/IconButton';
@@ -26,6 +27,7 @@ import StatusChip from './components/StatusChip/StatusChip';
 import SwipeRow from './components/SwipeRow/SwipeRow';
 import Tabs from './components/Tabs/Tabs';
 import TextMarquee from './components/TextMarquee/TextMarquee';
+import TextRow from './components/TextRow/TextRow';
 import Toast from './components/Toast/Toast';
 import TooltipHost from './components/TooltipHost/TooltipHost';
 import ConfirmLayerView from './overlay/layers/ConfirmLayerView/ConfirmLayerView';
@@ -52,6 +54,8 @@ const cases: Record<string, () => JSX.Element> = {
       x
     </Group>
   ),
+  FieldRow: () => <FieldRow label="Fila">x</FieldRow>,
+  TextRow: () => <TextRow label="Nombre" value="Luz" onInput={noop} />,
   Button: () => <Button label="Guardar">Guardar</Button>,
   Chip: () => <Chip onClick={noop}>Chip</Chip>,
   ConfirmDialog: () => (

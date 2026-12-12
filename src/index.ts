@@ -50,6 +50,8 @@ export {
   createMarqueeGroup,
   type MarqueeGroup,
 } from './components/TextMarquee/TextMarquee.hooks';
+export { default as TextRow } from './components/TextRow/TextRow';
+export type { TextRowProps } from './components/TextRow/TextRow.types';
 export { default as Toast } from './components/Toast/Toast';
 export {
   hideToast,
