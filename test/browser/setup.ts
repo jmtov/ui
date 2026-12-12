@@ -1,14 +1,16 @@
-// Arranque común de las pruebas de navegador: un Vite sobre test/browser/fixture
-// y un navegador (Chromium, o WebKit con BROWSER_ENGINE=webkit). Cada archivo de
+// Arranque común de las pruebas de navegador: compila las páginas de
+// test/browser/fixture una sola vez, las sirve ya construidas (compilando al
+// vuelo, cada carga tardaba segundos y las pruebas fallaban al azar) y abre un
+// navegador (Chromium, o WebKit con BROWSER_ENGINE=webkit). Cada archivo de
 // prueba llama `startBrowser` en su `beforeAll` y `close` en su `afterAll`.
-import { existsSync, readdirSync } from 'node:fs';
-import { homedir } from 'node:os';
+import { existsSync, readdirSync, rmSync } from 'node:fs';
+import { mkdtemp } from 'node:fs/promises';
+import { homedir, tmpdir } from 'node:os';
 import path from 'node:path';
 import { type Browser, chromium, type Page, webkit } from 'playwright-core';
-import { createServer, type ViteDevServer } from 'vite';
+import { build, preview } from 'vite';
 import solid from 'vite-plugin-solid';
 
-const ROOT = path.join(import.meta.dir, '../..');
 const FIXTURE = path.join(import.meta.dir, 'fixture');
 
 export interface BrowserEnv {
@@ -35,18 +37,40 @@ function cachedChromium() {
   return existsSync(binary) ? binary : undefined;
 }
 
-export async function startBrowser(): Promise<BrowserEnv> {
-  const server: ViteDevServer = await createServer({
+let built: Promise<string> | undefined;
+
+async function buildFixtures() {
+  const outDir = await mkdtemp(path.join(tmpdir(), 'ui-fixtures-'));
+  process.on('exit', () => rmSync(outDir, { recursive: true, force: true }));
+  const pages = readdirSync(FIXTURE).filter((file) => file.endsWith('.html'));
+  await build({
     configFile: false,
     root: FIXTURE,
     plugins: [solid()],
     logLevel: 'error',
-    server: { port: 0, host: '127.0.0.1', fs: { allow: [ROOT] } },
+    build: {
+      outDir,
+      minify: false,
+      rollupOptions: {
+        input: pages.map((file) => path.join(FIXTURE, file)),
+      },
+    },
+  });
+  return outDir;
+}
+
+export async function startBrowser(): Promise<BrowserEnv> {
+  built ??= buildFixtures();
+  const server = await preview({
+    configFile: false,
+    root: FIXTURE,
+    logLevel: 'error',
+    build: { outDir: await built },
+    preview: { port: 0, host: '127.0.0.1' },
   });
   let browser: Browser | undefined;
   try {
-    await server.listen();
-    const address = server.httpServer?.address();
+    const address = server.httpServer.address();
     if (!address || typeof address === 'string') throw new Error('sin puerto');
     const url = `http://127.0.0.1:${address.port}/`;
     browser =
