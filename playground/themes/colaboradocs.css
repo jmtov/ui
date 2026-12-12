@@ -178,3 +178,75 @@
   )[aria-pressed="true"] {
   --t: calc(var(--lift) * -1);
 }
+
+/* Piezas: la lib pinta de otra forma que colaboradocs; estas reglas dan su
+   aspecto sin tocar la lib. Tokens que colaboradocs define y la lib no. */
+:where(:root[data-pg-theme="colaboradocs"]) {
+  --tracking-label: 0.08em;
+  --duration-shimmer: 1400ms;
+  --ease-linear: linear;
+}
+
+/* Avatar: cuadrado, fondo de tinte, letra en mono. */
+:where(:root[data-pg-theme="colaboradocs"]) [data-part="avatar"] {
+  color: var(--fg);
+  background: color-mix(in srgb, var(--fg) 5%, var(--bg));
+  font-family: var(--font-mono);
+}
+
+/* EmptyState: tarjeta de borde punteado, alineada a la izquierda. El tamaño
+   del ícono va por su variable (la lib la define en .root y en .compact). */
+:where(:root[data-pg-theme="colaboradocs"]) [data-part="empty-state"] {
+  --empty-icon-size: 1.5rem;
+  justify-items: start;
+  text-align: start;
+  border: var(--border-w) dashed var(--line);
+}
+
+:where(:root[data-pg-theme="colaboradocs"])
+  [data-part="empty-state"][data-compact] {
+  --empty-icon-size: 1.25rem;
+}
+
+/* SectionTitle: mono, peso medio, sin el peso negrita de la lib. */
+:where(:root[data-pg-theme="colaboradocs"]) [data-part="section-title"] {
+  font-family: var(--font-mono);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--leading-normal);
+  letter-spacing: var(--tracking-label);
+}
+
+/* Skeleton: barra con brillo que pasa, cuadrada salvo que la prop pida radio. */
+:where(:root[data-pg-theme="colaboradocs"]) [data-part="skeleton"] {
+  border-radius: var(--skeleton-r, 0);
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--fg) 8%, var(--bg)) 30%,
+    color-mix(in srgb, var(--fg) 14%, var(--bg)) 50%,
+    color-mix(in srgb, var(--fg) 8%, var(--bg)) 70%
+  );
+  background-size: 300% 100%;
+  animation: shimmer var(--duration-shimmer) var(--ease-linear) infinite;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+
+  to {
+    background-position: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(:root[data-pg-theme="colaboradocs"]) [data-part="skeleton"] {
+    animation: none;
+  }
+}
+
+@media print {
+  :where(:root[data-pg-theme="colaboradocs"]) [data-part="skeleton"] {
+    display: none;
+  }
+}

@@ -18,7 +18,7 @@
   "scripts": {
     "dev": "vite",
     "test": "bun test --conditions=solid",
-    "test:browser": "bun test ./test/browser/sheet.browser.ts ./test/browser/fields.browser.ts",
+    "test:browser": "bun test ./test/browser/sheet.browser.ts ./test/browser/fields.browser.ts ./test/browser/pieces.browser.ts",
     "typecheck": "tsc --noEmit",
     "lint": "biome check .",
     "lint:fix": "biome check --write .",
