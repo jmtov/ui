@@ -1,9 +1,9 @@
 import type { Accessor, Component, JSX } from 'solid-js';
-import type { MenuContent } from '../components/Menu/Menu.types';
+import type { MenuContent } from '../components/actions/Menu/Menu.types';
 import type {
   SnackbarAction,
   SnackbarTone,
-} from '../components/Snackbar/Snackbar.types';
+} from '../components/layers/Snackbar/Snackbar.types';
 
 export interface ConfirmOptions {
   title: string;

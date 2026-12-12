@@ -1,6 +1,6 @@
 # Qué usar para cada cosa
 
-**Antes de escribir un componente, un estilo o un control en una app que usa `@enrique/ui`, búscalo aquí.** Casi todo lo que hace falta ya existe, con accesibilidad, teclado, iPhone y temas resueltos. El detalle de cada prop está en `src/components/<Nombre>/<Nombre>.types.ts`; los tokens, en `README.md`.
+**Antes de escribir un componente, un estilo o un control en una app que usa `@enrique/ui`, búscalo aquí.** Casi todo lo que hace falta ya existe, con accesibilidad, teclado, iPhone y temas resueltos. El detalle de cada prop está en `src/components/<grupo>/<Nombre>/<Nombre>.types.ts`; los tokens, en `README.md`.
 
 ## Si no está
 

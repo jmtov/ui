@@ -1,6 +1,6 @@
 // Un aviso del store: lo dibuja con su estado de salida. No es popover ni
 // modal: vive donde esté el SnackbarOutlet.
-import Snackbar from '../../../components/Snackbar/Snackbar';
+import Snackbar from '../../../components/layers/Snackbar/Snackbar';
 import type { SnackbarLayer } from '../../overlay.types';
 
 export default function SnackbarLayerView(props: { layer: SnackbarLayer }) {

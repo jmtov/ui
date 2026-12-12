@@ -14,7 +14,7 @@ import {
   Show,
 } from 'solid-js';
 import { Dynamic } from 'solid-js/web';
-import type { MenuItem } from '../../../components/Menu/Menu.types';
+import type { MenuItem } from '../../../components/actions/Menu/Menu.types';
 import { menuAnchorName } from '../../overlay.constants';
 import type { MenuLayer } from '../../overlay.types';
 import styles from './MenuLayerView.module.css';
