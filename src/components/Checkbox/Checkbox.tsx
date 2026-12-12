@@ -3,6 +3,7 @@
 // Sin etiqueta propia: va dentro de un <label> o con aria-label.
 import Check from 'lucide-solid/icons/check';
 import { splitProps } from 'solid-js';
+import { useFieldA11y } from '../FieldRow/FieldRow.context';
 import styles from './Checkbox.module.css';
 import type { CheckboxProps } from './Checkbox.types';
 
@@ -13,6 +14,7 @@ export default function Checkbox(props: CheckboxProps) {
     'tone',
     'class',
   ]);
+  const a11y = useFieldA11y(native);
 
   return (
     <span
@@ -22,6 +24,7 @@ export default function Checkbox(props: CheckboxProps) {
     >
       <input
         {...native}
+        {...a11y}
         type="checkbox"
         class={styles.input}
         checked={local.checked}

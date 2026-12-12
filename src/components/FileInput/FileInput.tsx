@@ -6,6 +6,7 @@ import FileTextIcon from 'lucide-solid/icons/file-text';
 import UploadIcon from 'lucide-solid/icons/upload';
 import { Show, splitProps } from 'solid-js';
 import Button from '../Button/Button';
+import { useFieldA11y } from '../FieldRow/FieldRow.context';
 import { useFileInput } from './FileInput.hooks';
 import styles from './FileInput.module.css';
 import type { FileInputProps } from './FileInput.types';
@@ -23,6 +24,8 @@ export default function FileInput(props: FileInputProps) {
     'class',
   ]);
   const picker = useFileInput(() => local.onFile);
+  // el botón tiene su propio texto: de la fila solo toma la descripción
+  const a11y = useFieldA11y(button);
   const buttonText = () => local.buttonLabel ?? 'Elegir archivo';
 
   return (
@@ -66,6 +69,7 @@ export default function FileInput(props: FileInputProps) {
       </Show>
       <Button
         {...button}
+        aria-describedby={a11y['aria-describedby']}
         size="sm"
         icon={UploadIcon}
         onClick={picker.openPicker}

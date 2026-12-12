@@ -21,13 +21,17 @@ export default function Toast() {
 
   return (
     <FollowTopSheet>
+      {/* Lo que anuncia el lector de pantalla. Está siempre: un popover cerrado
+          no existe para él, y el texto que llega al abrirlo puede perderse. */}
+      <div class={styles.announcer} role="status" aria-live="polite">
+        {toast()?.text}
+      </div>
       <div
         ref={el}
         popover="manual"
         class={styles.toast}
         classList={{ [styles['toast--error']]: toast()?.tone === 'error' }}
-        role="status"
-        aria-live="polite"
+        aria-hidden="true"
       >
         {toast()?.text}
       </div>

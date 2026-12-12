@@ -13,7 +13,8 @@
     "./themes/dark.css": "./src/styles/themes/dark.css"
   },
   "files": [
-    "src"
+    "src",
+    "COMPONENTES.md"
   ],
   "scripts": {
     "dev": "vite",

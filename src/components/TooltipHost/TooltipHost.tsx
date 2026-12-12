@@ -57,8 +57,19 @@ export default function TooltipHost() {
   // el usuario ya vio lo que quería.
   onMount(() => {
     const close = () => hideTooltip();
+    // Escape cierra solo el tooltip: sin seguir hasta la hoja o el menú
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape' || !tooltip()) return;
+      event.preventDefault();
+      event.stopPropagation();
+      hideTooltip();
+    };
     window.addEventListener('scroll', close, true);
-    onCleanup(() => window.removeEventListener('scroll', close, true));
+    window.addEventListener('keydown', onKeyDown, true);
+    onCleanup(() => {
+      window.removeEventListener('scroll', close, true);
+      window.removeEventListener('keydown', onKeyDown, true);
+    });
   });
 
   return (

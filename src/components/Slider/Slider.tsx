@@ -1,6 +1,7 @@
 // Deslizador de nivel: un input range nativo; con showValue, el valor a la derecha. Sin
 // valor se ve el medio, apagado; el primer toque (o una tecla) lo fija.
 import { Show, splitProps } from 'solid-js';
+import { useFieldA11y } from '../FieldRow/FieldRow.context';
 import styles from './Slider.module.css';
 import type { SliderProps } from './Slider.types';
 import { shownValue, valueText } from './Slider.utils';
@@ -24,6 +25,7 @@ export default function Slider(props: SliderProps) {
   // de 0 a 1: dónde se dibuja la perilla
   const ratio = () => (shown() - min()) / (max() - min() || 1);
   const text = () => valueText(local.value, local.format);
+  const a11y = useFieldA11y(native);
 
   return (
     <div
@@ -38,6 +40,7 @@ export default function Slider(props: SliderProps) {
         <div class={styles.control}>
           <input
             {...native}
+            {...a11y}
             class={styles.input}
             type="range"
             min={min()}

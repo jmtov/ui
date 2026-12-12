@@ -3,9 +3,10 @@
 // la raíz sigue siendo el hijo directo de Group y lleva el fondo, así que el
 // redondeo no cambia.
 import AlertIcon from 'lucide-solid/icons/circle-exclamation-point';
-import { Show } from 'solid-js';
+import { createUniqueId, Show } from 'solid-js';
 import { Dynamic } from 'solid-js/web';
 import HelperText from '../HelperText/HelperText';
+import { FieldContext } from './FieldRow.context';
 import { useRetainedText } from './FieldRow.hooks';
 import styles from './FieldRow.module.css';
 import type { FieldRowProps } from './FieldRow.types';
@@ -24,6 +25,21 @@ export default function FieldRow(props: FieldRowProps) {
   // durante el plegado sigue el último error; sin error, la nota
   const text = () => (props.error ? message() : (props.hint ?? message()));
   const isHint = () => !props.error && !!props.hint;
+  const id = createUniqueId();
+  const labelId = `${id}-label`;
+  const messageId = `${id}-message`;
+  const valueId = `${id}-value`;
+  const describedBy = () =>
+    [open() && messageId, props.valueText && valueId]
+      .filter(Boolean)
+      .join(' ') || undefined;
+  // con 'label' la fila envuelve al control: sin esto, su nombre sería todo el
+  // texto de la fila, error incluido
+  const a11y = {
+    labelledBy: () => ((props.as ?? 'label') === 'label' ? labelId : undefined),
+    // en grupo o botón la descripción va en la fila
+    describedBy: () => (isGroup() || isButton() ? undefined : describedBy()),
+  };
   const cls = () =>
     [
       styles.row,
@@ -66,6 +82,7 @@ export default function FieldRow(props: FieldRowProps) {
     <Dynamic
       component={props.as ?? 'label'}
       data-part="field-row"
+      aria-describedby={isGroup() || isButton() ? describedBy() : undefined}
       data-invalid={props.error ? '' : undefined}
       class={cls()}
       type={isButton() ? 'button' : undefined}
@@ -79,6 +96,7 @@ export default function FieldRow(props: FieldRowProps) {
         when={htmlFor()}
         fallback={
           <span
+            id={labelId}
             data-part="field-row-label"
             class={labelCls()}
             aria-hidden={hidden()}
@@ -100,7 +118,9 @@ export default function FieldRow(props: FieldRowProps) {
           {errorIcon()}
         </label>
       </Show>
-      {props.children}
+      <FieldContext.Provider value={a11y}>
+        {props.children}
+      </FieldContext.Provider>
       {/* Una sola línea: nota o error a la izquierda, texto del valor a la
           derecha. Una vez hubo texto, su hueco se queda montado para plegarse. */}
       <Show when={message() || props.hint || valueText()}>
@@ -108,6 +128,7 @@ export default function FieldRow(props: FieldRowProps) {
           <Show when={message() || props.hint}>
             <FieldRowSlot open={open()}>
               <HelperText
+                id={messageId}
                 tone={isHint() ? 'muted' : 'danger'}
                 icon={false}
                 role={props.error ? 'alert' : undefined}
@@ -120,7 +141,11 @@ export default function FieldRow(props: FieldRowProps) {
           </Show>
           <Show when={valueText()}>
             <FieldRowSlot open={!!props.valueText} class={styles.value}>
-              <span data-part="field-row-value-text" class={styles.value__text}>
+              <span
+                id={valueId}
+                data-part="field-row-value-text"
+                class={styles.value__text}
+              >
                 {valueText()}
               </span>
             </FieldRowSlot>

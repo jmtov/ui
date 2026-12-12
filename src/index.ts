@@ -1,3 +1,4 @@
+// ¿Qué usar para cada cosa? Ver COMPONENTES.md antes de crear nada nuevo.
 // API pública del paquete. Cada componente es un default export en su carpeta;
 // acá se re-exportan con nombre. Los estilos viajan con el componente
 // (`.module.css`); los tokens se importan aparte: `@enrique/ui/tokens.css`.

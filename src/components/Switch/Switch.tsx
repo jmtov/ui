@@ -1,6 +1,7 @@
 // Interruptor: un checkbox con role="switch", así el lector de pantalla lo dice
 // encendido o apagado. Atributos nativos al input; `class` al envoltorio.
 import { splitProps } from 'solid-js';
+import { useFieldA11y } from '../FieldRow/FieldRow.context';
 import styles from './Switch.module.css';
 import type { SwitchProps } from './Switch.types';
 
@@ -11,6 +12,7 @@ export default function Switch(props: SwitchProps) {
     'tone',
     'class',
   ]);
+  const a11y = useFieldA11y(native);
 
   return (
     <span
@@ -20,6 +22,7 @@ export default function Switch(props: SwitchProps) {
     >
       <input
         {...native}
+        {...a11y}
         type="checkbox"
         role="switch"
         class={styles.input}
