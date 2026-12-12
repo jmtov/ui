@@ -27,6 +27,10 @@ Botones: `Button` recibe los atributos nativos (`onClick`, `type` —por defecto
 ## Qué hay
 
 - **Componentes:** Sheet, Button, Avatar (foto o iniciales), Chip (toggle), ConfirmDialog, EmptyState (sin contenido todavía, con acción; la acción puede ser un enlace con `href`), Group (filas juntas en una tarjeta, con título y nota), GridItem (celda de grilla con arte, título y acciones), IconButton, ListRow (fila con arte, título y subtítulo), NavBar (sin router: recibe los tabs, con su nombre bajo el ícono y un fondo que se desliza al activo), Tabs (segmentado de pocas opciones, con texto o solo ícono; con `children` es un selector de vistas, con el contenido debajo y el alto animado, y puede llevar su propio estado o ser controlado), PopoverMenu, ScreenHeader (título + volver + derecha, sticky con blur), SearchInput, SectionTitle (título de sección, con ícono y contador), SegmentedControl (fila con etiqueta y pocas opciones, una elegida), Skeletons (`Skeleton`, `RowSkeleton`, `GridItemSkeleton`), StatusChip (lectura, con tonos), SwipeRow, TextRow (fila con etiqueta y campo de texto), Toast (`<Toast />` una vez en el layout y `showToast()` desde cualquier lado), TooltipHost.
+- **FieldRow:** fila base con etiqueta y control (`as`: `label` por defecto, `fieldset` para grupos, `div` con varios controles); `error` la muestra debajo, a todo el ancho.
+- **FieldInput:** campo sin borde para una fila; atributos nativos al `<input>` y `class` que se suma.
+- **PickerRow:** fecha u hora en una fila: se lee como texto y el selector nativo va encima, invisible.
+- **Row:** fila genérica con `leading`, título, descripción y `trailing`; sin acción es un `div`, con `onClick` un botón y con `href` un enlace.
 - **Capas:** `OverlayProvider` + `useOverlay()` (menús, confirmaciones, sheets).
 - **Hooks:** `useDrag`, `useTap`, `usePill` (el fondo que se desliza hasta el activo), `useAnimatedHeight`, `useDebouncedValue`, `usePolling`, `useSlowLoading`.
 - **Utilidades:** `relativeTime`, `errorMessage`, `mapWithConcurrency`.

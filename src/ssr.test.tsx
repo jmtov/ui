@@ -10,6 +10,7 @@ import Button from './components/Button/Button';
 import Chip from './components/Chip/Chip';
 import ConfirmDialog from './components/ConfirmDialog/ConfirmDialog';
 import EmptyState from './components/EmptyState/EmptyState';
+import FieldInput from './components/FieldInput/FieldInput';
 import FieldRow from './components/FieldRow/FieldRow';
 import GridItem from './components/GridItem/GridItem';
 import Group from './components/Group/Group';
@@ -17,7 +18,9 @@ import IconButton from './components/IconButton/IconButton';
 import ItemGrid from './components/ItemGrid/ItemGrid';
 import ListRow from './components/ListRow/ListRow';
 import NavBar from './components/NavBar/NavBar';
+import PickerRow from './components/PickerRow/PickerRow';
 import PopoverMenu from './components/PopoverMenu/PopoverMenu';
+import Row from './components/Row/Row';
 import ScreenHeader from './components/ScreenHeader/ScreenHeader';
 import SearchInput from './components/SearchInput/SearchInput';
 import SectionTitle from './components/SectionTitle/SectionTitle';
@@ -58,8 +61,31 @@ const cases: Record<string, () => JSX.Element> = {
       x
     </Group>
   ),
-  FieldRow: () => <FieldRow label="Fila">x</FieldRow>,
-  TextRow: () => <TextRow label="Nombre" value="Luz" onInput={noop} />,
+  FieldRow: () => (
+    <>
+      <FieldRow label="Fila" error="Falta el monto">
+        x
+      </FieldRow>
+      <FieldRow label="Varios" as="div">
+        x
+      </FieldRow>
+    </>
+  ),
+  FieldInput: () => <FieldInput value="x" onInput={noop} class="extra" />,
+  PickerRow: () => (
+    <PickerRow
+      label="Fecha"
+      text="4 mar"
+      type="date"
+      value="2026-03-04"
+      onInput={noop}
+      error="Fecha inválida"
+    />
+  ),
+  Row: () => <Row title="Fila" description="Detalle" onClick={noop} />,
+  TextRow: () => (
+    <TextRow label="Nombre" value="Luz" onInput={noop} error="Obligatorio" />
+  ),
   SegmentedControl: () => (
     <SegmentedControl
       label="Vista"

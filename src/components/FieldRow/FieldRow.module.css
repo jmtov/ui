@@ -27,6 +27,25 @@
     min-width: var(--label-width);
   }
 
+  /* con error, la fila pasa a dos líneas; el mensaje ocupa todo el ancho */
+  .row--error {
+    flex-wrap: wrap;
+    row-gap: 0;
+  }
+
+  /* la línea del control mide lo mismo que sin error */
+  .row--error > :not(.error) {
+    min-height: var(--row-height);
+  }
+
+  .error {
+    flex: 0 0 100%;
+    margin: 0;
+    padding-block-end: var(--space-3);
+    color: var(--danger);
+    font-size: var(--font-size-sm);
+  }
+
   /* solo para lectores de pantalla en la variante fieldset */
   .legend {
     position: absolute;

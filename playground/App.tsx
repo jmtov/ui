@@ -6,6 +6,7 @@ import Confirms from './scenarios/confirms';
 import Fields from './scenarios/fields';
 import Menus from './scenarios/menus';
 import Pieces from './scenarios/pieces';
+import Rows from './scenarios/rows';
 import Sheets from './scenarios/sheets';
 import ThemeSheet from './ThemeSheet';
 import { theme } from './theme';
@@ -17,6 +18,7 @@ const PAGES: Record<string, () => JSX.Element> = {
   confirmaciones: Confirms,
   campos: Fields,
   piezas: Pieces,
+  filas: Rows,
 };
 
 const fromHash = () => {

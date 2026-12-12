@@ -8,6 +8,13 @@ export { default as Chip } from './components/Chip/Chip';
 export { default as ConfirmDialog } from './components/ConfirmDialog/ConfirmDialog';
 export { default as EmptyState } from './components/EmptyState/EmptyState';
 export type { EmptyStateProps } from './components/EmptyState/EmptyState.types';
+export { default as FieldInput } from './components/FieldInput/FieldInput';
+export type { FieldInputProps } from './components/FieldInput/FieldInput.types';
+export { default as FieldRow } from './components/FieldRow/FieldRow';
+export type {
+  FieldRowAs,
+  FieldRowProps,
+} from './components/FieldRow/FieldRow.types';
 export { default as GridItem } from './components/GridItem/GridItem';
 export { default as Group } from './components/Group/Group';
 export type { GroupProps } from './components/Group/Group.types';
@@ -19,11 +26,15 @@ export type {
   NavBarProps,
   NavBarTab,
 } from './components/NavBar/NavBar.types';
+export { default as PickerRow } from './components/PickerRow/PickerRow';
+export type { PickerRowProps } from './components/PickerRow/PickerRow.types';
 export { default as PopoverMenu } from './components/PopoverMenu/PopoverMenu';
 export type {
   MenuOption,
   PopoverMenuProps,
 } from './components/PopoverMenu/PopoverMenu.types';
+export { default as Row } from './components/Row/Row';
+export type { RowProps, RowTone } from './components/Row/Row.types';
 export { default as ScreenHeader } from './components/ScreenHeader/ScreenHeader';
 export type {
   ScreenHeaderProps,

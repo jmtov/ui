@@ -1,0 +1,82 @@
+@layer reset, ui;
+@layer ui.tokens, ui.theme, ui.components;
+
+@layer ui.components {
+  /* la raíz pone el fondo; el área principal es la que se toca */
+  .row {
+    --row-action-height: 3rem;
+    display: flex;
+    align-items: stretch;
+    min-height: var(--row-action-height);
+    background: var(--surface);
+  }
+
+  .main {
+    flex: 1;
+    min-width: 0;
+    min-height: var(--row-action-height);
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0 var(--space-4);
+    border: none;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    text-decoration: none;
+    cursor: default;
+  }
+
+  .main--action {
+    cursor: pointer;
+  }
+
+  .leading {
+    flex: none;
+    display: flex;
+    align-items: center;
+  }
+
+  .texts {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--space-1) / 2);
+    padding: var(--space-3) 0;
+  }
+
+  .title {
+    display: block;
+    font-size: var(--font-size-md);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .description {
+    display: block;
+    color: var(--muted);
+    font-size: var(--font-size-sm);
+    overflow-wrap: anywhere;
+  }
+
+  .trailing {
+    flex: none;
+    display: flex;
+    align-items: center;
+    padding-inline-end: var(--space-2);
+  }
+
+  .row--danger .leading,
+  .row--danger .title {
+    color: var(--danger);
+  }
+
+  .row--disabled .main {
+    opacity: 0.5;
+    cursor: default;
+  }
+}

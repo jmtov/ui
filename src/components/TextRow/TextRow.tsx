@@ -1,8 +1,8 @@
 // Fila con etiqueta y campo de texto. Los atributos nativos pasan al <input>.
 import { splitProps } from 'solid-js';
+import FieldInput from '../FieldInput/FieldInput';
 import FieldRow from '../FieldRow/FieldRow';
 import { useSelectOnFocus } from './TextRow.hooks';
-import styles from './TextRow.module.css';
 import type { TextRowProps } from './TextRow.types';
 import { callFocus } from './TextRow.utils';
 
@@ -14,16 +14,17 @@ export default function TextRow(props: TextRowProps) {
     'selectOnFocus',
     'onFocus',
     'class',
+    'error',
   ]);
 
   const selection = useSelectOnFocus(() => local.selectOnFocus);
 
   return (
-    <FieldRow label={local.label} class={local.class}>
-      <input
+    <FieldRow label={local.label} class={local.class} error={local.error}>
+      <FieldInput
         autocomplete="off"
         {...rest}
-        class={styles.input}
+        aria-invalid={local.error ? 'true' : undefined}
         value={local.value}
         onInput={(event) => local.onInput(event.currentTarget.value)}
         on:mousedown={selection.onMouseDown}
