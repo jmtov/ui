@@ -2,7 +2,7 @@
 // usa decide qué va en title/subtitle/onClick. `trailing` (ej. un menú) es un
 // hermano del botón principal, no un hijo: un botón no puede anidar otro botón.
 
-import { IconStarFilled } from '@tabler/icons-solidjs';
+import Star from 'lucide-solid/icons/star';
 import { type JSX, Show } from 'solid-js';
 import { Dynamic } from 'solid-js/web';
 import styles from './ListRow.module.css';
@@ -41,7 +41,7 @@ export default function ListRow(props: {
         <div class={styles['row__badge-area']}>
           <Show when={props.favorite}>
             <span class={styles['row__favorite-badge']}>
-              <IconStarFilled />
+              <Star fill="currentColor" />
             </span>
           </Show>
         </div>

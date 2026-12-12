@@ -9,26 +9,33 @@
       "solid": "./src/index.ts",
       "default": "./src/index.ts"
     },
-    "./tokens.css": "./src/styles/tokens.css"
+    "./tokens.css": "./src/styles/tokens.css",
+    "./themes/dark.css": "./src/styles/themes/dark.css"
   },
   "files": [
     "src"
   ],
   "scripts": {
     "dev": "vite",
-    "test": "bun test",
+    "test": "bun test --conditions=solid",
     "typecheck": "tsc --noEmit",
     "lint": "biome check .",
-    "lint:fix": "biome check --write ."
+    "lint:fix": "biome check --write .",
+    "visual": "node scripts/visual.mjs"
   },
   "peerDependencies": {
     "solid-js": "^1.9.3",
-    "@tabler/icons-solidjs": "^3.49.0"
+    "lucide-solid": "^1.80.0"
   },
   "devDependencies": {
+    "@babel/core": "^7.29.0",
+    "@babel/preset-typescript": "^7.29.0",
     "@biomejs/biome": "2.5.12",
-    "@tabler/icons-solidjs": "^3.49.0",
+    "@types/babel__core": "^7.20.5",
     "@types/bun": "^1.1.14",
+    "babel-preset-solid": "^1.9.19",
+    "lucide-solid": "^1.90.0",
+    "playwright-core": "^1.66.0",
     "solid-js": "^1.9.3",
     "typescript": "^5.6.3",
     "vite": "^6.0.3",

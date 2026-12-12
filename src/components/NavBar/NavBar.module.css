@@ -1,83 +1,92 @@
-/* `touch-action: none`: un elemento fijo no debe empezar un scroll de la página
-   si el dedo se desliza un par de píxeles al tocar; sin esto iOS lo toma por un
-   arrastre y cancela el `click` (a veces sí, a veces no). Tampoco se selecciona
-   texto ni sale el menú de pulsación larga. */
-.navbar {
-  --pill-duration: 250ms;
-  /* cuánto sobresale el fondo del activo a cada lado de su contenido */
-  --pill-grow: var(--navbar-pill-grow, var(--space-3));
-  --navbar-inner-radius: calc(
-    var(--navbar-radius, calc(var(--radius-surface) * 2)) -
-    var(--space-1)
-  );
-  touch-action: none;
-  -webkit-user-select: none;
-  user-select: none;
-  -webkit-touch-callout: none;
-  -webkit-tap-highlight-color: transparent;
-  position: relative;
-  display: flex;
-  flex-direction: row;
-  gap: var(--space-2);
-  /* el fondo del primero y del último queda a `--space-1` del borde */
-  padding: var(--space-1) calc(var(--space-1) + var(--pill-grow));
-  border: 1px solid var(--line);
-  border-radius: var(--navbar-radius, calc(var(--radius-surface) * 2));
-  background: var(--surface-glass);
-  -webkit-backdrop-filter: blur(1rem);
-  backdrop-filter: var(--default-blur);
-  box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.4);
-}
+@layer reset, ui;
+@layer ui.tokens, ui.theme, ui.components;
 
-/* ancla: se desliza hasta el activo */
-.pill {
-  position: absolute;
-  inset-block: var(--space-1);
-  left: 0;
-  /* el ancho que llega es el del contenido: el relleno lo ensancha a los dos lados */
-  box-sizing: content-box;
-  padding-inline: var(--pill-grow);
-  margin-left: calc(-1 * var(--pill-grow));
-  border-radius: var(--navbar-inner-radius);
-  background: var(--surface-hover-strong);
-  pointer-events: none;
-}
+@layer ui.components {
+  /* `touch-action: none`: un elemento fijo no debe empezar un scroll de la página
+     si el dedo se desliza un par de píxeles al tocar; sin esto iOS lo toma por un
+     arrastre y cancela el `click` (a veces sí, a veces no). Tampoco se selecciona
+     texto ni sale el menú de pulsación larga. */
+  .navbar {
+    --pill-duration: var(--duration-slow);
+    /* cuánto sobresale el fondo del activo a cada lado de su contenido */
+    --pill-grow: var(--navbar-pill-grow, var(--space-3));
+    --navbar-inner-radius: calc(
+      var(--navbar-radius, calc(var(--radius-surface) * 2)) -
+      var(--space-1)
+    );
+    touch-action: none;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    gap: var(--space-2);
+    /* el fondo del primero y del último queda a `--space-1` del borde */
+    padding: var(--space-1) calc(var(--space-1) + var(--pill-grow));
+    border: var(--border-w) solid var(--line);
+    border-radius: var(--navbar-radius, calc(var(--radius-surface) * 2));
+    background: var(--surface-glass);
+    -webkit-backdrop-filter: blur(1rem);
+    backdrop-filter: var(--surface-glass-filter);
+    box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.4);
+  }
 
-.pill[data-animated] {
-  transition:
-    transform var(--pill-duration) var(--transition-fn),
-    width var(--pill-duration) var(--transition-fn);
-}
+  /* ancla: se desliza hasta el activo */
+  .pill {
+    position: absolute;
+    inset-block: var(--space-1);
+    left: 0;
+    pointer-events: none;
+  }
 
-.tab {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-1);
-  min-width: 3.5rem;
-  margin: 0;
-  padding: var(--space-2) 0;
-  border: none;
-  border-radius: var(--navbar-inner-radius);
-  background: none;
-  color: var(--muted);
-  font: inherit;
-  font-size: var(--navbar-font-size, 0.625rem);
-  cursor: pointer;
-}
+  /* El ancho que llega es el del contenido: el fondo sobresale a los dos lados.
+     Sin `padding` ni `box-sizing`, que un `* { box-sizing }` de la app pisaría. */
+  .pill::before {
+    content: "";
+    position: absolute;
+    inset: 0 calc(-1 * var(--pill-grow));
+    border-radius: var(--navbar-inner-radius);
+    background: var(--surface-hover-strong);
+  }
 
-.tab svg {
-  width: 1.375rem;
-  height: 1.375rem;
-}
-
-.tab[aria-current="page"] {
-  color: var(--fg);
-}
-
-@media (prefers-reduced-motion: reduce) {
   .pill[data-animated] {
-    transition: none;
+    transition:
+      transform var(--pill-duration) var(--ease-smooth),
+      width var(--pill-duration) var(--ease-smooth);
+  }
+
+  .tab {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-1);
+    min-width: 3.5rem;
+    margin: 0;
+    padding: var(--space-2) 0;
+    border: none;
+    border-radius: var(--navbar-inner-radius);
+    background: none;
+    color: var(--muted);
+    font: inherit;
+    font-size: var(--navbar-font-size, 0.625rem);
+    cursor: pointer;
+  }
+
+  .tab svg {
+    width: 1.375rem;
+    height: 1.375rem;
+  }
+
+  .tab[aria-current="page"] {
+    color: var(--fg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pill[data-animated] {
+      transition: none;
+    }
   }
 }

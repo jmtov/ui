@@ -3,7 +3,7 @@
 // "manual": cierra con tap afuera y Esc a través del store, no del navegador,
 // para no cerrar por accidente otras capas abiertas debajo.
 
-import { IconCheck } from '@tabler/icons-solidjs';
+import Check from 'lucide-solid/icons/check';
 import { createEffect, For, onCleanup, onMount, Show } from 'solid-js';
 import type { MenuOption } from '../../../components/PopoverMenu/PopoverMenu.types';
 import { menuAnchorName } from '../../overlay.constants';
@@ -97,7 +97,7 @@ export default function MenuLayerView(props: { layer: MenuLayer }) {
                   classList={{ [styles['item__check--hidden']]: !opt.active }}
                   aria-hidden="true"
                 >
-                  <IconCheck />
+                  <Check />
                 </span>
               </Show>
               <Show when={opt.icon}>

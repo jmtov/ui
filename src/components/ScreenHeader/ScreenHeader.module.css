@@ -1,68 +1,73 @@
-.header {
-  margin-bottom: var(--space-4);
-  padding-top: calc(env(safe-area-inset-top, 0px) + var(--space-4));
-}
+@layer reset, ui;
+@layer ui.tokens, ui.theme, ui.components;
 
-.header--lg {
-  padding: var(--space-4) var(--space-4) 0;
-  padding-top: calc(env(safe-area-inset-top, 0px) + var(--space-4));
-}
+@layer ui.components {
+  .header {
+    margin-bottom: var(--space-4);
+    padding-top: calc(env(safe-area-inset-top, 0px) + var(--space-4));
+  }
 
-.header--sm {
-  padding: var(--space-2) var(--space-2) var(--space-4);
-  padding-top: calc(env(safe-area-inset-top, 0px) + var(--space-4));
-}
+  .header--lg {
+    padding: var(--space-4) var(--space-4) 0;
+    padding-top: calc(env(safe-area-inset-top, 0px) + var(--space-4));
+  }
 
-.header.header--sticky {
-  position: sticky;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: var(--z-fixed);
-}
+  .header--sm {
+    padding: var(--space-2) var(--space-2) var(--space-4);
+    padding-top: calc(env(safe-area-inset-top, 0px) + var(--space-4));
+  }
 
-/* Fondo/blur aislados en un pseudo-elemento — animar su opacity es cosa del
-   compositor (barato); animar background-color/backdrop-filter directo no lo
-   es. `z-index: -1` lo manda detrás de los hijos sin salirse del stacking
-   context del header (ya tiene z-index propio arriba). */
-.header.header--sticky::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background-color: var(--surface-glass);
-  -webkit-backdrop-filter: var(--default-blur);
-  backdrop-filter: var(--default-blur);
-  border-bottom: 1px solid var(--line);
-  opacity: 1;
-  transition: opacity 200ms ease;
-}
+  .header.header--sticky {
+    position: sticky;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: var(--z-fixed);
+  }
 
-.header.header--transparent::before {
-  opacity: 0;
-}
+  /* Fondo/blur aislados en un pseudo-elemento — animar su opacity es cosa del
+     compositor (barato); animar background-color/backdrop-filter directo no lo
+     es. `z-index: -1` lo manda detrás de los hijos sin salirse del stacking
+     context del header (ya tiene z-index propio arriba). */
+  .header.header--sticky::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-color: var(--surface-glass);
+    -webkit-backdrop-filter: var(--surface-glass-filter);
+    backdrop-filter: var(--surface-glass-filter);
+    border-bottom: var(--border-w) solid var(--line);
+    opacity: 1;
+    transition: opacity var(--duration-medium) var(--ease);
+  }
 
-.content {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-}
+  .header.header--transparent::before {
+    opacity: 0;
+  }
 
-.title {
-  /* toma el espacio libre: lo que venga a la derecha queda pegado al borde,
-     haya o no flecha atrás. */
-  flex: 1;
-  min-width: 0;
-  margin: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
+  .content {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
 
-.title--lg {
-  font-size: var(--title-size-lg);
-}
+  .title {
+    /* toma el espacio libre: lo que venga a la derecha queda pegado al borde,
+       haya o no flecha atrás. */
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
 
-.title--sm {
-  font-size: var(--title-size-sm);
+  .title--lg {
+    font-size: var(--title-size-lg);
+  }
+
+  .title--sm {
+    font-size: var(--title-size-sm);
+  }
 }

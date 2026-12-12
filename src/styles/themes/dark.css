@@ -1,0 +1,25 @@
+@layer reset, ui;
+@layer ui.tokens, ui.theme, ui.components;
+
+/* Tema oscuro. Se importa después de tokens.css; la lib no trae paleta. */
+@layer ui.theme {
+  :root {
+    color-scheme: dark;
+    --bg: #0b0f14;
+    --fg: #e6edf3;
+    --border: color-mix(in srgb, var(--bg), var(--fg) 10%);
+    --accent: #fafafa;
+    --on-accent: var(--bg);
+    --warning: #e0a325;
+    --success: #3fb950;
+    --danger: #e0525c;
+    --on-danger: #fff;
+  }
+
+  /* Las apps de este tema usan íconos con trazo 1.5 (Tabler y Lucide traen 2). El
+     CSS le gana al atributo, así que no hace falta pasarlo en cada uso. */
+  .tabler-icon,
+  .lucide {
+    stroke-width: 1.5;
+  }
+}

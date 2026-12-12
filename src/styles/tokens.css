@@ -1,130 +1,151 @@
-:root {
-  --bg: #0b0f14;
-  --fg: #e6edf3;
-  /*--bg: #e6edf3;
-  --fg: #0b0f14;*/
-  --muted: color-mix(in srgb, var(--fg) 60%, var(--bg));
-  --border: color-mix(in srgb, var(--bg), var(--fg) 10%);
-  --accent: #fafafa;
-  --warning: #e0a325;
-  --success: #3fb950;
-  --danger: #e0525c;
-  /* Tamaño del texto que elige el usuario (Configuración › Apariencia): 1 = el
-     de fábrica. Todos los tamaños de abajo lo multiplican. */
-  --text-scale: 1;
-  --font-size-xxs: calc(0.625rem * var(--text-scale));
-  --font-size-xs: calc(0.75rem * var(--text-scale));
-  --font-size-sm: calc(0.875rem * var(--text-scale));
-  --font-size-md: calc(1rem * var(--text-scale));
-  --font-size-lg: calc(1.125rem * var(--text-scale));
-  --font-size-xl: calc(1.25rem * var(--text-scale));
-  /* Títulos de pantalla (ScreenHeader): «lg» nivel superior, «sm» detalle. */
-  --title-size-lg: calc(var(--font-size-xl) * 2);
-  --title-size-sm: var(--font-size-xl);
-  /* Escalas relativas (em): achican respecto al texto que las rodea, así
-     quedan bien sea cual sea el contexto. */
-  --font-scale-detail: 0.7em;
-  --font-scale-secondary: 0.8em;
-  --font-scale-code: 0.5em;
-  /* Tokens de ha-pwa, portados para BottomSheet (mismo look). */
-  --line: color-mix(in srgb, var(--fg), transparent 95%);
-  /* Superficies: los fondos de la app, por capa. Todo fondo sale de uno de estos;
-     no se escribe un color suelto en un componente.
-       --surface-page     la página (el --bg)
-       --surface          lo que se levanta de la página: tarjetas, grupos de
-                          filas, campos y controles
-       --surface-glass    lo que flota y deja ver lo de abajo, con blur: header,
-                          navbar y menús; el -strong es el del bottom sheet
-       --surface-inset    lo que va dentro de una superficie: mosaicos de ícono
-       --surface-hover    el hover o el toque sobre cualquiera; el -strong, más
-                          marcado (botones redondos) */
-  --surface-page: var(--bg);
-  /* Cuánto de --surface se ve; el resto es transparencia (100% = opaco). */
-  --surface-opacity: 80%;
-  --surface: color-mix(
-    in srgb,
-    color-mix(in srgb, var(--surface-page), var(--fg) 3%) var(--surface-opacity),
-    transparent
-  );
-  --surface-glass: color-mix(in srgb, var(--surface-page), transparent 70%);
-  --surface-glass-strong: color-mix(
-    in srgb,
-    var(--surface-page),
-    transparent 10%
-  );
-  --surface-inset: color-mix(in srgb, var(--fg) 5%, transparent);
-  --surface-hover: color-mix(in srgb, var(--fg) 5%, transparent);
-  --surface-hover-strong: color-mix(in srgb, var(--fg) 10%, transparent);
-  --default-blur: blur(0.5rem);
-  --bottom-padding: 1.25rem;
-  /* El margen a los lados de las pantallas: lo usan los encabezados, listas,
-     tarjetas y la pila de cards. Cambiarlo acá lo cambia en toda la app. */
-  --page-padding-x: 1rem;
-  /* Escala de z-index — mismo criterio que ha-pwa: todo lo que flota sobre
-     la página usa una de estas, nunca un número suelto. Huecos de a 10. */
-  --z-sticky: 10;
-  --z-fixed: 20;
+/* Orden de capas, repetido en cada hoja de la lib para que no dependa de qué se
+   importa primero. El CSS de la app que va sin capa le gana a la lib sin pelear
+   especificidad; sus resets de elementos (`button { font: inherit }`, etc.) van
+   en `@layer reset`, que queda por debajo. */
+@layer reset, ui;
+@layer ui.tokens, ui.theme, ui.components;
 
-  --transition-fn: cubic-bezier(0.25, 1, 0.5, 1);
-
-  /* Duración y curva de las capas (BottomSheet, menús, confirmaciones). Panel y
-     scrim usan las mismas, para que se muevan como un solo gesto; el desmontaje
-     de la capa (overlay.store) lee `--sheet-duration` de acá, así que cambiarla
-     en este lugar es todo lo que hace falta. La curva frena fuerte al final: con
-     poca duración se siente brusca. */
-  --sheet-duration: 400ms;
-  --sheet-ease: cubic-bezier(0.32, 0.72, 0, 1);
-  --sheet-ease-exit: cubic-bezier(0.4, 0, 0.2, 1);
-  /* La salida dura esta fracción de la entrada (0.5 = la mitad): irse se siente
-     más ágil que llegar. */
-  --sheet-exit-ratio: 0.5;
-  --menu-duration: 350ms;
-  /* el desmontaje de un snackbar (overlay.store) lee la salida de acá */
-  --snackbar-in-duration: 560ms;
-  --snackbar-out-duration: 300ms;
-
-  /* Tema de forma. Cada app puede cambiarlos después de importar este archivo
-     (p. ej. `:root { --radius-action: 0 }` para botones cuadrados).
-       --radius-action    botones, chips, campos de búsqueda, ítems de menú:
-                          todo lo que se toca. Con 2rem los chicos son píldoras.
-       --radius-menu      el contenedor de un menú
-       --radius-surface   hojas inferiores y la barra de navegación
-       --radius-pill      lo que siempre es una píldora (asa del sheet, tooltip)
-     Un componente puede salirse del rol con su propia variable:
-     --button-radius, --icon-button-radius, --chip-radius, --status-chip-radius,
-     --search-radius, --menu-radius, --menu-item-radius, --sheet-radius,
-     --sheet-icon-radius, --sheet-close-radius, --navbar-radius,
-     --tooltip-radius (ver README, «Tema»). */
-  --radius-action: 2rem;
-  --radius-menu: 1.5rem;
-  --radius-surface: 2rem;
-  --radius-pill: 999px;
-
-  /* Espaciado: una escala (en múltiplos de 0.25rem) y un factor para estirarla
-     o comprimirla en toda la app (como --text-scale con el texto). */
-  --space-scale: 1;
-  --space-1: calc(0.25rem * var(--space-scale));
-  --space-2: calc(0.5rem * var(--space-scale));
-  --space-3: calc(0.75rem * var(--space-scale));
-  --space-4: calc(1rem * var(--space-scale));
-  --space-5: calc(1.25rem * var(--space-scale));
-  --space-6: calc(1.5rem * var(--space-scale));
-  color-scheme: dark;
-}
-
-/* Los íconos de Tabler traen stroke-width 2; la app usa 1.5. El CSS le gana al
-   atributo, así que no hace falta pasar `stroke` en cada uso. */
-.tabler-icon {
-  stroke-width: 1.5;
-}
-
-/* Con «reducir movimiento» las capas entran y salen sin animar (y el store las
-   desmonta al instante, porque lee la duración de acá). */
-@media (prefers-reduced-motion: reduce) {
+@layer ui.tokens {
   :root {
-    --sheet-duration: 0ms;
-    --menu-duration: 0ms;
-    --snackbar-in-duration: 0ms;
-    --snackbar-out-duration: 0ms;
+    /* Derivados de la paleta. La paleta (--bg, --fg, --accent, --on-accent,
+       --success, --warning, --danger, --on-danger) la pone el tema de la app:
+       ver themes/dark.css. */
+    --muted: color-mix(in srgb, var(--fg) 60%, var(--bg));
+    --faint: var(--muted);
+    /* --line: divisores. --border: contorno de un control. */
+    --line: color-mix(in srgb, var(--fg), transparent 95%);
+    --border: var(--line);
+    --scrim: rgb(0 0 0 / 45%);
+    /* Tamaño del texto que elige el usuario (Configuración › Apariencia): 1 = el
+       de fábrica. Todos los tamaños de abajo lo multiplican. */
+    --text-scale: 1;
+    --font-size-xxs: calc(0.625rem * var(--text-scale));
+    --font-size-xs: calc(0.75rem * var(--text-scale));
+    --font-size-sm: calc(0.875rem * var(--text-scale));
+    --font-size-md: calc(1rem * var(--text-scale));
+    --font-size-lg: calc(1.125rem * var(--text-scale));
+    --font-size-xl: calc(1.25rem * var(--text-scale));
+    /* Títulos de pantalla (ScreenHeader): «lg» nivel superior, «sm» detalle. */
+    --title-size-lg: calc(var(--font-size-xl) * 2);
+    --title-size-sm: var(--font-size-xl);
+    /* Escalas relativas (em): achican respecto al texto que las rodea, así
+       quedan bien sea cual sea el contexto. */
+    --font-scale-detail: 0.7em;
+    --font-scale-secondary: 0.8em;
+    --font-scale-code: 0.5em;
+    /* Superficies: los fondos de la app, por capa. Todo fondo sale de uno de estos;
+       no se escribe un color suelto en un componente.
+         --surface-page     la página (el --bg)
+         --surface          lo que se levanta de la página: tarjetas, grupos de
+                            filas, campos y controles
+         --surface-glass    lo que flota y deja ver lo de abajo, con blur: header,
+                            navbar y menús; el -strong es el del bottom sheet
+         --surface-inset    lo que va dentro de una superficie: mosaicos de ícono
+         --surface-hover    el hover o el toque sobre cualquiera; el -strong, más
+                            marcado (botones redondos) */
+    --surface-page: var(--bg);
+    /* Cuánto de --surface se ve; el resto es transparencia (100% = opaco). */
+    --surface-opacity: 80%;
+    --surface: color-mix(
+      in srgb,
+      color-mix(in srgb, var(--surface-page), var(--fg) 3%)
+        var(--surface-opacity),
+      transparent
+    );
+    --surface-glass: color-mix(in srgb, var(--surface-page), transparent 70%);
+    --surface-glass-strong: color-mix(
+      in srgb,
+      var(--surface-page),
+      transparent 10%
+    );
+    --surface-inset: color-mix(in srgb, var(--fg) 5%, transparent);
+    --surface-hover: color-mix(in srgb, var(--fg) 5%, transparent);
+    --surface-hover-strong: color-mix(in srgb, var(--fg) 10%, transparent);
+    --surface-selected: var(--surface-hover-strong);
+    --surface-glass-filter: blur(0.5rem);
+    --bottom-padding: 1.25rem;
+    /* El margen a los lados de las pantallas: lo usan los encabezados, listas,
+       tarjetas y la pila de cards. Cambiarlo acá lo cambia en toda la app. */
+    --gutter: 1rem;
+    /* Escala de z-index — mismo criterio que ha-pwa: todo lo que flota sobre
+       la página usa una de estas, nunca un número suelto. Huecos de a 10. */
+    --z-sticky: 10;
+    --z-fixed: 20;
+
+    /* Movimiento. --ease: color y opacidad; --ease-smooth: desplazamientos. */
+    --duration-fast: 0.1s;
+    --duration-base: 0.15s;
+    --duration-medium: 0.2s;
+    --duration-slow: 0.25s;
+    --ease: ease;
+    --ease-smooth: cubic-bezier(0.25, 1, 0.5, 1);
+
+    /* Trazo, controles y sombras. */
+    --border-w: 1px;
+    --border-w-strong: 2px;
+    --control-size: 3rem;
+    --shadow-menu: 0 0.5rem 2rem rgb(0 0 0 / 40%);
+    --shadow-sheet: 0 -10px 40px rgb(0 0 0 / 45%);
+
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    --leading-tight: 1.25;
+    --leading-normal: 1.4;
+
+    /* Duración y curva de las capas (BottomSheet, menús, confirmaciones). Panel y
+       scrim usan las mismas, para que se muevan como un solo gesto; el desmontaje
+       de la capa (overlay.store) lee `--sheet-duration` de acá, así que cambiarla
+       en este lugar es todo lo que hace falta. La curva frena fuerte al final: con
+       poca duración se siente brusca. */
+    --sheet-duration: 400ms;
+    --sheet-ease: cubic-bezier(0.32, 0.72, 0, 1);
+    --sheet-ease-exit: cubic-bezier(0.4, 0, 0.2, 1);
+    /* La salida dura esta fracción de la entrada (0.5 = la mitad): irse se siente
+       más ágil que llegar. */
+    --sheet-exit-ratio: 0.5;
+    --menu-duration: 350ms;
+    /* el desmontaje de un snackbar (overlay.store) lee la salida de acá */
+    --snackbar-in-duration: 560ms;
+    --snackbar-out-duration: 300ms;
+
+    /* Tema de forma. Cada app puede cambiarlos después de importar este archivo
+       (p. ej. `:root { --radius-action: 0 }` para botones cuadrados).
+         --radius-action    botones, chips, campos de búsqueda, ítems de menú:
+                            todo lo que se toca. Con 2rem los chicos son píldoras.
+         --radius-menu      el contenedor de un menú
+         --radius-surface   hojas inferiores y la barra de navegación
+         --radius-pill      lo que siempre es una píldora (asa del sheet, tooltip)
+       Un componente puede salirse del rol con su propia variable:
+       --button-radius, --icon-button-radius, --chip-radius, --status-chip-radius,
+       --search-radius, --menu-radius, --menu-item-radius, --sheet-radius,
+       --sheet-icon-radius, --sheet-close-radius, --navbar-radius,
+       --tooltip-radius (ver README, «Tema»). */
+    --radius-action: 2rem;
+    --radius-menu: 1.5rem;
+    --radius-surface: 2rem;
+    --radius-pill: 999px;
+
+    /* Espaciado: una escala (en múltiplos de 0.25rem) y un factor para estirarla
+       o comprimirla en toda la app (como --text-scale con el texto). */
+    --space-scale: 1;
+    --space-1: calc(0.25rem * var(--space-scale));
+    --space-2: calc(0.5rem * var(--space-scale));
+    --space-3: calc(0.75rem * var(--space-scale));
+    --space-4: calc(1rem * var(--space-scale));
+    --space-5: calc(1.25rem * var(--space-scale));
+    --space-6: calc(1.5rem * var(--space-scale));
+    --space-7: calc(2rem * var(--space-scale));
+  }
+
+  /* Con «reducir movimiento» las capas entran y salen sin animar (y el store las
+     desmonta al instante, porque lee la duración de acá). */
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --sheet-duration: 0ms;
+      --menu-duration: 0ms;
+      --snackbar-in-duration: 0ms;
+      --snackbar-out-duration: 0ms;
+    }
   }
 }

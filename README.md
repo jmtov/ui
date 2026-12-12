@@ -12,6 +12,7 @@ Se consume como **fuente** (sin build): la app que lo instala lo compila con su 
 
 ```ts
 import '@enrique/ui/tokens.css'; // una vez, en el entry
+import '@enrique/ui/themes/dark.css'; // solo si la app usa el tema oscuro
 import { Button, BottomSheet } from '@enrique/ui';
 ```
 
@@ -23,13 +24,29 @@ Montar `<TooltipHost />` una vez en `App` (lo usan `Button` e `IconButton` con `
 - **Capas:** `OverlayProvider` + `useOverlay()` (menús, confirmaciones, sheets).
 - **Hooks:** `useDrag`, `useTap`, `usePill` (el fondo que se desliza hasta el activo), `useAnimatedHeight`, `useDebouncedValue`, `usePolling`, `useSlowLoading`.
 - **Utilidades:** `relativeTime`, `errorMessage`, `mapWithConcurrency`.
-- **Íconos:** no hay; se usa `@tabler/icons-solidjs` directo (peer dependency). `tokens.css` fija su grosor en 1.5.
+- **Íconos:** la lib usa Lucide (`lucide-solid`, peer dependency), un import por ícono. `themes/dark.css` fija en 1.5 el grosor de Lucide y de Tabler.
 
 ## Tema
 
-Todo lo que cambia de una app a otra es una variable CSS de `tokens.css`; se cambian en el `:root` de la app, **después** de importar el archivo. Tres capas, de lo más general a lo más puntual:
+La lib no trae paleta. `tokens.css` tiene forma, escalas, movimiento y derivados; la paleta (`--bg`, `--fg`, `--accent`, `--on-accent`, `--success`, `--warning`, `--danger`, `--on-danger`) la pone la app o `themes/dark.css`. Cualquier variable se cambia en el `:root` de la app, sin capa.
 
-1. **Roles** (toda la app). Forma: `--radius-action` (botones, chips, campo de búsqueda, ítems de menú), `--radius-menu`, `--radius-surface` (hojas inferiores, barra de navegación), `--radius-pill`. Espaciado: la escala `--space-1…6` (múltiplos de 0.25rem) más `--space-scale` para estirarla o comprimirla. Texto: `--font-size-*` y `--text-scale`. Movimiento: `--sheet-duration`, `--sheet-exit-ratio`, `--sheet-ease`, `--sheet-ease-exit`, `--menu-duration`.
+### Orden de capas
+
+Todo el CSS de la lib va en `@layer ui`, debajo de `@layer reset`: `reset < ui < CSS de la app sin capa`. Lo de la app gana sin pelear especificidad, **también sus resets**: un `button { font: inherit; color: inherit }` suelto rompe los botones de la lib. Van así:
+
+```css
+@layer reset {
+  body { box-sizing: border-box; }
+  *, *::before, *::after { box-sizing: inherit; }
+  button, input, textarea { font: inherit; color: inherit; }
+}
+```
+
+### Niveles
+
+Tres, de lo más general a lo más puntual:
+
+1. **Roles** (toda la app). Forma: `--radius-action` (botones, chips, campo de búsqueda, ítems de menú), `--radius-menu`, `--radius-surface` (hojas inferiores, barra de navegación), `--radius-pill`. Espaciado: la escala `--space-1…7` (múltiplos de 0.25rem) más `--space-scale` para estirarla o comprimirla. Texto: `--font-size-*` y `--text-scale`. Movimiento: `--sheet-duration`, `--sheet-exit-ratio`, `--sheet-ease`, `--sheet-ease-exit`, `--menu-duration`.
 2. **Variable de un componente** (solo ese): cada uno lee `var(--<componente>-<propiedad>, <rol>)`, así que basta definirla para salirse del rol sin tocar el resto.
 3. **Un alcance concreto**: las variables heredan, así que se pueden poner en cualquier contenedor (`<div style="--button-radius: 0">`).
 
@@ -53,24 +70,26 @@ Regla al escribir un componente: ningún `border-radius`, `padding`, `margin` ni
 
 ```
 bun install
-bun run dev      # http://localhost:5173 (o el puerto libre que siga)
+bun run dev      # https://ui.casita.test (por dev-proxy) o http://localhost:4224
+bun run visual   # qué estilos cambiaron contra HEAD (o `bun run visual <ref>`)
 ```
 
-Compila directo desde `src/` (no pasa por `node_modules` de ninguna app, así que no hay caché de Vite que engañe ni hace falta publicar un tag para probar). Una página por familia en `playground/scenarios/`: componentes (todos los botones, chips, campo, barra, encabezado y fila deslizable, para ver el efecto del tema), sheets (simple, pantalla completa, con campo, contenido que se vacía al cerrar, montado solo mientras está abierto, anidado, abrir/cerrar rápido, `overlay.sheet`), menús y confirmaciones. Arriba hay controles para tunear en vivo la forma (radios, texto, espaciado, o cualquier variable por nombre, para probar el override de un componente), el movimiento (duración y curvas), un preset «Cuadrado», cámara lenta y simular «reducir movimiento». Cuando un comportamiento tenga un caso nuevo (algo que falló en una app), súmalo como escenario. No se publica (`files` solo incluye `src`).
+Compila directo desde `src/` (no pasa por `node_modules` de ninguna app, así que no hay caché de Vite que engañe ni hace falta publicar un tag para probar). Una página por familia en `playground/scenarios/`: componentes (todos los botones, chips, campo, barra, encabezado y fila deslizable, para ver el efecto del tema), sheets (simple, pantalla completa, con campo, contenido que se vacía al cerrar, montado solo mientras está abierto, anidado, abrir/cerrar rápido, `overlay.sheet`), menús y confirmaciones. Arriba, «Tema…» abre una hoja con los presets (ui, colaboradocs claro u oscuro; también con `?tema=`), cada variable editable y la marca de las que la lib no usa; sirve para tunear en vivo la forma (radios, texto, espaciado, o cualquier variable por nombre, para probar el override de un componente), el movimiento (duración y curvas), un preset «Cuadrado», cámara lenta y simular «reducir movimiento». Cuando un comportamiento tenga un caso nuevo (algo que falló en una app), súmalo como escenario. No se publica (`files` solo incluye `src`).
 
 ## Reglas
 
 - Tokens y qué variable va en cada cosa: [`DESIGN.md`](DESIGN.md).
 - `package.json` lleva la condición `solid` en `exports`: es lo que le avisa a `vite-plugin-solid` que este paquete trae JSX para compilar con Solid (sin eso, el dev server lo trata como React y falla con «React is not defined»).
-- Los tests no pueden importar Tabler (Solid en servidor): lo que se testea no debe importar íconos.
+- `bun test` compila el JSX en modo servidor (`test/preload.ts`). Todo componente nuevo se suma a `src/ssr.test.tsx` (la prueba falla si falta): en servidor no se toca el DOM.
+- Toda hoja CSS empieza con la declaración del orden de capas y va en `@layer ui.*` (lo comprueba `src/styles/layers.test.ts`).
 - Imports **relativos** dentro del paquete (nada de `@/`: chocaría con el alias de la app).
-- Un componente entra acá solo si lo usan las dos apps. Nada de dominio (finanzas, media).
+- Un componente entra acá si lo usan dos o más apps. Nada de dominio (finanzas, media).
 - Cambio visual → tag nuevo → bump en cada app.
 
 ## Chequeos
 
 ```
-bun run lint && bun run typecheck && bun test
+bun run lint && bun run typecheck && bun run test
 ```
 
 ## Licencia

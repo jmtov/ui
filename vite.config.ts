@@ -6,5 +6,7 @@ import solid from 'vite-plugin-solid';
 // se ve al instante, sin tag ni `bun install` en ninguna app.
 export default defineConfig({
   plugins: [solid()],
-  server: { host: true }, // accesible desde el celular en la LAN
+  // Puerto del registro de dev-proxy (`ui.casita.test`). `host`: también por IP
+  // desde el celular en la LAN.
+  server: { port: 4224, strictPort: true, host: true },
 });

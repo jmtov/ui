@@ -1,4 +1,4 @@
-import { IconDots } from '@tabler/icons-solidjs';
+import Ellipsis from 'lucide-solid/icons/ellipsis';
 import { createSignal } from 'solid-js';
 import { Button, PopoverMenu, useOverlay } from '../../src';
 import { logLine } from '../log';
@@ -42,7 +42,7 @@ export default function Menus() {
         </p>
         <div class="pg__row" ref={anchor}>
           <Button
-            icon={<IconDots />}
+            icon={<Ellipsis />}
             onClick={() =>
               overlay.menu(anchor, () => [
                 {

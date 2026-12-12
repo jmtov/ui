@@ -1,6 +1,7 @@
 // Campo de búsqueda con lupa y botón para limpiar. Tonto.
 
-import { IconSearch, IconX } from '@tabler/icons-solidjs';
+import Search from 'lucide-solid/icons/search';
+import X from 'lucide-solid/icons/x';
 import { createEffect, Show } from 'solid-js';
 import styles from './SearchInput.module.css';
 import type { SearchInputProps } from './SearchInput.types';
@@ -14,7 +15,7 @@ export default function SearchInput(props: SearchInputProps) {
   return (
     <div class={styles.field}>
       <span class={styles.icon}>
-        <IconSearch />
+        <Search />
       </span>
       <input
         class={styles.input}
@@ -34,7 +35,7 @@ export default function SearchInput(props: SearchInputProps) {
           aria-label={`Limpiar ${(props.label ?? 'búsqueda').toLowerCase()}`}
           onClick={() => props.onInput('')}
         >
-          <IconX />
+          <X />
         </button>
       </Show>
     </div>

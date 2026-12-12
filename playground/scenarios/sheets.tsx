@@ -106,12 +106,12 @@ function Bleed() {
         title="Fila deslizable"
         bleed
       >
-        <p style={{ 'padding-inline': 'var(--page-padding-x)' }}>Colores</p>
+        <p style={{ 'padding-inline': 'var(--gutter)' }}>Colores</p>
         <div
           style={{
             display: 'flex',
             gap: 'var(--space-3)',
-            'padding-inline': 'var(--page-padding-x)',
+            'padding-inline': 'var(--gutter)',
             'overflow-x': 'auto',
           }}
         >

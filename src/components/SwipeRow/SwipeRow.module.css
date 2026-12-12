@@ -1,31 +1,36 @@
-.wrap {
-  position: relative;
-}
+@layer reset, ui;
+@layer ui.tokens, ui.theme, ui.components;
 
-.action {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  padding: 0 var(--space-5);
-  color: var(--danger);
-}
+@layer ui.components {
+  .wrap {
+    position: relative;
+  }
 
-.action__icon {
-  display: flex;
-}
-.action__icon svg {
-  width: 22px;
-  height: 22px;
-}
+  .action {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    padding: 0 var(--space-5);
+    color: var(--danger);
+  }
 
-.row {
-  position: relative;
-  touch-action: pan-y; /* swipe horizontal libre, scroll vertical normal */
-}
-.row--dragging {
-  transition: none;
-}
-.row:not(.row--dragging) {
-  transition: transform 200ms ease-out;
+  .action__icon {
+    display: flex;
+  }
+  .action__icon svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .row {
+    position: relative;
+    touch-action: pan-y; /* swipe horizontal libre, scroll vertical normal */
+  }
+  .row--dragging {
+    transition: none;
+  }
+  .row:not(.row--dragging) {
+    transition: transform var(--duration-medium) ease-out;
+  }
 }

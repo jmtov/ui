@@ -1,12 +1,10 @@
-import {
-  IconCheck,
-  IconHash,
-  IconHome,
-  IconMusic,
-  IconSearch,
-  IconSettings,
-  IconTrash,
-} from '@tabler/icons-solidjs';
+import Check from 'lucide-solid/icons/check';
+import Hash from 'lucide-solid/icons/hash';
+import House from 'lucide-solid/icons/house';
+import Music from 'lucide-solid/icons/list-music';
+import Search from 'lucide-solid/icons/search';
+import Settings from 'lucide-solid/icons/settings';
+import Trash from 'lucide-solid/icons/trash';
 import { createSignal, type JSX } from 'solid-js';
 import {
   Button,
@@ -48,9 +46,9 @@ export default function Components() {
   const [period, setPeriod] = createSignal('day');
   const [view, setView] = createSignal('marks');
   const tabs = [
-    { label: 'Inicio', icon: IconHome },
-    { label: 'Música', icon: IconMusic },
-    { label: 'Ajustes', icon: IconSettings },
+    { label: 'Inicio', icon: House },
+    { label: 'Música', icon: Music },
+    { label: 'Ajustes', icon: Settings },
   ];
   return (
     <div class="pg__long">
@@ -61,7 +59,7 @@ export default function Components() {
         <Button variant="text" active>
           Text activo
         </Button>
-        <Button tone="danger" icon={<IconTrash />}>
+        <Button tone="danger" icon={<Trash />}>
           Eliminar
         </Button>
         <Button disabled>Deshabilitado</Button>
@@ -73,25 +71,25 @@ export default function Components() {
       </Group>
       <Group title="IconButton · tamaños y variantes">
         <IconButton label="xxs" size="xxs">
-          <IconSearch />
+          <Search />
         </IconButton>
         <IconButton label="xs" size="xs">
-          <IconSearch />
+          <Search />
         </IconButton>
         <IconButton label="sm" size="sm">
-          <IconSearch />
+          <Search />
         </IconButton>
         <IconButton label="md" size="md">
-          <IconSearch />
+          <Search />
         </IconButton>
         <IconButton label="lg" size="lg">
-          <IconSearch />
+          <Search />
         </IconButton>
         <IconButton label="ghost" variant="ghost">
-          <IconSearch />
+          <Search />
         </IconButton>
         <IconButton label="activo" on>
-          <IconSearch />
+          <Search />
         </IconButton>
       </Group>
       <Group title="Chip y StatusChip">
@@ -101,7 +99,7 @@ export default function Components() {
         <Chip>Apagado</Chip>
         <Chip
           size="md"
-          icon={<IconCheck />}
+          icon={<Check />}
           active={chip()}
           onClick={() => setChip(!chip())}
         >
@@ -154,8 +152,8 @@ export default function Components() {
           compact
           label="Vista"
           tabs={[
-            { key: 'marks', name: 'Marcas', icon: IconCheck },
-            { key: 'amounts', name: 'Cantidades', icon: IconHash },
+            { key: 'marks', name: 'Marcas', icon: Check },
+            { key: 'amounts', name: 'Cantidades', icon: Hash },
           ]}
           active={view()}
           onSelect={setView}
@@ -222,12 +220,12 @@ export default function Components() {
         <Button
           onClick={() =>
             overlay.snackbar({
-              icon: <IconHome />,
+              icon: <House />,
               message: 'Sin conexión',
               detail: 'Lo que anotes se guarda en este dispositivo.',
               action: {
                 label: 'Reintentar',
-                icon: <IconCheck />,
+                icon: <Check />,
                 onClick: () => logLine('snackbar: reintentar'),
               },
               onDismiss: () => logLine('snackbar: cerrado con la X'),
@@ -240,7 +238,7 @@ export default function Components() {
           onClick={() =>
             overlay.snackbar({
               tone: 'danger',
-              icon: <IconTrash />,
+              icon: <Trash />,
               message:
                 'Un mensaje largo que no cabe en el ancho del aviso y se desliza',
               detail:
@@ -267,7 +265,7 @@ export default function Components() {
         <Toast />
       </Group>
       <Group title="SwipeRow (arrastra a un lado)">
-        <SwipeRow icon={<IconTrash />} onTrigger={() => logLine('swipe')}>
+        <SwipeRow icon={<Trash />} onTrigger={() => logLine('swipe')}>
           <div class="pg__card" style={{ width: '100%' }}>
             Fila deslizable
           </div>

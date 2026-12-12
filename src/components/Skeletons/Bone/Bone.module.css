@@ -1,21 +1,26 @@
-.bone {
-  border-radius: var(--space-1);
-  background: var(--surface-inset);
-  animation: pulse 1.2s ease-in-out infinite;
-}
+@layer reset, ui;
+@layer ui.tokens, ui.theme, ui.components;
 
-@keyframes pulse {
-  0%,
-  100% {
-    opacity: 0.5;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
+@layer ui.components {
   .bone {
-    animation: none;
+    border-radius: var(--space-1);
+    background: var(--surface-inset);
+    animation: pulse 1.2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%,
+    100% {
+      opacity: 0.5;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bone {
+      animation: none;
+    }
   }
 }
