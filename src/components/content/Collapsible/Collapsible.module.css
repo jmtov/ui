@@ -6,7 +6,15 @@
     min-width: 0;
   }
 
+  .header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
   .heading {
+    flex: 1;
+    min-width: 0;
     margin: 0;
     font-size: var(--font-size-md);
     /* pesa como una pestaña, no como un encabezado */
@@ -14,7 +22,7 @@
   }
 
   /* solo el título: el contenido sigue a todo el ancho */
-  .collapsible[data-inset] > .heading {
+  .collapsible[data-inset] > .header > .heading {
     padding-inline-start: var(
       --collapsible-inset,
       var(--page-tab-inset, var(--space-4))
@@ -39,6 +47,12 @@
   .toggle:focus-visible {
     outline: var(--border-w-strong) solid var(--fg);
     outline-offset: 2px;
+  }
+
+  .aside {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
   }
 
   .icon {
@@ -67,17 +81,24 @@
     transform: rotate(-90deg);
   }
 
+  /* el alto cambia de una vez: la transición no anima nada, solo le dice a
+     Collapsible.hooks cuánto dura y con qué curva */
   .body {
     display: grid;
     grid-template-rows: 0fr;
     visibility: hidden;
-    transition:
-      grid-template-rows var(--duration-medium) var(--ease-smooth),
-      visibility var(--duration-medium);
+    transition-property: none;
+    transition-duration: var(--duration-medium);
+    transition-timing-function: var(--ease-smooth);
   }
 
   .collapsible[data-open] > .body {
     grid-template-rows: 1fr;
+    visibility: visible;
+  }
+
+  /* cerrando, el contenido se sigue viendo mientras lo de abajo lo tapa */
+  .collapsible > .body[data-closing] {
     visibility: visible;
   }
 
@@ -89,13 +110,20 @@
     overflow: hidden;
   }
 
+  .body[data-closing] > .clip {
+    overflow: visible;
+  }
+
   /* el aire bajo el título es del contenido: plegada no deja hueco */
   .content {
     padding-block: var(--space-4) var(--space-1);
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .body,
+    .body {
+      transition-duration: 0s;
+    }
+
     .chevron {
       transition: none;
     }

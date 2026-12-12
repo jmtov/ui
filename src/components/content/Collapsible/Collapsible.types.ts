@@ -13,6 +13,8 @@ export interface CollapsibleProps {
   /** Controlada: la app dice si está abierta. */
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
+  /** Lo que va a la derecha del título (un botón, unas pestañas). */
+  aside?: JSX.Element;
   /** Entra el título lo que el relleno de una pestaña, para alinearlo con PageTabs. */
   inset?: boolean;
   /** El nivel del título en la página (por omisión, h2). */

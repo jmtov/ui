@@ -55,7 +55,7 @@
 | Fila con ícono, título, descripción y algo al final | `Row` |
 | Fila con imagen cuadrada (portada, miniatura) | `ListRow` |
 | Grilla de portadas | `ItemGrid` + `GridItem` |
-| Título de una sección | `SectionTitle`; si se pliega, `Collapsible` |
+| Título de una sección | `SectionTitle`; si se pliega, `Collapsible` (`aside` para lo que va a la derecha) |
 | Estado de algo (solo lectura) | `StatusChip` (si se toca, es `Chip`) |
 | Persona | `Avatar` |
 | Nada que mostrar | `EmptyState` |
