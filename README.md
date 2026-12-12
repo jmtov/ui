@@ -68,7 +68,8 @@ Regla al escribir un componente: ningún `border-radius`, `padding`, `margin` ni
 
 ```
 bun install
-bun run dev      # http://localhost:5173 (o el puerto libre que siga)
+bun run dev      # https://ui.casita.test (por dev-proxy) o http://localhost:4224
+bun run visual   # qué estilos cambiaron contra HEAD (o `bun run visual <ref>`)
 ```
 
 Compila directo desde `src/` (no pasa por `node_modules` de ninguna app, así que no hay caché de Vite que engañe ni hace falta publicar un tag para probar). Una página por familia en `playground/scenarios/`: componentes (todos los botones, chips, campo, barra, encabezado y fila deslizable, para ver el efecto del tema), sheets (simple, pantalla completa, con campo, contenido que se vacía al cerrar, montado solo mientras está abierto, anidado, abrir/cerrar rápido, `overlay.sheet`), menús y confirmaciones. Arriba se elige el tema (ui, colaboradocs claro u oscuro; también con `?tema=`) y hay controles para tunear en vivo la forma (radios, texto, espaciado, o cualquier variable por nombre, para probar el override de un componente), el movimiento (duración y curvas), un preset «Cuadrado», cámara lenta y simular «reducir movimiento». Cuando un comportamiento tenga un caso nuevo (algo que falló en una app), súmalo como escenario. No se publica (`files` solo incluye `src`).
