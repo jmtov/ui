@@ -44,7 +44,13 @@ export default function Menu(props: MenuProps) {
         {(text) => (
           <Button
             icon={props.trigger?.icon}
-            aria-label={props.label}
+            // quien dice en voz alta lo que ve tiene que acertarle: el nombre
+            // incluye el texto del botón
+            aria-label={
+              props.label.includes(text())
+                ? props.label
+                : `${text()} · ${props.label}`
+            }
             onClick={open}
           >
             {text()}

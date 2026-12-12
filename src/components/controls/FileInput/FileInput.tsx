@@ -4,9 +4,12 @@
 
 import FileTextIcon from 'lucide-solid/icons/file-text';
 import UploadIcon from 'lucide-solid/icons/upload';
-import { Show, splitProps } from 'solid-js';
+import { Show, splitProps, useContext } from 'solid-js';
 import Button from '../../actions/Button/Button';
-import { useFieldA11y } from '../../fields/FieldRow/FieldRow.context';
+import {
+  FieldContext,
+  useFieldA11y,
+} from '../../fields/FieldRow/FieldRow.context';
 import { useFileInput } from './FileInput.hooks';
 import styles from './FileInput.module.css';
 import type { FileInputProps } from './FileInput.types';
@@ -26,6 +29,11 @@ export default function FileInput(props: FileInputProps) {
   const picker = useFileInput(() => local.onFile);
   // el botón tiene su propio texto: de la fila solo toma la descripción
   const a11y = useFieldA11y(button);
+  const field = useContext(FieldContext);
+  // en una fila: «Archivo, Elegir archivo», no solo la etiqueta
+  const name = () =>
+    button['aria-labelledby'] ??
+    (field && button.id ? `${field.labelId} ${button.id}` : undefined);
   const buttonText = () => local.buttonLabel ?? 'Elegir archivo';
 
   return (
@@ -70,6 +78,13 @@ export default function FileInput(props: FileInputProps) {
       <Button
         {...button}
         aria-describedby={a11y['aria-describedby']}
+        aria-labelledby={name()}
+        // suelto y con nombre propio: el nombre no tapa lo que dice el botón
+        aria-label={
+          button['aria-label']
+            ? `${button['aria-label']}: ${buttonText()}`
+            : undefined
+        }
         size="sm"
         icon={UploadIcon}
         onClick={picker.openPicker}

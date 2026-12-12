@@ -38,7 +38,7 @@ export default function App() {
   const overlay = useOverlay();
   window.addEventListener('hashchange', () => setPage(fromHash()));
   return (
-    <div class="pg">
+    <main class="pg">
       <h1>@enrique/ui · playground</h1>
       <p class="pg__muted">
         Compila directo desde src/. Los cambios se ven al guardar.
@@ -78,6 +78,6 @@ export default function App() {
           Tema: {theme()}…
         </Button>
       </div>
-    </div>
+    </main>
   );
 }

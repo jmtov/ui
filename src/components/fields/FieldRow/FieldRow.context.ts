@@ -7,6 +7,8 @@ export interface FieldA11y {
   /** Solo si la fila entera es la etiqueta del control. */
   labelledBy: () => string | undefined;
   describedBy: () => string | undefined;
+  /** La etiqueta, para quien arma su nombre con ella y su propio texto. */
+  labelId: string;
 }
 
 export const FieldContext = createContext<FieldA11y>();

@@ -36,6 +36,7 @@ export default function FieldRow(props: FieldRowProps) {
   // con 'label' la fila envuelve al control: sin esto, su nombre sería todo el
   // texto de la fila, error incluido
   const a11y = {
+    labelId,
     labelledBy: () => ((props.as ?? 'label') === 'label' ? labelId : undefined),
     // en grupo o botón la descripción va en la fila
     describedBy: () => (isGroup() || isButton() ? undefined : describedBy()),
@@ -108,6 +109,7 @@ export default function FieldRow(props: FieldRowProps) {
         }
       >
         <label
+          id={labelId}
           data-part="field-row-label"
           for={htmlFor()}
           class={labelCls()}
