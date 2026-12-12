@@ -1,0 +1,105 @@
+@layer reset, ui;
+@layer ui.tokens, ui.theme, ui.components;
+
+@layer ui.components {
+  /* Normal: columna centrada. */
+  .root {
+    --empty-icon-size: 2rem;
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    gap: var(--space-2);
+    padding: var(--space-6) var(--space-5);
+  }
+
+  .title {
+    margin: 0;
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .description {
+    margin: 0;
+    font-size: var(--font-size-sm);
+    color: var(--muted);
+  }
+
+  .icon {
+    display: inline-flex;
+    width: var(--empty-icon-size);
+    height: var(--empty-icon-size);
+    color: var(--muted);
+  }
+
+  .icon svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Compacta: ícono y acción a los lados, texto en medio. Las distancias van en
+     márgenes y no en gap, así una columna o fila ausente no deja hueco. */
+  .compact {
+    --empty-icon-size: 1.25rem;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    justify-items: start;
+    align-items: center;
+    text-align: left;
+    gap: 0;
+    padding: var(--space-4);
+  }
+
+  .compact .icon {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    align-self: center;
+    margin-inline-end: var(--space-3);
+  }
+
+  .compact .title,
+  .compact .description {
+    font-size: var(--font-size-sm);
+  }
+
+  .compact .title {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .compact .description {
+    grid-column: 2;
+    grid-row: 2;
+    margin-block-start: var(--space-1);
+  }
+
+  .compact .action {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+    align-self: center;
+    margin-inline-start: var(--space-3);
+  }
+
+  /* Sin ícono, el texto pasa a la primera columna y la acción a la segunda. */
+  .compact.no-icon {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .compact.no-icon .title,
+  .compact.no-icon .description {
+    grid-column: 1;
+  }
+
+  .compact.no-icon .action {
+    grid-column: 2;
+  }
+
+  /* Pantallas angostas: la acción baja a su propia fila. */
+  @media (max-width: 639px) {
+    .compact .action,
+    .compact.no-icon .action {
+      grid-column: 1 / -1;
+      grid-row: auto;
+      margin-inline-start: 0;
+      margin-block-start: var(--space-2);
+    }
+  }
+}

@@ -9,6 +9,7 @@ import Avatar from './components/Avatar/Avatar';
 import Button from './components/Button/Button';
 import Chip from './components/Chip/Chip';
 import ConfirmDialog from './components/ConfirmDialog/ConfirmDialog';
+import EmptyState from './components/EmptyState/EmptyState';
 import FieldRow from './components/FieldRow/FieldRow';
 import GridItem from './components/GridItem/GridItem';
 import Group from './components/Group/Group';
@@ -69,6 +70,9 @@ const cases: Record<string, () => JSX.Element> = {
   ),
   SectionTitle: () => <SectionTitle count={0}>Sección</SectionTitle>,
   Avatar: () => <Avatar name="Luz Espejo" />,
+  EmptyState: () => (
+    <EmptyState title="Nada" action={{ label: 'Crear', onClick: noop }} />
+  ),
   Button: () => <Button label="Guardar">Guardar</Button>,
   Chip: () => <Chip onClick={noop}>Chip</Chip>,
   ConfirmDialog: () => (
