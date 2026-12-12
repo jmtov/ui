@@ -8,6 +8,7 @@ export { default as Button } from './components/actions/Button/Button';
 export { default as IconButton } from './components/actions/IconButton/IconButton';
 export { default as Menu } from './components/actions/Menu/Menu';
 export type {
+  MenuContent,
   MenuGroup,
   MenuItem,
   MenuProps,

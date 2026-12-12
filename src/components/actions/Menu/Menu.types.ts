@@ -1,4 +1,4 @@
-import type { Component } from 'solid-js';
+import type { Component, JSX } from 'solid-js';
 
 export interface MenuItem {
   label: string;
@@ -23,6 +23,8 @@ export interface MenuGroup {
 export interface MenuContent {
   groups: MenuGroup[];
   note?: string;
+  // lo que va arriba de las opciones (quién es la persona, por ejemplo)
+  header?: () => JSX.Element;
 }
 
 interface MenuBaseProps {
@@ -30,7 +32,9 @@ interface MenuBaseProps {
   note?: string; // texto al pie del menú, no seleccionable
   // sin `label`: botón de ícono (Ellipsis por defecto). Con `label`: botón con
   // ese texto e ícono.
-  trigger?: { icon?: Component; label?: string };
+  trigger?: { icon?: Component; label?: string; size?: 'xs' | 'sm' | 'md' };
+  header?: () => JSX.Element;
+  onOpen?: () => void; // al tocar el botón, antes de abrir (pedir datos)
   class?: string; // al envoltorio
 }
 

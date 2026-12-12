@@ -18,8 +18,10 @@ export default function Menu(props: MenuProps) {
   const content = (): MenuContent => ({
     groups: props.groups ?? [{ items: props.items ?? [] }],
     note: props.note,
+    header: props.header,
   });
   const open = () => {
+    props.onOpen?.();
     if (anchorRef) overlay.menu(anchorRef, content);
   };
 
@@ -28,6 +30,7 @@ export default function Menu(props: MenuProps) {
     <span
       ref={anchorRef}
       class={[styles.anchor, props.class].filter(Boolean).join(' ')}
+      data-part="menu-trigger"
     >
       <Show
         when={props.trigger?.label}
@@ -35,7 +38,8 @@ export default function Menu(props: MenuProps) {
           <IconButton
             label={props.label}
             variant="ghost"
-            size="sm"
+            size={props.trigger?.size ?? 'sm'}
+            aria-haspopup="menu"
             icon={props.trigger?.icon ?? Ellipsis}
             onClick={open}
           />
@@ -44,6 +48,8 @@ export default function Menu(props: MenuProps) {
         {(text) => (
           <Button
             icon={props.trigger?.icon}
+            size={props.trigger?.size}
+            aria-haspopup="menu"
             // quien dice en voz alta lo que ve tiene que acertarle: el nombre
             // incluye el texto del botón
             aria-label={

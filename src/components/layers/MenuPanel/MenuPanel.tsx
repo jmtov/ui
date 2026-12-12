@@ -129,6 +129,9 @@ export default function MenuPanel(props: { layer: MenuLayer }) {
           maxHeight() === undefined ? undefined : `${maxHeight()}px`,
       }}
     >
+      <Show when={props.layer.content().header}>
+        {(header) => <div data-part="menu-header">{header()()}</div>}
+      </Show>
       <For each={groups()}>
         {(group, i) => (
           <>
@@ -138,7 +141,12 @@ export default function MenuPanel(props: { layer: MenuLayer }) {
             <fieldset class={styles.group}>
               <Show when={group.label}>
                 {(label) => (
-                  <legend class={styles.group__label}>{label()}</legend>
+                  <legend
+                    class={styles.group__label}
+                    data-part="menu-group-label"
+                  >
+                    {label()}
+                  </legend>
                 )}
               </Show>
               <For each={group.items}>
@@ -175,10 +183,18 @@ export default function MenuPanel(props: { layer: MenuLayer }) {
                       )}
                     </Show>
                     <span class={styles.item__text}>
-                      <span class={styles.item__label}>{item.label}</span>
+                      <span
+                        class={styles.item__label}
+                        data-part="menu-item-label"
+                      >
+                        {item.label}
+                      </span>
                       <Show when={item.description}>
                         {(description) => (
-                          <span class={styles.item__description}>
+                          <span
+                            class={styles.item__description}
+                            data-part="menu-item-description"
+                          >
                             {description()}
                           </span>
                         )}
