@@ -112,6 +112,10 @@ export default function MenuPanel(props: { layer: MenuLayer }) {
     }
   });
 
+  // un grupo sin opciones (todas condicionales) no deja su línea
+  const groups = () =>
+    props.layer.content().groups.filter((group) => group.items.length > 0);
+
   return (
     <div
       ref={menuRef}
@@ -125,7 +129,7 @@ export default function MenuPanel(props: { layer: MenuLayer }) {
           maxHeight() === undefined ? undefined : `${maxHeight()}px`,
       }}
     >
-      <For each={props.layer.content().groups}>
+      <For each={groups()}>
         {(group, i) => (
           <>
             <Show when={i() > 0}>

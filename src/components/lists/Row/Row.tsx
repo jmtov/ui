@@ -1,7 +1,7 @@
 // Fila genérica: leading, título, descripción y trailing. Sin acción es un <div>;
 // con onClick, un <button>; con href, un <a>. El trailing va aparte del área
 // principal, así no anida un botón dentro de otro.
-import { Show } from 'solid-js';
+import { children, Show } from 'solid-js';
 import { Dynamic } from 'solid-js/web';
 import styles from './Row.module.css';
 import type { RowProps } from './Row.types';
@@ -9,6 +9,10 @@ import { handleRowClick, rowTag } from './Row.utils';
 
 export default function Row(props: RowProps) {
   const tag = () => rowTag(props);
+  // una sola instancia por hueco: cada lectura de un prop JSX lo vuelve a crear
+  const leading = children(() => props.leading);
+  const description = children(() => props.description);
+  const trailing = children(() => props.trailing);
   const cls = () =>
     [
       styles.row,
@@ -23,6 +27,7 @@ export default function Row(props: RowProps) {
     <div data-part="row" class={cls()}>
       <Dynamic
         component={tag()}
+        data-part="row-main"
         class={
           tag() === 'div'
             ? styles.main
@@ -33,20 +38,26 @@ export default function Row(props: RowProps) {
         disabled={tag() === 'button' ? props.disabled : undefined}
         onClick={(event: MouseEvent) => handleRowClick(event, props)}
       >
-        <Show when={props.leading}>
-          <span class={styles.leading}>{props.leading}</span>
+        <Show when={leading()}>
+          <span data-part="row-leading" class={styles.leading}>
+            {leading()}
+          </span>
         </Show>
-        <span class={styles.texts}>
-          <span class={styles.title}>{props.title}</span>
-          <Show when={props.description}>
-            <span class={styles.description}>{props.description}</span>
+        <span data-part="row-texts" class={styles.texts}>
+          <span data-part="row-title" class={styles.title}>
+            {props.title}
+          </span>
+          <Show when={description()}>
+            <span data-part="row-description" class={styles.description}>
+              {description()}
+            </span>
           </Show>
         </span>
       </Dynamic>
-      <Show when={props.trailing}>
+      <Show when={trailing()}>
         {/* data-swipe-ignore: SwipeRow no debe arrancar un drag desde acá */}
-        <div class={styles.trailing} data-swipe-ignore>
-          {props.trailing}
+        <div data-part="row-trailing" class={styles.trailing} data-swipe-ignore>
+          {trailing()}
         </div>
       </Show>
     </div>
