@@ -5,6 +5,8 @@ export { default as Button } from './components/Button/Button';
 export { default as Chip } from './components/Chip/Chip';
 export { default as ConfirmDialog } from './components/ConfirmDialog/ConfirmDialog';
 export { default as GridItem } from './components/GridItem/GridItem';
+export { default as Group } from './components/Group/Group';
+export type { GroupProps } from './components/Group/Group.types';
 export { default as IconButton } from './components/IconButton/IconButton';
 export { default as ItemGrid } from './components/ItemGrid/ItemGrid';
 export { default as ListRow } from './components/ListRow/ListRow';

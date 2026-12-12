@@ -9,6 +9,7 @@ import Button from './components/Button/Button';
 import Chip from './components/Chip/Chip';
 import ConfirmDialog from './components/ConfirmDialog/ConfirmDialog';
 import GridItem from './components/GridItem/GridItem';
+import Group from './components/Group/Group';
 import IconButton from './components/IconButton/IconButton';
 import ItemGrid from './components/ItemGrid/ItemGrid';
 import ListRow from './components/ListRow/ListRow';
@@ -46,6 +47,11 @@ const cases: Record<string, () => JSX.Element> = {
     </Sheet>
   ),
   FollowTopSheet: () => <FollowTopSheet>x</FollowTopSheet>,
+  Group: () => (
+    <Group title="Grupo" hint="Nota">
+      x
+    </Group>
+  ),
   Button: () => <Button label="Guardar">Guardar</Button>,
   Chip: () => <Chip onClick={noop}>Chip</Chip>,
   ConfirmDialog: () => (
