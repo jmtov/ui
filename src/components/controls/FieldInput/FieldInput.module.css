@@ -24,4 +24,9 @@
   .input::placeholder {
     color: var(--muted);
   }
+
+  /* a la derecha, el cursor de un campo vacío cae sobre la última letra */
+  .input:focus::placeholder {
+    color: transparent;
+  }
 }

@@ -199,6 +199,12 @@
     min-width: 0;
   }
 
+  /* sin esto, un control sin ancho propio (el deslizador) queda encogido */
+  .row--stacked > :not(.label, .legend, .footer) {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
   .row--stacked.row--lines > .label {
     min-height: 0;
   }
