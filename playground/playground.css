@@ -44,7 +44,7 @@ body {
   font-size: var(--font-size-xl);
 }
 
-.pg h2 {
+.pg__heading {
   margin: 1.5rem 0 0.5rem;
   font-size: var(--font-size-sm);
   letter-spacing: 0.06em;

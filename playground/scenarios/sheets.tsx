@@ -7,6 +7,7 @@ import {
   useOverlay,
 } from '../../src';
 import { logLine } from '../log';
+import DialogSheets from './dialog-sheets';
 
 const LOREM = Array.from({ length: 24 }, (_, i) => `Fila ${i + 1}`);
 
@@ -317,6 +318,8 @@ function ViaOverlay() {
 export default function Sheets() {
   return (
     <div class="pg__long">
+      <DialogSheets />
+      <h2 class="pg__heading">Hoja actual (popover)</h2>
       <Simple />
       <FullScreen />
       <WithInput />

@@ -1,5 +1,5 @@
 import { render } from 'solid-js/web';
-import { OverlayProvider, TooltipHost } from '../src';
+import { OverlayProvider, Toast, TooltipHost } from '../src';
 import '../src/styles/tokens.css';
 import '../src/styles/themes/dark.css';
 import './themes/colaboradocs.css';
@@ -13,6 +13,7 @@ if (root) {
       <OverlayProvider>
         <App />
         <TooltipHost />
+        <Toast />
       </OverlayProvider>
     ),
     root,

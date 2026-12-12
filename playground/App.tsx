@@ -55,7 +55,7 @@ export default function App() {
 
       {PAGES[page()]?.()}
 
-      <h2>Bitácora</h2>
+      <h2 class="pg__heading">Bitácora</h2>
       <ul class="pg__log">
         <For each={log()}>{(line) => <li>{line}</li>}</For>
       </ul>

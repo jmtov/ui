@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { keyboardHeight, scrollToReveal } from './BottomSheet.utils';
+import { keyboardHeight, scrollToReveal } from './useSheetKeyboard.utils';
 
 const viewport = (height: number, scale = 1) => ({ height, scale });
 

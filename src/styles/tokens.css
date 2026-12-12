@@ -67,10 +67,14 @@
     /* El margen a los lados de las pantallas: lo usan los encabezados, listas,
        tarjetas y la pila de cards. Cambiarlo acá lo cambia en toda la app. */
     --gutter: 1rem;
-    /* Escala de z-index — mismo criterio que ha-pwa: todo lo que flota sobre
-       la página usa una de estas, nunca un número suelto. Huecos de a 10. */
-    --z-sticky: 10;
-    --z-fixed: 20;
+    /* Capas (z-index): una banda de 100 por tipo, así cada app mete lo suyo en
+       medio. Nunca un número suelto. Lo que abre `showModal` o `popover` va en
+       la capa superior del navegador y no la necesita: ahí manda el orden en
+       que se abre. */
+    --z-sticky: 100; /* se pega dentro de su propio scroll */
+    --z-fixed: 200; /* headers y barras fijas */
+    --z-sheet: 300; /* la hoja, que al salir deja la capa superior */
+    --z-snackbar: 400; /* avisos flotantes */
 
     /* Movimiento. --ease: color y opacidad; --ease-smooth: desplazamientos. */
     --duration-fast: 0.1s;

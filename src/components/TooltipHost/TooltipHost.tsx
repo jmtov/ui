@@ -3,6 +3,7 @@
 // igual que el menú. Se monta una vez, en App.
 import { createEffect, createSignal, onCleanup, onMount } from 'solid-js';
 import { hideTooltip, tooltip } from '../../hooks/useTooltip/useTooltip.store';
+import FollowTopSheet from '../../topSheet/FollowTopSheet';
 import {
   TOOLTIP_ANCHOR,
   TOP_ZONE_PX,
@@ -61,8 +62,10 @@ export default function TooltipHost() {
   });
 
   return (
-    <div ref={ref} popover="manual" role="tooltip" class={styles.tooltip}>
-      {text()}
-    </div>
+    <FollowTopSheet>
+      <div ref={ref} popover="manual" role="tooltip" class={styles.tooltip}>
+        {text()}
+      </div>
+    </FollowTopSheet>
   );
 }

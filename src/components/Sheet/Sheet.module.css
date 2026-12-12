@@ -1,0 +1,200 @@
+@layer reset, ui;
+@layer ui.tokens, ui.theme, ui.components;
+
+@layer ui.components {
+  /* El <dialog> es el panel; el velo, su `::backdrop`. Igual en modal y no modal
+     (al salir deja de serlo): fijo abajo, sobre la página. */
+  .sheet {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-sheet);
+    width: 100%;
+    max-width: clamp(400px, 80vw, 500px);
+    height: fit-content;
+    max-height: calc(100vh - env(safe-area-inset-top, 0px) - 6rem);
+    margin: auto auto 0;
+    padding: 0;
+    overflow: hidden;
+    flex-direction: column;
+    background: var(--surface-glass-strong);
+    backdrop-filter: var(--surface-glass-filter);
+    color: var(--fg);
+    border: var(--border-w) solid var(--line);
+    border-bottom: 0;
+    border-radius: var(--sheet-radius, var(--radius-surface))
+      var(--sheet-radius, var(--radius-surface)) 0 0;
+    box-shadow: var(--shadow-sheet);
+    outline: none;
+    transform: translateY(110%);
+    transition: transform calc(var(--sheet-duration) * var(--sheet-exit-ratio))
+      var(--sheet-ease-exit);
+  }
+
+  /* solo abierto: cerrado lo oculta el navegador */
+  .sheet[open] {
+    display: flex;
+  }
+
+  .sheet[data-state="open"] {
+    /* `none`: un transform crearía el bloque contenedor de los `fixed` de dentro */
+    transform: none;
+    transition-duration: var(--sheet-duration);
+    transition-timing-function: var(--sheet-ease);
+  }
+
+  .sheet[data-state="closing"] {
+    pointer-events: none;
+  }
+
+  .sheet::backdrop {
+    /* Safari < 17.4 no hereda variables al `::backdrop` */
+    background: var(--scrim, rgb(0 0 0 / 45%));
+    opacity: 0;
+    transition: opacity calc(var(--sheet-duration) * var(--sheet-exit-ratio))
+      var(--sheet-ease-exit);
+  }
+
+  .sheet[data-state="open"]::backdrop {
+    opacity: 1;
+    transition-duration: var(--sheet-duration);
+    transition-timing-function: var(--sheet-ease);
+  }
+
+  /* Ya no modal: no hay `::backdrop`; el velo se desvanece con una sombra. */
+  .sheet[data-released] {
+    animation: scrim-out calc(var(--sheet-duration) * var(--sheet-exit-ratio))
+      var(--sheet-ease-exit) both;
+  }
+
+  @keyframes scrim-out {
+    from {
+      box-shadow:
+        var(--shadow-sheet),
+        0 0 0 100vmax var(--scrim);
+    }
+
+    to {
+      box-shadow:
+        var(--shadow-sheet),
+        0 0 0 100vmax transparent;
+    }
+  }
+
+  /* la página de atrás no se desplaza */
+  :global(:root:has(dialog[open]:not([data-state="closing"]))) {
+    overflow: hidden;
+  }
+
+  .sheet--fullscreen {
+    height: calc(100vh - env(safe-area-inset-top, 0px) - 2rem);
+    max-height: calc(100vh - env(safe-area-inset-top, 0px) - 2rem);
+  }
+
+  .sheet--fullscreen.sheet--edge {
+    height: 100vh;
+    max-height: 100vh;
+  }
+
+  .sheet.sheet--dragging {
+    transition: none;
+  }
+
+  .sheet__handle {
+    outline: none;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-4);
+    padding-bottom: var(--space-4);
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: grab;
+  }
+
+  .sheet__grabber {
+    width: 40px;
+    height: 4px;
+    border-radius: var(--radius-pill);
+    background: var(--line);
+  }
+  .sheet__bar {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--space-1) * 2.5);
+    width: 100%;
+  }
+  .sheet__icon {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--control-size);
+    height: var(--control-size);
+    border-radius: var(--sheet-icon-radius, var(--radius-action));
+    background: var(--surface-page);
+    color: var(--muted);
+  }
+  .sheet__icon svg {
+    width: 1.5rem;
+    height: auto;
+  }
+  .sheet__titles {
+    min-width: 0;
+  }
+  .sheet__aside {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    gap: var(--space-1);
+    flex: 0 0 auto;
+    margin-left: auto;
+  }
+  .sheet__title {
+    margin: 0;
+    font-size: var(--font-size-md);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .sheet__subtitle {
+    margin: calc(var(--space-1) / 2) 0 0;
+    font-size: var(--font-size-sm);
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .sheet--fullscreen.sheet--edge .sheet__handle {
+    padding-top: calc(env(safe-area-inset-top, 0px) + var(--space-2));
+  }
+
+  .sheet__body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0 0 var(--space-4);
+    /* lógico: --gutter puede traer un valor por lado */
+    padding-inline: var(--gutter);
+  }
+
+  .sheet--bleed .sheet__body {
+    padding-inline: 0;
+  }
+
+  .sheet__body:has([data-sticky-footer]) {
+    padding-bottom: 0;
+  }
+
+  .sheet--fullscreen .sheet__body {
+    padding-top: 0;
+  }
+
+  /* teclado abierto: relleno al final para subir hasta el último campo */
+  .sheet[data-keyboard] > .sheet__body {
+    padding-bottom: var(--kb);
+  }
+}

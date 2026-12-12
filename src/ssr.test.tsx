@@ -17,6 +17,7 @@ import NavBar from './components/NavBar/NavBar';
 import PopoverMenu from './components/PopoverMenu/PopoverMenu';
 import ScreenHeader from './components/ScreenHeader/ScreenHeader';
 import SearchInput from './components/SearchInput/SearchInput';
+import Sheet from './components/Sheet/Sheet';
 import Bone from './components/Skeletons/Bone/Bone';
 import GridItemSkeleton from './components/Skeletons/GridItem/GridItemSkeleton';
 import RowSkeleton from './components/Skeletons/Row/RowSkeleton';
@@ -34,6 +35,7 @@ import SnackbarLayerView from './overlay/layers/SnackbarLayerView/SnackbarLayerV
 import OverlayHost from './overlay/OverlayHost';
 import OverlayProvider from './overlay/OverlayProvider';
 import SnackbarOutlet from './overlay/SnackbarOutlet';
+import FollowTopSheet from './topSheet/FollowTopSheet';
 
 const noop = () => {};
 const yes = () => true;
@@ -44,6 +46,12 @@ const cases: Record<string, () => JSX.Element> = {
       <input />
     </BottomSheet>
   ),
+  Sheet: () => (
+    <Sheet open title="Hoja" onClose={noop}>
+      <input />
+    </Sheet>
+  ),
+  FollowTopSheet: () => <FollowTopSheet>x</FollowTopSheet>,
   Button: () => <Button label="Guardar">Guardar</Button>,
   Chip: () => <Chip onClick={noop}>Chip</Chip>,
   ConfirmDialog: () => (

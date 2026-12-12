@@ -1,6 +1,5 @@
 import {
   children,
-  createComputed,
   createEffect,
   createSignal,
   type JSX,
@@ -9,10 +8,14 @@ import {
   untrack,
 } from 'solid-js';
 import { isServer } from 'solid-js/web';
+import { retainWhileOpen } from '../../hooks/retainWhileOpen/retainWhileOpen';
 import { useBottomSheet } from '../../hooks/useBottomSheet/useBottomSheet';
+import {
+  FIELDS,
+  useSheetKeyboard,
+} from '../../hooks/useSheetKeyboard/useSheetKeyboard';
 import { inertOutside } from '../../inert/inertOutside';
 import styles from './BottomSheet.module.css';
-import { keyboardHeight, scrollToReveal } from './BottomSheet.utils';
 
 // Bottom sheet parcial sobre native popover ("manual": top layer, pero el
 // navegador no lo cierra solo ni cierra otros al abrirse — varias capas
@@ -22,76 +25,6 @@ import { keyboardHeight, scrollToReveal } from './BottomSheet.utils';
 // clics fiable en WebKit.
 // Copiado de ha-pwa (components/BottomSheet), mismo patrón base.
 
-/** Aire entre el campo enfocado y el borde del área que se ve. */
-const REVEAL_GAP_PX = 12;
-
-/** Desplaza solo el cuerpo del sheet: `scrollIntoView` también movería la página. */
-function revealFocused(body: HTMLElement) {
-  const focused = document.activeElement;
-  if (!focused || !body.contains(focused) || !focused.matches(FIELDS)) return;
-  // con su etiqueta, para que se vea qué se está llenando
-  const target = focused.closest('label') ?? focused;
-  const box = body.getBoundingClientRect();
-  // el relleno de abajo es lo que tapa el teclado
-  const covered = Number.parseFloat(getComputedStyle(body).paddingBottom) || 0;
-  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  body.scrollBy({
-    top: scrollToReveal(
-      target.getBoundingClientRect(),
-      { top: box.top, bottom: box.bottom - covered },
-      REVEAL_GAP_PX,
-    ),
-    behavior: still ? 'auto' : 'smooth',
-  });
-}
-
-const FIELDS = 'input, select, textarea';
-/** Los que abren teclado. */
-const TYPED_FIELDS =
-  'textarea, input:not([type]), input[type="text"], input[type="search"], input[type="email"], input[type="password"], input[type="number"], input[type="tel"], input[type="url"]';
-/** Si el dedo se movió más que esto, estaba desplazando y no tocando. */
-const TAP_SLOP_PX = 10;
-
-/** El campo que enfocaría un toque ahí: él mismo, o el de su etiqueta. */
-function tappedField(target: Element): HTMLElement | null {
-  // un botón u otro control dentro de la etiqueta hace lo suyo
-  const control = target.closest('button, a, input, select, textarea, label');
-  const field = control instanceof HTMLLabelElement ? control.control : control;
-  return field instanceof HTMLElement && field.matches(TYPED_FIELDS)
-    ? field
-    : null;
-}
-
-/**
- * Al tocar un campo, iOS desplaza toda la vista para sacarlo de detrás del
- * teclado y la hoja salta. Enfocarlo a mano con `preventScroll` lo evita; de
- * dejarlo a la vista se encarga `revealFocused`.
- */
-function focusWithoutPanning(body: HTMLElement): () => void {
-  let start: { x: number; y: number } | undefined;
-  const onStart = (event: TouchEvent) => {
-    const touch = event.changedTouches[0];
-    start = touch && { x: touch.clientX, y: touch.clientY };
-  };
-  const onEnd = (event: TouchEvent) => {
-    const touch = event.changedTouches[0];
-    const field = tappedField(event.target as Element);
-    if (!start || !touch || !field || field.matches(':disabled')) return;
-    // ya enfocado: el toque es para mover el cursor
-    if (field === document.activeElement) return;
-    const moved = Math.hypot(touch.clientX - start.x, touch.clientY - start.y);
-    if (moved > TAP_SLOP_PX || !event.cancelable) return;
-    event.preventDefault();
-    field.focus({ preventScroll: true });
-  };
-  body.addEventListener('touchstart', onStart, { passive: true });
-  body.addEventListener('touchend', onEnd);
-  return () => {
-    body.removeEventListener('touchstart', onStart);
-    body.removeEventListener('touchend', onEnd);
-  };
-}
-
 /** Duración de la transición del elemento según el CSS (0 si no hay o se pidió menos movimiento). */
 function transitionMs(element: HTMLElement): number {
   const first =
@@ -99,21 +32,6 @@ function transitionMs(element: HTMLElement): number {
   const value = Number.parseFloat(first);
   if (!Number.isFinite(value)) return 0;
   return first.endsWith('ms') ? value : value * 1000;
-}
-
-// Lo último que la hoja mostró estando abierta. Al cerrarse, quien la usa suele
-// vaciar de golpe título, íconos y contenido (porque ya no hay nada
-// seleccionado); sin esto la hoja saldría vacía y encogida. Con esto sale tal
-// como estaba. Se actualiza solo mientras `open` es true.
-function retainWhileOpen<T>(open: () => boolean, value: () => T): () => T {
-  const [kept, setKept] = createSignal<T>(untrack(value));
-  createComputed(() => {
-    if (open()) {
-      const next = value();
-      setKept(() => next);
-    }
-  });
-  return kept;
 }
 
 export default function BottomSheet(props: {
@@ -168,63 +86,9 @@ export default function BottomSheet(props: {
       !(e.target as HTMLElement).closest(`.${styles.bsheet__aside}`),
   });
 
-  // El teclado en pantalla: iOS no achica el viewport de layout al abrirlo,
-  // pero sí el visual. Solo se mide con el sheet abierto y un campo enfocado:
-  // al salir del campo Safari avisa del cambio de alto con retraso, y mientras
-  // tanto el relleno taparía el contenido.
-  const [keyboard, setKeyboard] = createSignal(0);
-  createEffect(() => {
-    const vv = window.visualViewport;
-    const root = rootRef();
-    if (!props.open || !vv || !root) return;
-    const update = () => {
-      const focused = document.activeElement;
-      const typing = !!focused?.matches(FIELDS) && root.contains(focused);
-      setKeyboard(typing ? keyboardHeight(window.innerHeight, vv) : 0);
-    };
-    // En la tarea siguiente: así llega el clic del botón que se esté tocando
-    // antes de que la hoja se mueva, y pasar a otro campo no quita el relleno.
-    let leaving: ReturnType<typeof setTimeout> | undefined;
-    const onFocusOut = () => {
-      clearTimeout(leaving);
-      leaving = setTimeout(update);
-    };
-    update();
-    vv.addEventListener('resize', update);
-    root.addEventListener('focusin', update);
-    root.addEventListener('focusout', onFocusOut);
-    onCleanup(() => {
-      clearTimeout(leaving);
-      vv.removeEventListener('resize', update);
-      root.removeEventListener('focusin', update);
-      root.removeEventListener('focusout', onFocusOut);
-      setKeyboard(0);
-    });
-  });
-
-  const [bodyRef, setBodyRef] = createSignal<HTMLElement>();
-  createEffect(() => {
-    const el = bodyRef();
-    if (el) onCleanup(focusWithoutPanning(el));
-  });
-
-  // Con teclado, el campo enfocado queda a la vista: al aparecer o cambiar de
-  // alto el teclado, y al pasar a otro campo. En el frame siguiente, con el
-  // panel ya acomodado.
-  createEffect(() => {
-    const el = bodyRef();
-    if (!el || keyboard() === 0) return;
-    let pending = 0;
-    const reveal = () => {
-      cancelAnimationFrame(pending);
-      pending = requestAnimationFrame(() => revealFocused(el));
-    };
-    reveal();
-    el.addEventListener('focusin', reveal);
-    onCleanup(() => {
-      cancelAnimationFrame(pending);
-      el.removeEventListener('focusin', reveal);
-    });
+  const { keyboard, setBodyRef } = useSheetKeyboard({
+    open: isOpen,
+    root: rootRef,
   });
 
   // Con el sheet abierto, Tab no puede salir hacia lo que hay detrás.
