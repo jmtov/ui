@@ -122,7 +122,7 @@
          --radius-pill      lo que siempre es una píldora (asa del sheet, tooltip)
        Un componente puede salirse del rol con su propia variable:
        --button-radius, --icon-button-radius, --chip-radius, --status-chip-radius,
-       --search-radius, --menu-radius, --menu-item-radius, --sheet-radius,
+       --search-radius, --avatar-radius, --menu-radius, --menu-item-radius, --sheet-radius,
        --sheet-icon-radius, --sheet-close-radius, --navbar-radius,
        --tooltip-radius (ver README, «Tema»). */
     --radius-action: 2rem;

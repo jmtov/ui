@@ -1,6 +1,8 @@
 // API pública del paquete. Cada componente es un default export en su carpeta;
 // acá se re-exportan con nombre. Los estilos viajan con el componente
 // (`.module.css`); los tokens se importan aparte: `@enrique/ui/tokens.css`.
+export { default as Avatar } from './components/Avatar/Avatar';
+export type { AvatarProps } from './components/Avatar/Avatar.types';
 export { default as Button } from './components/Button/Button';
 export { default as Chip } from './components/Chip/Chip';
 export { default as ConfirmDialog } from './components/ConfirmDialog/ConfirmDialog';

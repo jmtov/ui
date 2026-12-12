@@ -5,6 +5,7 @@ import { readdirSync } from 'node:fs';
 import { basename } from 'node:path';
 import type { JSX } from 'solid-js';
 import { renderToString } from 'solid-js/web';
+import Avatar from './components/Avatar/Avatar';
 import Button from './components/Button/Button';
 import Chip from './components/Chip/Chip';
 import ConfirmDialog from './components/ConfirmDialog/ConfirmDialog';
@@ -67,6 +68,7 @@ const cases: Record<string, () => JSX.Element> = {
     />
   ),
   SectionTitle: () => <SectionTitle count={0}>Sección</SectionTitle>,
+  Avatar: () => <Avatar name="Luz Espejo" />,
   Button: () => <Button label="Guardar">Guardar</Button>,
   Chip: () => <Chip onClick={noop}>Chip</Chip>,
   ConfirmDialog: () => (
