@@ -18,6 +18,7 @@ import NavBar from './components/NavBar/NavBar';
 import PopoverMenu from './components/PopoverMenu/PopoverMenu';
 import ScreenHeader from './components/ScreenHeader/ScreenHeader';
 import SearchInput from './components/SearchInput/SearchInput';
+import SectionTitle from './components/SectionTitle/SectionTitle';
 import SegmentedControl from './components/SegmentedControl/SegmentedControl';
 import Sheet from './components/Sheet/Sheet';
 import GridItemSkeleton from './components/Skeletons/GridItem/GridItemSkeleton';
@@ -65,6 +66,7 @@ const cases: Record<string, () => JSX.Element> = {
       onChange={noop}
     />
   ),
+  SectionTitle: () => <SectionTitle count={0}>Sección</SectionTitle>,
   Button: () => <Button label="Guardar">Guardar</Button>,
   Chip: () => <Chip onClick={noop}>Chip</Chip>,
   ConfirmDialog: () => (

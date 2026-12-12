@@ -26,6 +26,8 @@ export type {
   ScreenHeaderSize,
 } from './components/ScreenHeader/ScreenHeader.types';
 export { default as SearchInput } from './components/SearchInput/SearchInput';
+export { default as SectionTitle } from './components/SectionTitle/SectionTitle';
+export type { SectionTitleProps } from './components/SectionTitle/SectionTitle.types';
 export { default as SegmentedControl } from './components/SegmentedControl/SegmentedControl';
 export type {
   SegmentedControlProps,
