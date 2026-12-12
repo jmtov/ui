@@ -2,7 +2,7 @@ import Undo from 'lucide-solid/icons/undo-2';
 import { createSignal, For, type JSX, Show } from 'solid-js';
 import {
   Button,
-  PopoverMenu,
+  Menu,
   Sheet,
   type SheetLayerProps,
   sheetCloseMs,
@@ -77,9 +77,9 @@ function Floating() {
       note="Dentro: menú, confirmación, snackbar, toast y tooltip. Los tres puntos de fuera abren una hoja mientras el menú se cierra."
     >
       <Button onClick={() => setOpen(true)}>Abrir</Button>
-      <PopoverMenu
+      <Menu
         label="Abrir desde menú"
-        options={[
+        items={[
           { label: 'Editar', onSelect: () => openFromMenu('Editar') },
           { label: 'Compartir', onSelect: () => openFromMenu('Compartir') },
         ]}
@@ -89,9 +89,9 @@ function Floating() {
         onClose={() => setOpen(false)}
         title="Con cosas encima"
         headerRight={
-          <PopoverMenu
+          <Menu
             label="Más"
-            options={[{ label: 'Uno', onSelect: () => logLine('menú: uno') }]}
+            items={[{ label: 'Uno', onSelect: () => logLine('menú: uno') }]}
           />
         }
       >
@@ -196,9 +196,9 @@ function Level(props: { depth: number; open: boolean; onClose: () => void }) {
       onClose={props.onClose}
       title={`Hoja ${props.depth} de ${MAX_LEVELS}`}
       headerRight={
-        <PopoverMenu
+        <Menu
           label="Más"
-          options={[
+          items={[
             {
               label: `Desde la ${props.depth}`,
               onSelect: () => logLine(`menú: hoja ${props.depth}`),

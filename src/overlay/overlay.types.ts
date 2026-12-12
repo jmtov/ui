@@ -1,5 +1,5 @@
 import type { Accessor, Component, JSX } from 'solid-js';
-import type { MenuOption } from '../components/PopoverMenu/PopoverMenu.types';
+import type { MenuContent } from '../components/Menu/Menu.types';
 import type {
   SnackbarAction,
   SnackbarTone,
@@ -8,8 +8,12 @@ import type {
 export interface ConfirmOptions {
   title: string;
   message?: string;
-  confirmLabel?: string; // default "Eliminar"
-  pendingLabel?: string; // default "Eliminando…"
+  // rojo (default) para lo que elimina o descarta; 'default' es un botón normal
+  tone?: 'default' | 'danger';
+  // default "Eliminar" con danger y "Confirmar" con default
+  confirmLabel?: string;
+  // default "Eliminando…" con danger y "Confirmando…" con default
+  pendingLabel?: string;
   // Lo que pasa al confirmar. Si viene, el diálogo queda abierto en estado
   // "pendiente" hasta que termine, y `confirm` resuelve true recién ahí; si
   // falla (lanza, o devuelve `false` tras avisar el error por su cuenta), el
@@ -35,7 +39,7 @@ export interface ConfirmLayer extends LayerBase {
 export interface MenuLayer extends LayerBase {
   kind: 'menu';
   anchor: HTMLElement;
-  options: Accessor<MenuOption[]>;
+  content: Accessor<MenuContent>;
 }
 
 // Lo que recibe el componente de un sheet abierto con `overlay.sheet`, además
@@ -92,8 +96,8 @@ export interface OverlayApi {
   // Resuelve true si se confirmó, false si se canceló.
   confirm: (options: ConfirmOptions) => Promise<boolean>;
   // Abre el menú colgado de `anchor` (o lo cierra, si ya estaba abierto ahí).
-  // `options` es un getter: el menú refleja cambios mientras está abierto.
-  menu: (anchor: HTMLElement, options: Accessor<MenuOption[]>) => void;
+  // `content` es un getter: el menú refleja cambios mientras está abierto.
+  menu: (anchor: HTMLElement, content: Accessor<MenuContent>) => void;
   // Abre un sheet y resuelve con lo que pase a `close(resultado)`, o con
   // undefined si se cierra sin resultado (Esc, scrim, arrastre). El estado del
   // sheet vive en su componente: se monta al abrir y se desmonta al cerrar, así

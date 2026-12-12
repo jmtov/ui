@@ -17,9 +17,9 @@ import Group from './components/Group/Group';
 import IconButton from './components/IconButton/IconButton';
 import ItemGrid from './components/ItemGrid/ItemGrid';
 import ListRow from './components/ListRow/ListRow';
+import Menu from './components/Menu/Menu';
 import NavBar from './components/NavBar/NavBar';
 import PickerRow from './components/PickerRow/PickerRow';
-import PopoverMenu from './components/PopoverMenu/PopoverMenu';
 import Row from './components/Row/Row';
 import ScreenHeader from './components/ScreenHeader/ScreenHeader';
 import SearchInput from './components/SearchInput/SearchInput';
@@ -118,9 +118,9 @@ const cases: Record<string, () => JSX.Element> = {
       tabs={[{ label: 'A', icon: () => 'x', active: true, onSelect: noop }]}
     />
   ),
-  PopoverMenu: () => (
+  Menu: () => (
     <OverlayProvider>
-      <PopoverMenu label="Más" options={[]} />
+      <Menu label="Más" items={[]} />
     </OverlayProvider>
   ),
   ScreenHeader: () => <ScreenHeader title="Título" onBack={noop} sticky />,
@@ -165,7 +165,7 @@ const cases: Record<string, () => JSX.Element> = {
         kind: 'menu',
         id: 2,
         anchor: undefined as unknown as HTMLElement,
-        options: () => [],
+        content: () => ({ groups: [] }),
         open: yes,
         cancel: noop,
       }}

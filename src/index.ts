@@ -21,6 +21,12 @@ export type { GroupProps } from './components/Group/Group.types';
 export { default as IconButton } from './components/IconButton/IconButton';
 export { default as ItemGrid } from './components/ItemGrid/ItemGrid';
 export { default as ListRow } from './components/ListRow/ListRow';
+export { default as Menu } from './components/Menu/Menu';
+export type {
+  MenuGroup,
+  MenuItem,
+  MenuProps,
+} from './components/Menu/Menu.types';
 export { default as NavBar } from './components/NavBar/NavBar';
 export type {
   NavBarProps,
@@ -28,11 +34,6 @@ export type {
 } from './components/NavBar/NavBar.types';
 export { default as PickerRow } from './components/PickerRow/PickerRow';
 export type { PickerRowProps } from './components/PickerRow/PickerRow.types';
-export { default as PopoverMenu } from './components/PopoverMenu/PopoverMenu';
-export type {
-  MenuOption,
-  PopoverMenuProps,
-} from './components/PopoverMenu/PopoverMenu.types';
 export { default as Row } from './components/Row/Row';
 export type { RowProps, RowTone } from './components/Row/Row.types';
 export { default as ScreenHeader } from './components/ScreenHeader/ScreenHeader';

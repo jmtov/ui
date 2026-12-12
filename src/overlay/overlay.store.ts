@@ -74,7 +74,7 @@ export function createOverlayStore(): OverlayStore {
     });
   }
 
-  function menu(anchor: HTMLElement, options: MenuLayer['options']): void {
+  function menu(anchor: HTMLElement, content: MenuLayer['content']): void {
     const current = layers().find(
       (layer): layer is MenuLayer => layer.kind === 'menu' && layer.open(),
     );
@@ -88,7 +88,7 @@ export function createOverlayStore(): OverlayStore {
       kind: 'menu',
       id: nextId++,
       anchor,
-      options,
+      content,
       open,
       cancel: () => {
         if (!open()) return;

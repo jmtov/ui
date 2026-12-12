@@ -2,13 +2,7 @@
 import { createSignal, Show } from 'solid-js';
 import { render } from 'solid-js/web';
 import '../../../src/styles/tokens.css';
-import {
-  Button,
-  OverlayProvider,
-  PopoverMenu,
-  Sheet,
-  useOverlay,
-} from '../../../src';
+import { Button, Menu, OverlayProvider, Sheet, useOverlay } from '../../../src';
 
 function App() {
   const overlay = useOverlay();
@@ -43,9 +37,9 @@ function App() {
         >
           Avisar
         </Button>
-        <PopoverMenu
+        <Menu
           label="Más"
-          options={[{ label: 'Uno', onSelect: () => setTaps((n) => n + 1) }]}
+          items={[{ label: 'Uno', onSelect: () => setTaps((n) => n + 1) }]}
         />
         <Sheet open={inner()} onClose={() => setInner(false)} title="Segunda">
           <input aria-label="Campo" />

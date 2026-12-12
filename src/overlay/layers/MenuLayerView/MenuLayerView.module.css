@@ -4,11 +4,16 @@
 @layer ui.components {
   .menu {
     position: fixed;
-    margin: var(--space-1) 0 0;
+    box-sizing: border-box;
+    margin: var(--space-1) 0;
     /* Debajo del trigger, alineado por el borde derecho (span hacia la
-       izquierda) — el trigger suele vivir pegado a la derecha de la fila. */
+       izquierda) — el trigger suele vivir pegado a la derecha de la fila. Si
+       no cabe debajo, MenuLayerView lo pone encima (data-side) y acota su alto
+       (--menu-max-height): lo que no cabe se desplaza. */
     position-area: bottom span-left;
-    position-try-fallbacks: flip-block;
+    max-height: var(--menu-max-height, none);
+    overflow-y: auto;
+    overscroll-behavior: contain;
     min-width: 12rem;
     /* Tope de ancho: una opción con un texto largo (ej. una lista de artistas)
        no puede estirar el menú de borde a borde; el texto se corta con «…». */
@@ -29,6 +34,11 @@
       scale var(--menu-duration) var(--ease-smooth),
       display var(--menu-duration) allow-discrete,
       overlay var(--menu-duration) allow-discrete;
+  }
+
+  .menu[data-side="top"] {
+    position-area: top span-left;
+    transform-origin: bottom right;
   }
 
   .menu:not(:popover-open) {
@@ -65,8 +75,22 @@
     cursor: pointer;
   }
 
+  .item__text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
   .item__label {
     min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .item__description {
+    color: var(--muted);
+    font-size: var(--font-size-xs);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -110,7 +134,7 @@
     background: none;
   }
 
-  .item--active {
+  .item--checked {
     color: var(--accent);
     font-weight: var(--font-weight-semibold);
   }
@@ -119,9 +143,34 @@
     color: var(--danger);
   }
 
+  /* fieldset sin el marco ni el relleno del navegador */
+  .group {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
   .divider {
     height: 1px;
     margin: var(--space-1) var(--space-1);
     background: var(--line);
+  }
+
+  /* encabezado de grupo: chico y apagado, sin ser una opción */
+  .group__label {
+    padding: var(--space-2) var(--space-3) var(--space-1);
+    color: var(--muted);
+    font-size: var(--font-size-xs);
+  }
+
+  /* texto al pie: no es una opción (no es botón ni se elige) */
+  .note {
+    margin: var(--space-1) 0 0;
+    padding: var(--space-2) var(--space-3);
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: var(--font-size-xs);
+    user-select: none;
   }
 }

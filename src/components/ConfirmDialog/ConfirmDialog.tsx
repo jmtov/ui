@@ -9,6 +9,12 @@ import styles from './ConfirmDialog.module.css';
 import type { ConfirmDialogProps } from './ConfirmDialog.types';
 
 export default function ConfirmDialog(props: ConfirmDialogProps) {
+  const tone = () => props.tone ?? 'danger';
+  const confirmLabel = () =>
+    props.confirmLabel ?? (tone() === 'danger' ? 'Eliminar' : 'Confirmar');
+  const pendingLabel = () =>
+    props.pendingLabel ??
+    (tone() === 'danger' ? 'Eliminando…' : 'Confirmando…');
   return (
     <Sheet open={props.open} onClose={props.onClose} title={props.title}>
       <div class={styles.dialog}>
@@ -26,14 +32,12 @@ export default function ConfirmDialog(props: ConfirmDialogProps) {
           </Button>
           <Button
             variant="solid"
-            tone="danger"
+            tone={tone()}
             class={styles.actionButton}
             disabled={props.pending}
             onClick={props.onConfirm}
           >
-            {props.pending
-              ? (props.pendingLabel ?? 'Eliminando…')
-              : (props.confirmLabel ?? 'Eliminar')}
+            {props.pending ? pendingLabel() : confirmLabel()}
           </Button>
         </div>
       </div>
