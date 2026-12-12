@@ -18,6 +18,7 @@ export default function PickerInput(props: PickerInputProps) {
   return (
     <span
       data-part="picker-row-value"
+      data-empty={local.value ? undefined : ''}
       class={[styles.value, local.class].filter(Boolean).join(' ')}
     >
       <span aria-hidden="true">{local.text}</span>

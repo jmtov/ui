@@ -9,6 +9,11 @@
     font-size: var(--font-size-md);
   }
 
+  /* sin valor, el texto se lee como un placeholder */
+  .value[data-empty] {
+    color: var(--muted);
+  }
+
   .value > * {
     grid-area: 1 / 1;
     white-space: nowrap;
