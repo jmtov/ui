@@ -49,6 +49,10 @@
   --radius-menu: 0;
   --radius-surface: 0;
   --radius-pill: 0;
+
+  --field-row-height: 2.75rem;
+  --field-font-size: var(--font-size-md);
+  --field-label-color: var(--muted);
   --shadow-menu: 0 8px 28px rgb(0 0 0 / 22%);
   --shadow-sheet: 0 -10px 40px rgb(0 0 0 / 25%);
 
@@ -286,4 +290,62 @@
   :where(:root[data-pg-theme="colaboradocs"]) [data-part="skeleton"] {
     display: none;
   }
+}
+
+/* Group y FieldRow, como `FieldGroup` de colaboradocs: caja recta, etiqueta
+   apagada, rótulo en mono y mayúsculas, y la fila se tiñe al enfocar o fallar. */
+:where(:root[data-pg-theme="colaboradocs"]) [data-part="group-title"] {
+  font:
+    var(--font-weight-medium) var(--font-size-xs) / var(--leading-normal)
+    var(--font-mono);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+:where(:root[data-pg-theme="colaboradocs"]) [data-part="field-row-error"] {
+  padding-block: var(--space-2);
+  font-size: var(--font-size-xs);
+}
+
+:where(:root[data-pg-theme="colaboradocs"])
+  [data-part="field-row"]:focus-within {
+  box-shadow: none;
+  background: color-mix(in srgb, var(--fg) 5%, var(--bg));
+}
+
+:where(:root[data-pg-theme="colaboradocs"])
+  [data-part="field-row"][data-invalid] {
+  background: color-mix(in srgb, var(--danger) 10%, var(--bg));
+}
+
+:where(:root[data-pg-theme="colaboradocs"])
+  [data-invalid]
+  [data-part="field-row-label"] {
+  color: var(--danger);
+}
+
+/* SegmentedControl, como `ThemeSwitch` de colaboradocs: la elegida va invertida
+   (la lib ya pega las opciones). */
+:where(:root[data-pg-theme="colaboradocs"])
+  [data-part="segmented-options"]
+  > button {
+  border-color: var(--line);
+  color: var(--fg);
+}
+
+:where(:root[data-pg-theme="colaboradocs"])
+  [data-part="segmented-options"]
+  > button:hover {
+  z-index: 1;
+  background: color-mix(in srgb, var(--fg) 5%, var(--bg));
+}
+
+:where(:root[data-pg-theme="colaboradocs"])
+  [data-part="segmented-options"]
+  > button[aria-pressed="true"] {
+  z-index: 1;
+  --lift-color: color-mix(in srgb, var(--fg) 70%, var(--bg));
+  border-color: var(--lift-color);
+  background: var(--fg);
+  color: var(--bg);
 }

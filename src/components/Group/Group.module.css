@@ -15,28 +15,31 @@
     font-size: var(--font-size-sm);
   }
 
-  /* la línea entre filas es el `gap`: no hace falta saber cuál es la última */
+  /* La línea entre filas es el `gap`, que deja ver el fondo de la tarjeta; así
+     no hace falta saber cuál es la última. Color: `--group-line` (con
+     `transparent` se ve lo que haya detrás). */
   .card {
-    --group-radius: var(--space-5);
+    --_radius: var(--group-radius, min(var(--radius-surface), var(--space-5)));
     display: flex;
     flex-direction: column;
     gap: var(--border-w);
+    border: var(--border-w) solid var(--group-line, var(--line));
+    border-radius: var(--_radius);
+    background: var(--group-line, var(--line));
+  }
+
+  /* un hijo sin fondo propio no debe quedar pintado del color de la línea */
+  :where(.card > *) {
+    background: var(--surface);
   }
 
   .card > :first-child {
-    border-start-start-radius: var(--group-radius);
-    border-start-end-radius: var(--group-radius);
+    border-start-start-radius: calc(var(--_radius) - var(--border-w));
+    border-start-end-radius: calc(var(--_radius) - var(--border-w));
   }
 
   .card > :last-child {
-    border-end-start-radius: var(--group-radius);
-    border-end-end-radius: var(--group-radius);
-  }
-
-  .hint {
-    margin: 0;
-    padding-inline: var(--space-4);
-    color: var(--muted);
-    font-size: var(--font-size-sm);
+    border-end-start-radius: calc(var(--_radius) - var(--border-w));
+    border-end-end-radius: calc(var(--_radius) - var(--border-w));
   }
 }

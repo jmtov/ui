@@ -14,6 +14,7 @@ import FieldInput from './components/FieldInput/FieldInput';
 import FieldRow from './components/FieldRow/FieldRow';
 import GridItem from './components/GridItem/GridItem';
 import Group from './components/Group/Group';
+import HelperText from './components/HelperText/HelperText';
 import IconButton from './components/IconButton/IconButton';
 import ItemGrid from './components/ItemGrid/ItemGrid';
 import ListRow from './components/ListRow/ListRow';
@@ -109,6 +110,7 @@ const cases: Record<string, () => JSX.Element> = {
     <ConfirmDialog open title="¿Seguro?" onConfirm={noop} onClose={noop} />
   ),
   GridItem: () => <GridItem title="Celda" onClick={noop} />,
+  HelperText: () => <HelperText tone="danger">Ayuda</HelperText>,
   IconButton: () => <IconButton label="Ícono" icon={() => 'x'} pressed />,
   ItemGrid: () => <ItemGrid>x</ItemGrid>,
   ListRow: () => <ListRow title="Fila" favorite onClick={noop} />,

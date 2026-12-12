@@ -1,7 +1,7 @@
 import { createSignal, For, Show } from 'solid-js';
 import { Button, Sheet, type SheetLayerProps } from '../src';
 import { setTheme, THEMES, type ThemeName, theme } from './theme';
-import { TOKENS } from './tokens';
+import { COMPONENT_TOKENS, TOKENS } from './tokens';
 
 // El tema, variable por variable: un preset carga sus valores y lo que se edita
 // queda en el `style` de `:root` hasta elegir otro.
@@ -15,7 +15,7 @@ const UNUSED = TOKENS.filter((token) => !token.used).length;
 const [slow, setSlow] = createSignal(false);
 const [reduced, setReduced] = createSignal(false);
 
-function Token(props: { name: string; used: boolean }) {
+function Token(props: { name: string; used: boolean; fallback?: string }) {
   const [value, setValue] = createSignal(read(props.name));
   return (
     <label class="pg__token">
@@ -29,9 +29,13 @@ function Token(props: { name: string; used: boolean }) {
       <input
         type="text"
         value={value()}
+        placeholder={props.fallback}
         onChange={(e) => {
           setValue(e.currentTarget.value);
-          root.style.setProperty(props.name, e.currentTarget.value);
+          // vacío: vuelve al valor por defecto
+          if (e.currentTarget.value)
+            root.style.setProperty(props.name, e.currentTarget.value);
+          else root.style.removeProperty(props.name);
         }}
       />
     </label>
@@ -55,15 +59,15 @@ export default function ThemeSheet(props: SheetLayerProps) {
       else root.style.removeProperty(name);
     setEpoch(epoch() + 1);
   };
-  const shown = () =>
-    TOKENS.filter((token) => token.name.includes(filter().trim()));
+  const matching = <T extends { name: string }>(tokens: T[]) =>
+    tokens.filter((token) => token.name.includes(filter().trim()));
 
   return (
     <Sheet
       open={props.open}
       onClose={props.onClose}
       title="Tema"
-      subtitle={`${TOKENS.length} variables, ${UNUSED} sin uso en la lib`}
+      subtitle={`${TOKENS.length} globales (${UNUSED} sin uso) y ${COMPONENT_TOKENS.length} por componente`}
       autofocus={false}
     >
       <div class="pg__theme pg__inset">
@@ -110,7 +114,18 @@ export default function ThemeSheet(props: SheetLayerProps) {
           onInput={(e) => setFilter(e.currentTarget.value)}
         />
         <For each={[epoch()]}>
-          {() => <For each={shown()}>{(token) => <Token {...token} />}</For>}
+          {() => (
+            <>
+              <strong>Globales</strong>
+              <For each={matching(TOKENS)}>
+                {(token) => <Token {...token} />}
+              </For>
+              <strong>Por componente</strong>
+              <For each={matching(COMPONENT_TOKENS)}>
+                {(token) => <Token {...token} />}
+              </For>
+            </>
+          )}
         </For>
       </div>
     </Sheet>

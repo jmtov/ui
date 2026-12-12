@@ -3,6 +3,7 @@
 // directo de Group y lleva el fondo, así que el redondeo no cambia.
 import { Show } from 'solid-js';
 import { Dynamic } from 'solid-js/web';
+import HelperText from '../HelperText/HelperText';
 import styles from './FieldRow.module.css';
 import type { FieldRowProps } from './FieldRow.types';
 
@@ -28,6 +29,7 @@ export default function FieldRow(props: FieldRowProps) {
     <Dynamic
       component={props.as ?? 'label'}
       data-part="field-row"
+      data-invalid={props.error ? '' : undefined}
       class={cls()}
       type={isButton() ? 'button' : undefined}
       onClick={props.as === 'button' ? props.onClick : undefined}
@@ -39,20 +41,34 @@ export default function FieldRow(props: FieldRowProps) {
       <Show
         when={htmlFor()}
         fallback={
-          <span class={labelCls()} aria-hidden={hidden()}>
+          <span
+            data-part="field-row-label"
+            class={labelCls()}
+            aria-hidden={hidden()}
+          >
             {props.label}
           </span>
         }
       >
-        <label for={htmlFor()} class={labelCls()} aria-hidden={hidden()}>
+        <label
+          data-part="field-row-label"
+          for={htmlFor()}
+          class={labelCls()}
+          aria-hidden={hidden()}
+        >
           {props.label}
         </label>
       </Show>
       {props.children}
       <Show when={props.error}>
-        <span role="alert" data-part="field-row-error" class={styles.error}>
+        <HelperText
+          tone="danger"
+          role="alert"
+          data-part="field-row-error"
+          class={styles.error}
+        >
           {props.error}
-        </span>
+        </HelperText>
       </Show>
     </Dynamic>
   );

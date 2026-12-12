@@ -2,12 +2,40 @@
 @layer ui.tokens, ui.theme, ui.components;
 
 @layer ui.components {
-  /* Las opciones van a la derecha y saltan de renglón si no caben. */
+  /* Un solo control, a la derecha: las opciones van pegadas y solo los extremos
+     llevan redondeo. No saltan de renglón; si no caben, parte el texto. */
   .options {
     flex: 1;
     display: flex;
-    flex-wrap: wrap;
     justify-content: flex-end;
-    gap: var(--space-2);
+    min-width: 0;
+  }
+
+  .options > button {
+    flex: 0 1 auto;
+    min-width: 0;
+    min-height: var(--segmented-height, calc(2.25rem * var(--text-scale)));
+    border-radius: var(
+      --segmented-radius,
+      var(--chip-radius, var(--radius-action))
+    );
+    line-height: 1.2;
+  }
+
+  /* cada una se monta sobre el borde de la anterior */
+  .options > button:not(:first-child) {
+    margin-inline-start: calc(-1 * var(--border-w));
+    border-start-start-radius: 0;
+    border-end-start-radius: 0;
+  }
+
+  .options > button:not(:last-child) {
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
+  }
+
+  /* posicionada, la elegida pinta su borde completo sobre las vecinas */
+  .options > button[aria-pressed="true"] {
+    position: relative;
   }
 }

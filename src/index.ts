@@ -18,6 +18,8 @@ export type {
 export { default as GridItem } from './components/GridItem/GridItem';
 export { default as Group } from './components/Group/Group';
 export type { GroupProps } from './components/Group/Group.types';
+export { default as HelperText } from './components/HelperText/HelperText';
+export type { HelperTextProps } from './components/HelperText/HelperText.types';
 export { default as IconButton } from './components/IconButton/IconButton';
 export { default as ItemGrid } from './components/ItemGrid/ItemGrid';
 export { default as ListRow } from './components/ListRow/ListRow';

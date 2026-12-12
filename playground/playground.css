@@ -173,3 +173,45 @@ dialog:has(.pg__theme) {
     400 var(--font-size-xs) ui-monospace,
     monospace;
 }
+
+/* Formularios: tabla resumen y huecos (campo que la lib no tiene). */
+.pg__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-sm);
+}
+
+.pg__table th,
+.pg__table td {
+  padding: 0.35rem 0.5rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.pg__gap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.6rem 0.9rem;
+  border: 1px dashed var(--warning);
+  border-radius: 0.75rem;
+  color: var(--muted);
+  font-size: var(--font-size-sm);
+}
+
+.pg__gap-name {
+  color: var(--warning);
+  font:
+    400 var(--font-size-xs) / 1.4 ui-monospace,
+    monospace;
+  white-space: nowrap;
+}
+
+.pg__inline-select select {
+  font: inherit;
+  background: transparent;
+  border: 0;
+  color: var(--muted);
+}

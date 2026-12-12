@@ -228,3 +228,75 @@ test('FieldRow con labelHidden oculta la etiqueta a lectores de pantalla', async
       .count(),
   ).toBe(1);
 });
+
+test('FieldRow con error mantiene la etiqueta centrada con el control', async () => {
+  // centro del texto de la etiqueta, no de su caja
+  const centroTexto = (id: string) =>
+    page
+      .locator(`${id} [data-part=field-row] > span`)
+      .first()
+      .evaluate((el) => {
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        const box = range.getBoundingClientRect();
+        return box.y + box.height / 2;
+      });
+  for (const id of ['#sin-error', '#con-error']) {
+    const control = await caja(page.locator(`${id} input`));
+    const centro = control.y + control.height / 2;
+    expect(Math.abs((await centroTexto(id)) - centro)).toBeLessThan(2);
+  }
+});
+
+test('Group pinta la línea entre filas con --group-line', async () => {
+  const card = page.locator('#grupo [data-part=group] > div');
+  const fondo = () =>
+    card.evaluate((el) => getComputedStyle(el).backgroundColor);
+  // por defecto se ve: no es transparente
+  expect(await fondo()).not.toBe('rgba(0, 0, 0, 0)');
+  await page.locator('#grupo').evaluate((el) => {
+    (el as HTMLElement).style.setProperty('--group-line', 'rgb(255, 0, 0)');
+  });
+  expect(await fondo()).toBe('rgb(255, 0, 0)');
+});
+
+test('Group y FieldRow exponen sus partes para el tema', async () => {
+  const grupo = page.locator('#grupo [data-part=group]');
+  expect(await grupo.locator('[data-part=group-title]').count()).toBe(1);
+  expect(await grupo.locator('[data-part=field-row-label]').count()).toBe(2);
+  // solo la fila con error lleva data-invalid
+  const invalidas = grupo.locator('[data-part=field-row][data-invalid]');
+  expect(await invalidas.count()).toBe(1);
+  expect(await invalidas.innerText()).toContain('Hay un problema');
+});
+
+test('Group toma el redondeo del tema', async () => {
+  const card = page.locator('#grupo [data-part=group] > div');
+  const radio = () =>
+    card.evaluate((el) => getComputedStyle(el).borderTopLeftRadius);
+  expect(await radio()).not.toBe('0px');
+  await page.locator('#grupo').evaluate((el) => {
+    (el as HTMLElement).style.setProperty('--radius-surface', '0px');
+  });
+  expect(await radio()).toBe('0px');
+});
+
+test('la nota del grupo y el error son HelperText, con icono solo en el error', async () => {
+  const grupo = page.locator('#grupo');
+  const nota = grupo.locator('[data-part=group-hint]');
+  const error = grupo.locator('[data-part=field-row-error]');
+  expect(await nota.getAttribute('data-tone')).toBe('muted');
+  expect(await error.getAttribute('data-tone')).toBe('danger');
+  expect(await nota.locator('svg').count()).toBe(0);
+  expect(await error.locator('svg[aria-hidden=true]').count()).toBe(1);
+  // la nota queda alineada con las etiquetas de las filas
+  const etiqueta = await caja(
+    grupo.locator('[data-part=field-row-label]').first(),
+  );
+  const texto = await nota.evaluate((el) => {
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    return range.getBoundingClientRect().x;
+  });
+  expect(Math.abs(texto - etiqueta.x)).toBeLessThan(2);
+});

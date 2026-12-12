@@ -11,6 +11,13 @@ import Sheets from './scenarios/sheets';
 import ThemeSheet from './ThemeSheet';
 import { theme } from './theme';
 
+// Páginas que solo existen en esta máquina (ver .gitignore): si no están, no
+// aparecen.
+const local = import.meta.glob<() => JSX.Element>(
+  './scenarios/forms/index.tsx',
+  { eager: true, import: 'default' },
+);
+
 const PAGES: Record<string, () => JSX.Element> = {
   componentes: Components,
   sheets: Sheets,
@@ -19,6 +26,9 @@ const PAGES: Record<string, () => JSX.Element> = {
   campos: Fields,
   piezas: Pieces,
   filas: Rows,
+  ...Object.fromEntries(
+    Object.values(local).map((page) => ['formularios', page]),
+  ),
 };
 
 const fromHash = () => {

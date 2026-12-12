@@ -45,7 +45,7 @@ function App() {
       </div>
 
       <div id="grupo">
-        <Group title="Grupo">
+        <Group title="Grupo" hint="Nota del grupo">
           <FieldRow label="Uno">
             <FieldInput aria-label="Uno" value="" onInput={() => {}} />
           </FieldRow>

@@ -5,6 +5,7 @@ import {
   FieldInput,
   FieldRow,
   Group,
+  HelperText,
   IconButton,
   PickerRow,
   Row,
@@ -36,7 +37,10 @@ function Campos() {
       title="1. Campos con error"
       note="Con error, el mensaje va debajo de la fila a todo el ancho y el campo queda aria-invalid. Sin error, la fila mide lo de siempre."
     >
-      <Group title="Cuenta">
+      <Group
+        title="Cuenta"
+        hint="La fecha es la de elaboración. Si la dejas vacía, se usa la de hoy."
+      >
         <FieldRow label="Monto">
           <FieldInput
             inputMode="decimal"
@@ -75,6 +79,7 @@ function Campos() {
           onInput={setHora}
         />
       </Group>
+      <HelperText>Una nota suelta, fuera de un grupo.</HelperText>
       <p class="pg__muted">
         Valor: {fecha()} {hora()} · {nombre()}
       </p>
