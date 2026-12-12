@@ -1,0 +1,176 @@
+@layer reset, ui;
+@layer ui.tokens, ui.theme, ui.components;
+
+@layer ui.components {
+  .menu {
+    position: fixed;
+    box-sizing: border-box;
+    margin: var(--space-1) 0;
+    /* Debajo del trigger, alineado por el borde derecho (span hacia la
+       izquierda) — el trigger suele vivir pegado a la derecha de la fila. Si
+       no cabe debajo, MenuPanel lo pone encima (data-side) y acota su alto
+       (--menu-max-height): lo que no cabe se desplaza. */
+    position-area: bottom span-left;
+    max-height: var(--menu-max-height, none);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    min-width: 12rem;
+    /* Tope de ancho: una opción con un texto largo (ej. una lista de artistas)
+       no puede estirar el menú de borde a borde; el texto se corta con «…». */
+    max-width: min(20rem, calc(100vw - 2rem));
+    padding: var(--menu-padding, var(--space-2));
+    border: var(--border-w) solid var(--line);
+    border-radius: var(--menu-radius, var(--radius-menu));
+    background: var(--surface-glass);
+    backdrop-filter: var(--surface-glass-filter);
+    box-shadow: var(--shadow-menu);
+
+    /* Entra y sale con un fade + escala que nace en la esquina del botón (el
+       menú cuelga de su borde derecho). `display`/`overlay` discretos: el
+       popover se mantiene visible mientras dura la salida. */
+    transform-origin: top right;
+    transition:
+      opacity var(--menu-duration) var(--ease-smooth),
+      scale var(--menu-duration) var(--ease-smooth),
+      display var(--menu-duration) allow-discrete,
+      overlay var(--menu-duration) allow-discrete;
+  }
+
+  .menu[data-side="top"] {
+    position-area: top span-left;
+    transform-origin: bottom right;
+  }
+
+  .menu:not(:popover-open) {
+    opacity: 0;
+    scale: 0.96;
+  }
+
+  @starting-style {
+    .menu:popover-open {
+      opacity: 0;
+      scale: 0.96;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .menu {
+      transition: none;
+    }
+  }
+
+  .item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    width: 100%;
+    padding: var(--space-2) var(--space-3);
+    border: none;
+    border-radius: var(--menu-item-radius, var(--radius-action));
+    background: none;
+    color: var(--fg);
+    font: inherit;
+    font-size: var(--font-size-sm);
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .item__text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .item__label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .item__description {
+    color: var(--muted);
+    font-size: var(--font-size-xs);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .item__icon {
+    display: flex;
+    flex-shrink: 0;
+  }
+
+  .item__icon svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .item__check {
+    display: flex;
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+  }
+
+  .item__check svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .item__check--hidden {
+    visibility: hidden;
+  }
+
+  .item:hover {
+    background: var(--surface-hover);
+  }
+
+  .item:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .item:disabled:hover {
+    background: none;
+  }
+
+  .item--checked {
+    color: var(--fg);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .item--danger {
+    color: var(--danger);
+  }
+
+  /* fieldset sin el marco ni el relleno del navegador */
+  .group {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .divider {
+    height: 1px;
+    margin: var(--space-1) var(--space-1);
+    background: var(--line);
+  }
+
+  /* encabezado de grupo: chico y apagado, sin ser una opción */
+  .group__label {
+    padding: var(--space-2) var(--space-3) var(--space-1);
+    color: var(--muted);
+    font-size: var(--font-size-xs);
+  }
+
+  /* texto al pie: no es una opción (no es botón ni se elige) */
+  .note {
+    margin: var(--space-1) 0 0;
+    padding: var(--space-2) var(--space-3);
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: var(--font-size-xs);
+    user-select: none;
+  }
+}

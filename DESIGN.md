@@ -68,8 +68,10 @@ entorno, `--font-scale-detail / secondary / code` (em).
 
 ## Capas
 
-Todo lo que flota sobre la página usa una variable `--z-*` de `index.css`, nunca
-un número suelto (hoy `--z-fixed`). Huecos de a 10 para meter una nueva en medio.
+Nunca un número suelto: una variable `--z-*`, en bandas de 100 (`--z-sticky` 100,
+`--z-fixed` 200, `--z-sheet` 300, `--z-snackbar` 400), así cada app mete lo suyo
+en medio. Lo que abre `showModal` o `popover` no la necesita: la capa superior
+del navegador ordena por apertura.
 
 ## Movimiento
 

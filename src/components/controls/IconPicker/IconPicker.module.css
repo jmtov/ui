@@ -1,0 +1,77 @@
+@layer reset, ui;
+@layer ui.tokens, ui.theme, ui.components;
+
+@layer ui.components {
+  /* Una línea de cuadrados que se desplaza de lado; con nombres, rejilla. */
+  .options {
+    /* un fieldset sin su borde, margen ni mínimo */
+    border: 0;
+    margin: 0;
+    min-width: 0;
+    display: flex;
+    gap: var(--space-3);
+    /* aire para el foco: lo que se salga del control se recorta */
+    padding: var(--space-1);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  .option {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-1);
+    width: var(--icon-picker-size, 2.75rem);
+    height: var(--icon-picker-size, 2.75rem);
+    padding: 0;
+    border: var(--border-w) solid var(--border);
+    border-radius: var(
+      --icon-picker-radius,
+      min(var(--radius-action), var(--space-3))
+    );
+    background: var(--surface);
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    transition:
+      border-color var(--duration-base) var(--ease),
+      color var(--duration-base) var(--ease);
+  }
+
+  .option--names {
+    width: auto;
+    height: auto;
+    min-width: var(--icon-picker-min, 5rem);
+    min-height: 4rem;
+    padding: var(--space-2);
+  }
+
+  .option[aria-pressed="true"] {
+    border-color: var(--icon-picker-color, var(--fg));
+    color: var(--icon-picker-color, var(--fg));
+  }
+
+  .option:focus-visible {
+    outline: var(--border-w-strong) solid var(--fg);
+    outline-offset: 2px;
+  }
+
+  .icon {
+    display: inline-flex;
+  }
+
+  .icon svg {
+    width: calc(var(--font-size-base) * 1.25);
+    height: calc(var(--font-size-base) * 1.25);
+  }
+
+  .option--names .name {
+    font-size: var(--font-size-xs);
+    line-height: var(--leading-tight);
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+}

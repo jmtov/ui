@@ -1,0 +1,103 @@
+@layer reset, ui;
+@layer ui.tokens, ui.theme, ui.components;
+
+@layer ui.components {
+  .collapsible {
+    min-width: 0;
+  }
+
+  .heading {
+    margin: 0;
+    font-size: var(--font-size-md);
+    /* pesa como una pestaña, no como un encabezado */
+    font-weight: var(--collapsible-weight, 400);
+  }
+
+  /* solo el título: el contenido sigue a todo el ancho */
+  .collapsible[data-inset] > .heading {
+    padding-inline-start: var(
+      --collapsible-inset,
+      var(--page-tab-inset, var(--space-4))
+    );
+  }
+
+  .toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+  }
+
+  .toggle:focus-visible {
+    outline: var(--border-w-strong) solid var(--fg);
+    outline-offset: 2px;
+  }
+
+  .icon {
+    display: inline-flex;
+    color: var(--muted);
+  }
+
+  .icon > svg {
+    width: 1.125em;
+    height: 1.125em;
+  }
+
+  .note {
+    color: var(--muted);
+  }
+
+  .chevron {
+    flex: none;
+    width: 1em;
+    height: 1em;
+    color: var(--muted);
+    transition: transform var(--duration-medium) var(--ease-smooth);
+  }
+
+  .toggle[aria-expanded="false"] > .chevron {
+    transform: rotate(-90deg);
+  }
+
+  .body {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition:
+      grid-template-rows var(--duration-medium) var(--ease-smooth),
+      visibility var(--duration-medium);
+  }
+
+  .collapsible[data-open] > .body {
+    grid-template-rows: 1fr;
+    visibility: visible;
+  }
+
+  /* aire a los lados para que el recorte no se coma aros ni sombras */
+  .clip {
+    min-height: 0;
+    margin-inline: calc(-1 * var(--space-1));
+    padding-inline: var(--space-1);
+    overflow: hidden;
+  }
+
+  /* el aire bajo el título es del contenido: plegada no deja hueco */
+  .content {
+    padding-block: var(--space-4) var(--space-1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .body,
+    .chevron {
+      transition: none;
+    }
+  }
+}

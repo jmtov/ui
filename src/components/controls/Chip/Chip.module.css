@@ -1,0 +1,49 @@
+@layer reset, ui;
+@layer ui.tokens, ui.theme, ui.components;
+
+@layer ui.components {
+  .chip {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--space-1) * 1.5);
+    padding: var(--space-1) var(--space-3);
+    border: var(--border-w) solid var(--border);
+    border-radius: var(--chip-radius, var(--radius-action));
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    font-size: var(--font-size-sm);
+    line-height: 1;
+    cursor: pointer;
+    transition:
+      background-color var(--duration-base) var(--ease),
+      color var(--duration-base) var(--ease),
+      border-color var(--duration-base) var(--ease);
+  }
+
+  .chip__icon {
+    display: inline-flex;
+  }
+
+  .chip__icon svg {
+    width: var(--font-size-base);
+    height: var(--font-size-base);
+  }
+
+  .chip--md {
+    min-height: var(--control-size-sm);
+    padding-inline: var(--space-3);
+  }
+
+  .chip--active {
+    border-color: var(--fg);
+    color: var(--fg);
+  }
+
+  .chip:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}

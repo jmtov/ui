@@ -1,0 +1,21 @@
+@layer reset, ui;
+@layer ui.tokens, ui.theme, ui.components;
+
+@layer ui.components {
+  /* Con varias líneas, la fila se alinea arriba: la etiqueta y el texto
+     comparten la primera línea. */
+  .row[data-part="field-row"] {
+    align-items: flex-start;
+  }
+
+  .label {
+    padding-block: calc((var(--row-line) - 1lh) / 2);
+  }
+
+  /* ocupa lo que deja la etiqueta; su primera línea queda a la altura de la etiqueta */
+  .row > .control {
+    flex: 1 1 0;
+    min-width: 0;
+    padding-block: calc((var(--row-line) - 1lh) / 2);
+  }
+}

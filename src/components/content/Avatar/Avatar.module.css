@@ -1,0 +1,47 @@
+@layer reset, ui;
+@layer ui.tokens, ui.theme, ui.components;
+
+@layer ui.components {
+  /* El lado lo pone cada tamaño; la letra va con él. */
+  .avatar {
+    --avatar-side: 3rem;
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    width: var(--avatar-side);
+    height: var(--avatar-side);
+    border: var(--border-w) solid var(--line);
+    border-radius: var(--avatar-radius, var(--radius-action));
+    background: var(--surface-inset);
+    color: var(--muted);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .avatar--xs {
+    --avatar-side: 1.25rem;
+    font-size: var(--font-size-xs);
+  }
+
+  .avatar--sm {
+    --avatar-side: 2.25rem;
+    font-size: var(--font-size-sm);
+  }
+
+  .avatar--md {
+    --avatar-side: 3rem;
+    font-size: var(--font-size-sm);
+  }
+
+  .avatar--lg {
+    --avatar-side: 5rem;
+    font-size: var(--font-size-xl);
+  }
+
+  .avatar__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}

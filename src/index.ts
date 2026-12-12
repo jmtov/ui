@@ -1,59 +1,174 @@
+// ¿Qué usar para cada cosa? Ver COMPONENTES.md antes de crear nada nuevo.
 // API pública del paquete. Cada componente es un default export en su carpeta;
 // acá se re-exportan con nombre. Los estilos viajan con el componente
 // (`.module.css`); los tokens se importan aparte: `@enrique/ui/tokens.css`.
-export { default as BottomSheet } from './components/BottomSheet/BottomSheet';
-export { default as Button } from './components/Button/Button';
-export { default as Chip } from './components/Chip/Chip';
-export { default as ConfirmDialog } from './components/ConfirmDialog/ConfirmDialog';
-export { default as GridItem } from './components/GridItem/GridItem';
-export { default as IconButton } from './components/IconButton/IconButton';
-export { default as ItemGrid } from './components/ItemGrid/ItemGrid';
-export { default as ListRow } from './components/ListRow/ListRow';
-export { default as NavBar } from './components/NavBar/NavBar';
+// Regla: `X` es solo el control; `XRow` es FieldRow + X (ver README).
+
+export { default as Button } from './components/actions/Button/Button';
+export { default as IconButton } from './components/actions/IconButton/IconButton';
+export { default as Menu } from './components/actions/Menu/Menu';
 export type {
-  NavBarProps,
-  NavBarTab,
-} from './components/NavBar/NavBar.types';
-export { default as PopoverMenu } from './components/PopoverMenu/PopoverMenu';
+  MenuGroup,
+  MenuItem,
+  MenuProps,
+} from './components/actions/Menu/Menu.types';
+export { default as Avatar } from './components/content/Avatar/Avatar';
+export type { AvatarProps } from './components/content/Avatar/Avatar.types';
+export { default as Collapsible } from './components/content/Collapsible/Collapsible';
+export type { CollapsibleProps } from './components/content/Collapsible/Collapsible.types';
+export { default as EmptyState } from './components/content/EmptyState/EmptyState';
+export type { EmptyStateProps } from './components/content/EmptyState/EmptyState.types';
+export { default as SectionTitle } from './components/content/SectionTitle/SectionTitle';
+export type { SectionTitleProps } from './components/content/SectionTitle/SectionTitle.types';
+export { default as GridItemSkeleton } from './components/content/Skeletons/GridItem/GridItemSkeleton';
+export { default as RowSkeleton } from './components/content/Skeletons/Row/RowSkeleton';
+export { default as Skeleton } from './components/content/Skeletons/Skeleton/Skeleton';
+export type { SkeletonProps } from './components/content/Skeletons/Skeleton/Skeleton.types';
+export { default as StatusChip } from './components/content/StatusChip/StatusChip';
 export type {
-  MenuOption,
-  PopoverMenuProps,
-} from './components/PopoverMenu/PopoverMenu.types';
-export { default as ScreenHeader } from './components/ScreenHeader/ScreenHeader';
+  StatusChipProps,
+  StatusChipTone,
+} from './components/content/StatusChip/StatusChip.types';
+export { default as TextMarquee } from './components/content/TextMarquee/TextMarquee';
+export {
+  createMarqueeGroup,
+  type MarqueeGroup,
+} from './components/content/TextMarquee/TextMarquee.hooks';
+export { default as Checkbox } from './components/controls/Checkbox/Checkbox';
 export type {
-  ScreenHeaderProps,
-  ScreenHeaderSize,
-} from './components/ScreenHeader/ScreenHeader.types';
-export { default as SearchInput } from './components/SearchInput/SearchInput';
-export { default as Bone } from './components/Skeletons/Bone/Bone';
-export { default as GridItemSkeleton } from './components/Skeletons/GridItem/GridItemSkeleton';
-export { default as RowSkeleton } from './components/Skeletons/Row/RowSkeleton';
-export { default as Snackbar } from './components/Snackbar/Snackbar';
+  CheckboxProps,
+  CheckboxTone,
+} from './components/controls/Checkbox/Checkbox.types';
+export { default as Chip } from './components/controls/Chip/Chip';
+export { default as ChipGroup } from './components/controls/ChipGroup/ChipGroup';
+export type {
+  ChipGroupProps,
+  ChipOption,
+} from './components/controls/ChipGroup/ChipGroup.types';
+export { default as ColorPicker } from './components/controls/ColorPicker/ColorPicker';
+export type {
+  ColorOption,
+  ColorPickerProps,
+} from './components/controls/ColorPicker/ColorPicker.types';
+export { default as FieldInput } from './components/controls/FieldInput/FieldInput';
+export type { FieldInputProps } from './components/controls/FieldInput/FieldInput.types';
+export { default as FileInput } from './components/controls/FileInput/FileInput';
+export type {
+  FileInputFile,
+  FileInputProps,
+} from './components/controls/FileInput/FileInput.types';
+export { default as IconPicker } from './components/controls/IconPicker/IconPicker';
+export type {
+  IconOption,
+  IconPickerProps,
+} from './components/controls/IconPicker/IconPicker.types';
+export { default as PickerInput } from './components/controls/PickerInput/PickerInput';
+export type { PickerInputProps } from './components/controls/PickerInput/PickerInput.types';
+export { default as SearchInput } from './components/controls/SearchInput/SearchInput';
+export { default as SegmentedControl } from './components/controls/SegmentedControl/SegmentedControl';
+export type {
+  SegmentedControlProps,
+  SegmentedOption,
+} from './components/controls/SegmentedControl/SegmentedControl.types';
+export { default as Slider } from './components/controls/Slider/Slider';
+export type { SliderProps } from './components/controls/Slider/Slider.types';
+export { default as Switch } from './components/controls/Switch/Switch';
+export type {
+  SwitchProps,
+  SwitchTone,
+} from './components/controls/Switch/Switch.types';
+export { default as TextArea } from './components/controls/TextArea/TextArea';
+export type { TextAreaProps } from './components/controls/TextArea/TextArea.types';
+export { default as CheckRow } from './components/fields/CheckRow/CheckRow';
+export type { CheckRowProps } from './components/fields/CheckRow/CheckRow.types';
+export { default as ChipsRow } from './components/fields/ChipsRow/ChipsRow';
+export type { ChipsRowProps } from './components/fields/ChipsRow/ChipsRow.types';
+export { default as ColorRow } from './components/fields/ColorRow/ColorRow';
+export type { ColorRowProps } from './components/fields/ColorRow/ColorRow.types';
+export { default as FieldRow } from './components/fields/FieldRow/FieldRow';
+export type {
+  FieldRowAs,
+  FieldRowProps,
+} from './components/fields/FieldRow/FieldRow.types';
+export { default as FileRow } from './components/fields/FileRow/FileRow';
+export type { FileRowProps } from './components/fields/FileRow/FileRow.types';
+export { default as Group } from './components/fields/Group/Group';
+export type { GroupProps } from './components/fields/Group/Group.types';
+export { default as HelperText } from './components/fields/HelperText/HelperText';
+export type { HelperTextProps } from './components/fields/HelperText/HelperText.types';
+export { default as IconRow } from './components/fields/IconRow/IconRow';
+export type { IconRowProps } from './components/fields/IconRow/IconRow.types';
+export { default as PickerRow } from './components/fields/PickerRow/PickerRow';
+export type { PickerRowProps } from './components/fields/PickerRow/PickerRow.types';
+export { default as SegmentedRow } from './components/fields/SegmentedRow/SegmentedRow';
+export type { SegmentedRowProps } from './components/fields/SegmentedRow/SegmentedRow.types';
+export { default as SelectRow } from './components/fields/SelectRow/SelectRow';
+export type { SelectRowProps } from './components/fields/SelectRow/SelectRow.types';
+export { default as SliderRow } from './components/fields/SliderRow/SliderRow';
+export type { SliderRowProps } from './components/fields/SliderRow/SliderRow.types';
+export { default as SwitchRow } from './components/fields/SwitchRow/SwitchRow';
+export type { SwitchRowProps } from './components/fields/SwitchRow/SwitchRow.types';
+export { default as TextAreaRow } from './components/fields/TextAreaRow/TextAreaRow';
+export type { TextAreaRowProps } from './components/fields/TextAreaRow/TextAreaRow.types';
+export { default as TextRow } from './components/fields/TextRow/TextRow';
+export type { TextRowProps } from './components/fields/TextRow/TextRow.types';
+export { default as ConfirmDialog } from './components/layers/ConfirmDialog/ConfirmDialog';
+export { default as SelectSheet } from './components/layers/SelectSheet/SelectSheet';
+export type {
+  SelectCreate,
+  SelectGroup,
+  SelectItem,
+  SelectItemTone,
+  SelectManage,
+  SelectMode,
+  SelectSelection,
+  SelectSheetOptions,
+  SelectSheetProps,
+} from './components/layers/SelectSheet/SelectSheet.types';
+export { default as Sheet } from './components/layers/Sheet/Sheet';
+export type { SheetProps } from './components/layers/Sheet/Sheet.types';
+export { default as Snackbar } from './components/layers/Snackbar/Snackbar';
 export type {
   SnackbarAction,
   SnackbarProps,
   SnackbarTone,
-} from './components/Snackbar/Snackbar.types';
-export { default as StatusChip } from './components/StatusChip/StatusChip';
-export type {
-  StatusChipProps,
-  StatusChipTone,
-} from './components/StatusChip/StatusChip.types';
-export { default as SwipeRow } from './components/SwipeRow/SwipeRow';
-export { default as Tabs } from './components/Tabs/Tabs';
-export type { TabItem, TabsProps } from './components/Tabs/Tabs.types';
-export { default as TextMarquee } from './components/TextMarquee/TextMarquee';
-export {
-  createMarqueeGroup,
-  type MarqueeGroup,
-} from './components/TextMarquee/TextMarquee.hooks';
-export { default as Toast } from './components/Toast/Toast';
+} from './components/layers/Snackbar/Snackbar.types';
+export { default as SnackbarOutlet } from './components/layers/Snackbar/SnackbarOutlet';
+export { default as Toast } from './components/layers/Toast/Toast';
 export {
   hideToast,
   showToast,
   type ToastTone,
-} from './components/Toast/Toast.store';
-export { default as TooltipHost } from './components/TooltipHost/TooltipHost';
+} from './components/layers/Toast/Toast.store';
+export { default as TooltipHost } from './components/layers/TooltipHost/TooltipHost';
+export { default as GridItem } from './components/lists/GridItem/GridItem';
+export { default as ItemGrid } from './components/lists/ItemGrid/ItemGrid';
+export { default as ListRow } from './components/lists/ListRow/ListRow';
+export { default as Row } from './components/lists/Row/Row';
+export type { RowProps, RowTone } from './components/lists/Row/Row.types';
+export { default as SwipeRow } from './components/lists/SwipeRow/SwipeRow';
+export { default as NavBar } from './components/navigation/NavBar/NavBar';
+export type {
+  NavBarProps,
+  NavBarTab,
+} from './components/navigation/NavBar/NavBar.types';
+export { default as PageTabs } from './components/navigation/PageTabs/PageTabs';
+export type {
+  PageTab,
+  PageTabsProps,
+} from './components/navigation/PageTabs/PageTabs.types';
+export { default as ScreenHeader } from './components/navigation/ScreenHeader/ScreenHeader';
+export type {
+  ScreenHeaderProps,
+  ScreenHeaderSize,
+} from './components/navigation/ScreenHeader/ScreenHeader.types';
+export { default as TabContent } from './components/navigation/TabContent/TabContent';
+export type { TabContentProps } from './components/navigation/TabContent/TabContent.types';
+export { default as Tabs } from './components/navigation/Tabs/Tabs';
+export type {
+  TabItem,
+  TabsProps,
+} from './components/navigation/Tabs/Tabs.types';
 export { useAnimatedHeight } from './hooks/useAnimatedHeight/useAnimatedHeight';
 export { useDebouncedValue } from './hooks/useDebouncedValue/useDebouncedValue';
 export { useDrag } from './hooks/useDrag/useDrag';
@@ -70,7 +185,6 @@ export type {
   SnackbarHandle,
   SnackbarOptions,
 } from './overlay/overlay.types';
-export { default as SnackbarOutlet } from './overlay/SnackbarOutlet';
 export { useOverlay } from './overlay/useOverlay';
 export { errorMessage } from './utils/errorMessage';
 export { mapWithConcurrency } from './utils/mapWithConcurrency';

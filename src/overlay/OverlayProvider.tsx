@@ -2,11 +2,11 @@
 // diálogo o un menú lo pide con `useOverlay()` (confirm / menu); no monta
 // nada por su cuenta.
 import { createMemo, createSignal, type ParentProps } from 'solid-js';
+import { SnackbarRegionContext } from '../components/layers/Snackbar/snackbar.context';
 import OverlayHost from './OverlayHost';
 import { OverlayContext } from './overlay.context';
 import { createOverlayStore } from './overlay.store';
 import type { SnackbarLayer } from './overlay.types';
-import { SnackbarRegionContext } from './snackbar.context';
 
 export default function OverlayProvider(props: ParentProps) {
   const store = createOverlayStore();

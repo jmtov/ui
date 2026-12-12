@@ -1,9 +1,0 @@
-@layer reset, ui;
-@layer ui.tokens, ui.theme, ui.components;
-
-@layer ui.components {
-  .title {
-    height: 0.8rem;
-    width: 60%;
-  }
-}

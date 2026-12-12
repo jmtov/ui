@@ -1,0 +1,162 @@
+@layer reset, ui;
+@layer ui.tokens, ui.theme, ui.components;
+
+@layer ui.components {
+  /* El margen lateral lo pone el contenido: el cuerpo de Sheet no lo tiene. */
+  .content {
+    display: grid;
+    gap: var(--space-4);
+    padding-inline: var(--gutter);
+  }
+
+  .intro {
+    margin: 0;
+    font-size: var(--font-size-sm);
+    color: var(--muted);
+  }
+
+  /* Línea: `--group-line` si la pantalla la define, si no la del tema. */
+  .list {
+    display: grid;
+    max-height: 24rem;
+    overflow: auto;
+    border: var(--border-w) solid var(--group-line, var(--line));
+    border-radius: var(--radius-menu);
+  }
+
+  .heading {
+    margin: 0;
+    padding: var(--space-3) var(--space-4);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
+    text-transform: uppercase;
+    color: var(--muted);
+    background: var(--surface-hover);
+    border-bottom: var(--border-w) solid var(--group-line, var(--line));
+  }
+
+  .entry {
+    display: flex;
+    align-items: stretch;
+    border-bottom: var(--border-w) solid var(--group-line, var(--line));
+  }
+
+  .entry:last-child {
+    border-bottom: 0;
+  }
+
+  .actions {
+    display: flex;
+    flex: none;
+    align-items: center;
+    padding-inline: var(--space-2);
+  }
+
+  .option {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    width: 100%;
+    min-height: 2.75rem;
+    padding: var(--space-3) var(--space-4);
+    font: inherit;
+    font-size: var(--font-size-md);
+    color: var(--fg);
+    text-align: start;
+    background: var(--surface);
+    border: 0;
+    cursor: pointer;
+  }
+
+  .option:hover {
+    background: var(--surface-hover);
+  }
+
+  .entry > .option {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .icon {
+    flex: none;
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+
+  .icon[data-tone="muted"] {
+    color: var(--muted);
+  }
+
+  .icon[data-tone="success"] {
+    color: var(--fg);
+  }
+
+  .icon[data-tone="warning"] {
+    color: var(--warning);
+  }
+
+  .icon[data-tone="danger"] {
+    color: var(--danger);
+  }
+
+  .text {
+    display: grid;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .title {
+    overflow-wrap: anywhere;
+  }
+
+  .option[aria-pressed="true"] .title {
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .description {
+    font-size: var(--font-size-xs);
+    line-height: var(--leading-tight);
+    color: var(--muted);
+  }
+
+  .tag {
+    flex: none;
+    font-size: var(--font-size-xs);
+    color: var(--muted);
+  }
+
+  .check {
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .empty {
+    margin: 0;
+    padding: var(--space-4);
+    font-size: var(--font-size-sm);
+    color: var(--muted);
+  }
+
+  /* Según su ancho, el conteo va a la izquierda de los botones o arriba. */
+  .footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .count {
+    margin: 0;
+    font-size: var(--font-size-sm);
+    color: var(--muted);
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    justify-content: flex-end;
+  }
+}

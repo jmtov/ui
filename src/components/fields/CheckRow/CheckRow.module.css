@@ -1,0 +1,11 @@
+@layer reset, ui;
+@layer ui.tokens, ui.theme, ui.components;
+
+@layer ui.components {
+  /* La etiqueta ocupa lo que sobra. Sin `min-width: auto` heredaría el ancho
+     de la etiqueta de FieldRow. */
+  .label {
+    flex: 1;
+    min-width: auto;
+  }
+}

@@ -1,5 +1,7 @@
+import { durationMs } from './durationMs.utils';
+
 // Cuánto sigue montada una capa tras cerrarse, para que se vea su salida: lo
-// que dura la salida del BottomSheet (`--sheet-duration` por
+// que dura la salida del Sheet (`--sheet-duration` por
 // `--sheet-exit-ratio`, en tokens.css, son la única fuente) más un margen. Se lee del CSS en cada cierre, así que
 // tunearla ahí basta, y con «reducir movimiento» (0ms) se desmonta al instante.
 const CLOSE_GRACE_MS = 40;
@@ -7,12 +9,7 @@ const DEFAULT_SHEET_MS = 400;
 const DEFAULT_EXIT_RATIO = 0.5;
 
 export function closeMs(): number {
-  const raw = getComputedStyle(document.documentElement)
-    .getPropertyValue('--sheet-duration')
-    .trim();
-  const value = Number.parseFloat(raw);
-  const ms = raw.endsWith('ms') ? value : value * 1000;
-  const duration = Number.isFinite(ms) ? ms : DEFAULT_SHEET_MS;
+  const duration = durationMs('--sheet-duration', DEFAULT_SHEET_MS);
   const ratio = Number.parseFloat(
     getComputedStyle(document.documentElement).getPropertyValue(
       '--sheet-exit-ratio',
@@ -32,11 +29,14 @@ export const menuAnchorName = (layerId: number) => `--overlay-menu-${layerId}`;
 const DEFAULT_SNACKBAR_OUT_MS = 300;
 
 export function snackbarCloseMs(): number {
-  const raw = getComputedStyle(document.documentElement)
-    .getPropertyValue('--snackbar-out-duration')
-    .trim();
-  const value = Number.parseFloat(raw);
-  const ms = raw.endsWith('ms') ? value : value * 1000;
-  const exit = Number.isFinite(ms) ? ms : DEFAULT_SNACKBAR_OUT_MS;
+  const exit = durationMs('--snackbar-out-duration', DEFAULT_SNACKBAR_OUT_MS);
+  return exit > 0 ? exit + CLOSE_GRACE_MS : 0;
+}
+
+// El menú sale en lo que dura su transición (`--menu-duration`), no la de la hoja.
+const DEFAULT_MENU_MS = 350;
+
+export function menuCloseMs(): number {
+  const exit = durationMs('--menu-duration', DEFAULT_MENU_MS);
   return exit > 0 ? exit + CLOSE_GRACE_MS : 0;
 }

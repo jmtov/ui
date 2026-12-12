@@ -1,0 +1,79 @@
+@layer reset, ui;
+@layer ui.tokens, ui.theme, ui.components;
+
+@layer ui.components {
+  .cell {
+    position: relative;
+    min-width: 0;
+  }
+
+  .item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    background: none;
+    border: none;
+    padding: 0;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: transform 125ms;
+    /* sin esto un botón mide lo que su texto, y la portada con él */
+    width: 100%;
+    transform-origin: bottom;
+    perspective: 1000px;
+    perspective-origin: center center;
+    user-select: none;
+  }
+  .item:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+
+  .item__art {
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: min(var(--radius-surface), var(--space-2));
+    object-fit: cover;
+    background: var(--surface-inset);
+    transition: all 1000ms var(--ease-smooth);
+    transform-origin: bottom;
+  }
+
+  .item:active .item__art {
+    transform: rotateX(20deg);
+    pointer-events: none;
+  }
+
+  .item__art--empty {
+    border: var(--border-w) solid var(--line);
+  }
+  .item__texts {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .item__name {
+    font-size: var(--font-size-sm);
+    margin: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .item__subtitle {
+    font-size: calc(var(--font-size-sm) * 0.9);
+    color: var(--muted);
+    margin: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .cell__actions {
+    position: absolute;
+    top: calc(var(--space-1) / 2);
+    right: calc(var(--space-1) / 2);
+  }
+}

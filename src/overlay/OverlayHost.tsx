@@ -10,24 +10,29 @@ import {
   Switch,
   useContext,
 } from 'solid-js';
-import ConfirmLayerView from './layers/ConfirmLayerView/ConfirmLayerView';
-import MenuLayerView from './layers/MenuLayerView/MenuLayerView';
-import SheetLayerView from './layers/SheetLayerView/SheetLayerView';
+import ConfirmLayerView from '../components/layers/ConfirmDialog/ConfirmLayerView';
+import MenuPanel from '../components/layers/MenuPanel/MenuPanel';
+import SheetLayerView from '../components/layers/Sheet/SheetLayerView';
+import { SnackbarStack } from '../components/layers/Snackbar/SnackbarOutlet';
+import styles from '../components/layers/Snackbar/SnackbarOutlet.module.css';
+import { SnackbarRegionContext } from '../components/layers/Snackbar/snackbar.context';
+import FollowTopSheet from '../topSheet/FollowTopSheet';
 import type { Layer } from './overlay.types';
-import { SnackbarStack } from './SnackbarOutlet';
-import styles from './SnackbarOutlet.module.css';
-import { SnackbarRegionContext } from './snackbar.context';
 
 export default function OverlayHost(props: { layers: Accessor<Layer[]> }) {
   const region = useContext(SnackbarRegionContext);
 
   function handleKeyDown(event: KeyboardEvent) {
-    if (event.key !== 'Escape') return;
+    // una hoja no modal ya lo atendió
+    if (event.key !== 'Escape' || event.defaultPrevented) return;
     // un snackbar no es modal: Esc no lo cierra
     const top = props
       .layers()
       .findLast((layer) => layer.kind !== 'snackbar' && layer.open());
-    top?.cancel();
+    if (!top) return;
+    // que el mismo Escape no cierre además la hoja `<dialog>` de debajo
+    event.preventDefault();
+    top.cancel();
   }
 
   onMount(() => {
@@ -38,7 +43,9 @@ export default function OverlayHost(props: { layers: Accessor<Layer[]> }) {
   return (
     <>
       <Show when={region && !region.hasOutlet()}>
-        <SnackbarStack class={styles.floating} />
+        <FollowTopSheet>
+          <SnackbarStack class={styles.floating} />
+        </FollowTopSheet>
       </Show>
       <For each={props.layers()}>
         {(layer) => (
@@ -47,7 +54,11 @@ export default function OverlayHost(props: { layers: Accessor<Layer[]> }) {
               {(confirm) => <ConfirmLayerView layer={confirm()} />}
             </Match>
             <Match when={layer.kind === 'menu' && layer}>
-              {(menu) => <MenuLayerView layer={menu()} />}
+              {(menu) => (
+                <FollowTopSheet>
+                  <MenuPanel layer={menu()} />
+                </FollowTopSheet>
+              )}
             </Match>
             <Match when={layer.kind === 'sheet' && layer}>
               {(sheet) => <SheetLayerView layer={sheet()} />}

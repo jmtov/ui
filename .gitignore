@@ -6,3 +6,6 @@ PLAN.md
 INVENTARIO.md
 TOKENS.md
 scripts/inventory.cjs
+
+# copia formularios de apps privadas: solo en local
+playground/scenarios/forms/

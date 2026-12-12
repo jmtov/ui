@@ -12,6 +12,19 @@ export default function Confirms() {
         <p class="pg__muted">Resuelve true al confirmar y false al cancelar.</p>
         <div class="pg__row">
           <Button
+            onClick={async () =>
+              logLine(
+                `confirm tone default → ${await overlay.confirm({
+                  title: '¿Publicar la playlist?',
+                  tone: 'default',
+                  message: 'Se verá para todo el equipo.',
+                })}`,
+              )
+            }
+          >
+            Tono default
+          </Button>
+          <Button
             tone="danger"
             onClick={async () =>
               logLine(

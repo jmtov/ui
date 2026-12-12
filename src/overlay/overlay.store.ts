@@ -1,7 +1,7 @@
 // Estado de las capas (diálogos, menús): qué hay abierto y en qué orden. Sin
 // JSX — quien lo dibuja es OverlayHost.
 import { createSignal } from 'solid-js';
-import { closeMs, snackbarCloseMs } from './overlay.constants';
+import { closeMs, menuCloseMs, snackbarCloseMs } from './overlay.constants';
 import type {
   ConfirmLayer,
   ConfirmOptions,
@@ -74,7 +74,7 @@ export function createOverlayStore(): OverlayStore {
     });
   }
 
-  function menu(anchor: HTMLElement, options: MenuLayer['options']): void {
+  function menu(anchor: HTMLElement, content: MenuLayer['content']): void {
     const current = layers().find(
       (layer): layer is MenuLayer => layer.kind === 'menu' && layer.open(),
     );
@@ -88,11 +88,11 @@ export function createOverlayStore(): OverlayStore {
       kind: 'menu',
       id: nextId++,
       anchor,
-      options,
+      content,
       open,
       cancel: () => {
         if (!open()) return;
-        remove(layer, setOpen);
+        remove(layer, setOpen, menuCloseMs());
       },
     };
     add(layer);

@@ -1,0 +1,10 @@
+@layer reset, ui;
+@layer ui.tokens, ui.theme, ui.components;
+
+@layer ui.components {
+  /* La etiqueta ocupa lo que sobra, como en CheckRow. */
+  .label {
+    flex: 1;
+    min-width: auto;
+  }
+}

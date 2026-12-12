@@ -1,0 +1,9 @@
+@layer reset, ui;
+@layer ui.tokens, ui.theme, ui.components;
+
+@layer ui.components {
+  .title {
+    --skeleton-h: 0.8rem;
+    --skeleton-w: 60%;
+  }
+}

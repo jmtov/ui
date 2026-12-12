@@ -1,0 +1,91 @@
+@layer reset, ui;
+@layer ui.tokens, ui.theme, ui.components;
+
+@layer ui.components {
+  /* El tono da el color de la pista encendida y el de la bolita. */
+  .switch {
+    --_tone: var(--fg);
+    --_on: var(--bg);
+    flex: none;
+    display: inline-grid;
+    width: var(--switch-width, 2.75rem);
+    height: var(--switch-height, 1.625rem);
+  }
+
+  .switch[data-tone="accent"] {
+    --_tone: var(--accent);
+    --_on: var(--on-accent);
+  }
+
+  .switch[data-tone="success"] {
+    --_tone: var(--success);
+    --_on: var(--bg);
+  }
+
+  .switch[data-tone="warning"] {
+    --_tone: var(--warning);
+    --_on: var(--bg);
+  }
+
+  .switch[data-tone="danger"] {
+    --_tone: var(--danger);
+    --_on: var(--on-danger);
+  }
+
+  /* la pista y la bolita comparten celda; la bolita se desliza al encenderse */
+  .input,
+  .knob {
+    grid-area: 1 / 1;
+  }
+
+  .input {
+    appearance: none;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    border: var(--border-w-strong) solid var(--muted);
+    border-radius: var(--radius-pill);
+    background: transparent;
+    cursor: pointer;
+    transition:
+      background-color var(--duration-fast) var(--ease),
+      border-color var(--duration-fast) var(--ease);
+  }
+
+  .input:checked {
+    border-color: var(--switch-color, var(--_tone));
+    background: var(--switch-color, var(--_tone));
+  }
+
+  .input:focus-visible {
+    outline: var(--border-w-strong) solid var(--fg);
+    outline-offset: 2px;
+  }
+
+  .input:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  /* la bolita queda centrada, con el mismo margen (el borde más otro tanto)
+     por dentro en los cuatro lados; el radio es el del tema */
+  .knob {
+    place-self: center start;
+    width: calc(var(--switch-height, 1.625rem) - var(--border-w-strong) * 4);
+    height: calc(var(--switch-height, 1.625rem) - var(--border-w-strong) * 4);
+    margin-inline-start: calc(var(--border-w-strong) * 2);
+    border-radius: var(--radius-pill);
+    background: var(--muted);
+    pointer-events: none;
+    transition:
+      transform var(--duration-fast) var(--ease),
+      background-color var(--duration-fast) var(--ease);
+  }
+
+  .input:checked + .knob {
+    background: var(--switch-knob, var(--_on));
+    transform: translateX(
+      calc(var(--switch-width, 2.75rem) - var(--switch-height, 1.625rem))
+    );
+  }
+}

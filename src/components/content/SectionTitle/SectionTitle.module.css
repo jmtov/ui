@@ -1,0 +1,29 @@
+@layer reset, ui;
+@layer ui.tokens, ui.theme, ui.components;
+
+@layer ui.components {
+  .sectionTitle {
+    --section-title-tracking: 0.08em;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: var(--section-title-tracking);
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .icon {
+    display: inline-flex;
+  }
+
+  /* a la altura de una mayúscula: el dibujo de un ícono deja margen dentro de su
+     caja, de ahí que la caja sea mayor. El trazo, más grueso para que no se pierda al achicar */
+  .icon > svg {
+    width: var(--section-title-icon-size, 1.5cap);
+    height: var(--section-title-icon-size, 1.5cap);
+    stroke-width: 2.5;
+  }
+}

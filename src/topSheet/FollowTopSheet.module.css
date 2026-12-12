@@ -1,0 +1,9 @@
+@layer reset, ui;
+@layer ui.tokens, ui.theme, ui.components;
+
+@layer ui.components {
+  /* envoltorio invisible: el contenido se comporta como si no estuviera */
+  .follow {
+    display: contents;
+  }
+}

@@ -1,0 +1,89 @@
+# Qué usar para cada cosa
+
+**Antes de escribir un componente, un estilo o un control en una app que usa `@enrique/ui`, búscalo aquí.** Casi todo lo que hace falta ya existe, con accesibilidad, teclado, iPhone y temas resueltos. El detalle de cada prop está en `src/components/<grupo>/<Nombre>/<Nombre>.types.ts`; los tokens, en `README.md`.
+
+## Si no está
+
+1. ¿Se arma juntando piezas que ya están? Hazlo así, en la app.
+2. ¿Es la misma pieza con otro aspecto? Es tema: variables CSS o `[data-part='…']`, sin envolver el componente.
+3. ¿Le falta una prop o una variante? Se agrega en `ui`, no se copia a la app.
+4. ¿De verdad es nueva? Pregunta antes de crearla. Si la usarían dos apps, va en `ui`.
+
+## Acciones
+
+| Necesito | Uso | No confundir con |
+|---|---|---|
+| Un botón con texto (o enlace con aspecto de botón) | `Button` (`href` lo vuelve `<a>`) | — |
+| Un botón de solo ícono | `IconButton` (`label` obligatorio; trae tooltip) | `Button` con un SVG suelto |
+| Varias acciones tras un «…» | `Menu` (o `useOverlay().menu`) | un popover propio |
+| Confirmar algo destructivo | `useOverlay().confirm({ action })` (dibuja `ConfirmDialog`; no se monta a mano) | `window.confirm` o un modal propio |
+| Borrar deslizando una fila | `SwipeRow` (además, deja la misma acción en un botón o menú) | gestos a mano |
+
+## Elegir entre opciones
+
+| Necesito | Uso | No confundir con |
+|---|---|---|
+| Cambiar **lo que se ve** | `Tabs` (pocas, en una barra) o `PageTabs` (pestañas de carpeta, para secciones de una página); contenido animado con `TabContent` | `SegmentedControl` |
+| Elegir **un valor** en un formulario, pocas opciones | `SegmentedRow` (`SegmentedControl` suelto) | `Tabs` |
+| Prender y apagar varias, independientes | `ChipsRow` (`ChipGroup`; una sola: `Chip`) | checkboxes en fila |
+| Elegir de una lista larga, o crear/editar opciones | `SelectRow` (abre `SelectSheet`) | un `<select>` |
+| Sí o no, con efecto inmediato | `SwitchRow` (`Switch`) | un checkbox |
+| Marcar en una lista o aceptar algo | `CheckRow` (`Checkbox`) | un switch |
+| Un color / un ícono | `ColorRow` / `IconRow` (`ColorPicker` / `IconPicker`) | cuadrículas propias |
+| Un nivel entre dos extremos | `SliderRow` (`Slider`) | `<input type="range">` suelto |
+
+## Formularios
+
+`X` es solo el control; `XRow` es la fila con etiqueta, nota, error y accesibilidad. **Dentro de un formulario, siempre `XRow` dentro de `Group`.** El error va en `error`, la ayuda en `hint` (o al pie de `Group`); no se dibujan aparte.
+
+| Campo | Fila |
+|---|---|
+| Texto de una línea | `TextRow` |
+| Texto largo | `TextAreaRow` (`TextArea` suelto) |
+| Fecha u hora | `PickerRow` (`PickerInput` suelto) |
+| Archivo | `FileRow` (`FileInput` suelto, también para soltar archivos) |
+| Buscar | `SearchInput` (no es una fila) |
+| Otro control | `FieldRow` + el control (`FieldInput` para un input suelto) |
+
+`HelperText` es la nota o el error fuera de una fila.
+
+## Listas y contenido
+
+| Necesito | Uso |
+|---|---|
+| Tarjeta que junta filas, con título y nota | `Group` |
+| Fila con ícono, título, descripción y algo al final | `Row` |
+| Fila con imagen cuadrada (portada, miniatura) | `ListRow` |
+| Grilla de portadas | `ItemGrid` + `GridItem` |
+| Título de una sección | `SectionTitle`; si se pliega, `Collapsible` |
+| Estado de algo (solo lectura) | `StatusChip` (si se toca, es `Chip`) |
+| Persona | `Avatar` |
+| Nada que mostrar | `EmptyState` |
+| Cargando | `RowSkeleton`, `GridItemSkeleton`, `Skeleton`; con `useSlowLoading` |
+| Texto de una línea que no cabe | `TextMarquee` |
+
+## Pantalla y capas
+
+| Necesito | Uso | No confundir con |
+|---|---|---|
+| Cabecera de pantalla | `ScreenHeader` | un `<h1>` con flecha propia |
+| Navegación principal | `NavBar` (sin router: tú dices la activa) | `Tabs` |
+| Hoja inferior o lateral | `Sheet`; desde código, `useOverlay().sheet(Componente, props)` | un `<dialog>` propio |
+| Aviso corto que se va solo | `showToast()` (con `<Toast />` montado) | `Snackbar` |
+| Aviso que se queda, con acción | `useOverlay().snackbar()` (con `<SnackbarOutlet />`) | `Toast` |
+
+## Se montan una vez, en la raíz de la app
+
+`<OverlayProvider>` (envuelve la app), `<Toast />`, `<TooltipHost />` y, si hay snackbars sobre una barra, `<SnackbarOutlet />`.
+
+## Hooks y utilidades
+
+`useDrag`, `useTap`, `usePill`, `useAnimatedHeight`, `useDebouncedValue`, `usePolling`, `useSlowLoading` · `relativeTime`, `errorMessage`, `mapWithConcurrency`, `sheetCloseMs`.
+
+## Reglas al usarlos
+
+- Colores, espacios, radios y duraciones salen de variables (`--space-*`, `--radius-*`, `--line`, `--border`…), no de números sueltos.
+- Con flex o grid, `gap`; no márgenes. Un margen negativo es señal de que algo está mal armado.
+- `--line` separa o contiene; `--border` es el contorno de lo que se toca o se escribe.
+- En una misma línea, controles del mismo tamaño (`sm`, `md`, `lg`).
+- La navegación la decide la app: los componentes solo avisan (`onSelect`, `onBack`).

@@ -1,0 +1,10 @@
+@layer reset, ui;
+@layer ui.tokens, ui.theme, ui.components;
+
+@layer ui.components {
+  /* ocupa lo que deja la etiqueta, a la altura de la fila */
+  .control {
+    flex: 1;
+    align-self: stretch;
+  }
+}

@@ -1,0 +1,32 @@
+@layer reset, ui;
+@layer ui.tokens, ui.theme, ui.components;
+
+@layer ui.components {
+  .skeleton {
+    display: block;
+    width: var(--skeleton-w, 100%);
+    height: var(--skeleton-h, var(--font-size-md));
+    border-radius: var(
+      --skeleton-r,
+      min(var(--radius-surface), var(--space-1))
+    );
+    background: var(--surface-inset);
+    animation: pulse 1.2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%,
+    100% {
+      opacity: 0.5;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .skeleton {
+      animation: none;
+    }
+  }
+}

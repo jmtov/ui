@@ -1,0 +1,85 @@
+@layer reset, ui;
+@layer ui.tokens, ui.theme, ui.components;
+
+@layer ui.components {
+  /* Normal: columna centrada. */
+  .root {
+    --empty-icon-size: 2rem;
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    gap: var(--space-2);
+    padding: var(--space-6) var(--space-5);
+  }
+
+  .title {
+    margin: 0;
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .description {
+    margin: 0;
+    font-size: var(--font-size-sm);
+    color: var(--muted);
+  }
+
+  .icon {
+    display: inline-flex;
+    width: var(--empty-icon-size);
+    height: var(--empty-icon-size);
+    color: var(--muted);
+  }
+
+  .icon svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* sin compactar, todo cuelga de la columna centrada */
+  .body {
+    display: contents;
+  }
+
+  .text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  /* Compacta: ícono al lado, texto en medio y acción al final. Todo con gap: lo
+     que no está no deja hueco. */
+  .compact {
+    --empty-icon-size: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    text-align: left;
+    padding: var(--space-4);
+  }
+
+  .compact .icon {
+    flex: none;
+  }
+
+  /* si la acción no cabe al lado del texto, baja */
+  .compact .body {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+    min-width: 0;
+  }
+
+  .compact .text {
+    flex: 1 1 10rem;
+    gap: 0;
+    min-width: 0;
+  }
+
+  .compact .title,
+  .compact .description {
+    font-size: var(--font-size-sm);
+  }
+}

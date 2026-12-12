@@ -1,0 +1,79 @@
+@layer reset, ui;
+@layer ui.tokens, ui.theme, ui.components;
+
+@layer ui.components {
+  /* Mismo lenguaje que TextField: pill, --card, --line. */
+  .field {
+    position: relative;
+    display: flex;
+    align-items: center;
+    border-radius: var(--search-radius, var(--radius-action));
+    background-color: var(--surface-glass);
+    -webkit-backdrop-filter: var(--surface-glass-filter);
+    backdrop-filter: var(--surface-glass-filter);
+  }
+
+  .icon {
+    position: absolute;
+    left: 0.9rem;
+    display: inline-flex;
+    color: var(--muted);
+    pointer-events: none;
+  }
+
+  .icon svg {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .input {
+    flex: 1;
+    min-width: 0;
+    box-sizing: border-box;
+    min-height: var(--control-size-md);
+    padding: var(--space-1) calc(var(--space-1) * 9);
+    border: var(--border-w) solid var(--border);
+    border-radius: var(--search-radius, var(--radius-action));
+    color: var(--fg);
+    font: inherit;
+    /* 16px o más: con menos, iOS hace zoom al enfocar */
+    font-size: max(1rem, var(--font-size-md));
+    background-color: transparent;
+    appearance: none;
+  }
+
+  .field--sm > .input {
+    min-height: var(--control-size-sm);
+    font-size: max(1rem, var(--font-size-sm));
+  }
+
+  .field--lg > .input {
+    min-height: var(--control-size-lg);
+    font-size: max(1rem, var(--font-size-lg));
+  }
+
+  /* el navegador dibuja su propia "x" en type=search; se usa la de arriba */
+  .input::-webkit-search-cancel-button {
+    appearance: none;
+  }
+
+  .input::placeholder {
+    color: var(--muted);
+  }
+
+  .clear {
+    position: absolute;
+    right: 0.6rem;
+    display: inline-flex;
+    padding: var(--space-1);
+    border: none;
+    background: none;
+    color: var(--muted);
+    cursor: pointer;
+  }
+
+  .clear svg {
+    width: 1rem;
+    height: 1rem;
+  }
+}

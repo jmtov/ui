@@ -1,0 +1,19 @@
+@layer reset, ui;
+@layer ui.tokens, ui.theme, ui.components;
+
+@layer ui.components {
+  /* la etiqueta ocupa su altura de fila y se alinea arriba */
+  .label {
+    display: flex;
+    align-self: flex-start;
+    align-items: center;
+    min-height: var(--row-line);
+  }
+
+  /* el deslizador ocupa lo que sobra; su línea mide lo que la fila */
+  .control {
+    flex: 1 1 0;
+    min-width: 0;
+    --slider-line: var(--row-line);
+  }
+}
