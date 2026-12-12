@@ -36,6 +36,8 @@ Todo el CSS de la lib va en `@layer ui`, debajo de `@layer reset`: `reset < ui <
 
 ```css
 @layer reset {
+  body { box-sizing: border-box; }
+  *, *::before, *::after { box-sizing: inherit; }
   button, input, textarea { font: inherit; color: inherit; }
 }
 ```
@@ -72,7 +74,7 @@ bun run dev      # https://ui.casita.test (por dev-proxy) o http://localhost:422
 bun run visual   # qué estilos cambiaron contra HEAD (o `bun run visual <ref>`)
 ```
 
-Compila directo desde `src/` (no pasa por `node_modules` de ninguna app, así que no hay caché de Vite que engañe ni hace falta publicar un tag para probar). Una página por familia en `playground/scenarios/`: componentes (todos los botones, chips, campo, barra, encabezado y fila deslizable, para ver el efecto del tema), sheets (simple, pantalla completa, con campo, contenido que se vacía al cerrar, montado solo mientras está abierto, anidado, abrir/cerrar rápido, `overlay.sheet`), menús y confirmaciones. Arriba se elige el tema (ui, colaboradocs claro u oscuro; también con `?tema=`) y hay controles para tunear en vivo la forma (radios, texto, espaciado, o cualquier variable por nombre, para probar el override de un componente), el movimiento (duración y curvas), un preset «Cuadrado», cámara lenta y simular «reducir movimiento». Cuando un comportamiento tenga un caso nuevo (algo que falló en una app), súmalo como escenario. No se publica (`files` solo incluye `src`).
+Compila directo desde `src/` (no pasa por `node_modules` de ninguna app, así que no hay caché de Vite que engañe ni hace falta publicar un tag para probar). Una página por familia en `playground/scenarios/`: componentes (todos los botones, chips, campo, barra, encabezado y fila deslizable, para ver el efecto del tema), sheets (simple, pantalla completa, con campo, contenido que se vacía al cerrar, montado solo mientras está abierto, anidado, abrir/cerrar rápido, `overlay.sheet`), menús y confirmaciones. Arriba, «Tema…» abre una hoja con los presets (ui, colaboradocs claro u oscuro; también con `?tema=`), cada variable editable y la marca de las que la lib no usa; sirve para tunear en vivo la forma (radios, texto, espaciado, o cualquier variable por nombre, para probar el override de un componente), el movimiento (duración y curvas), un preset «Cuadrado», cámara lenta y simular «reducir movimiento». Cuando un comportamiento tenga un caso nuevo (algo que falló en una app), súmalo como escenario. No se publica (`files` solo incluye `src`).
 
 ## Medir el avance
 

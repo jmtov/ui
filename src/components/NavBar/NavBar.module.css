@@ -38,13 +38,17 @@
     position: absolute;
     inset-block: var(--space-1);
     left: 0;
-    /* el ancho que llega es el del contenido: el relleno lo ensancha a los dos lados */
-    box-sizing: content-box;
-    padding-inline: var(--pill-grow);
-    margin-left: calc(-1 * var(--pill-grow));
+    pointer-events: none;
+  }
+
+  /* El ancho que llega es el del contenido: el fondo sobresale a los dos lados.
+     Sin `padding` ni `box-sizing`, que un `* { box-sizing }` de la app pisaría. */
+  .pill::before {
+    content: "";
+    position: absolute;
+    inset: 0 calc(-1 * var(--pill-grow));
     border-radius: var(--navbar-inner-radius);
     background: var(--surface-hover-strong);
-    pointer-events: none;
   }
 
   .pill[data-animated] {

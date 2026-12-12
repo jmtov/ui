@@ -44,7 +44,7 @@ const PROPS = [
   'backdrop-filter',
   'stroke-width',
 ];
-const MAX_LINES = 30;
+const MAX_LINES = Number(process.env.VISUAL_LINES ?? 30);
 const SETTLE_MS = 80;
 
 // El Chromium que Playwright ya haya bajado, aunque sea de otra versión: así no
@@ -124,9 +124,7 @@ async function snapshot(browser, url) {
   // los botones que abren cosas: los de los escenarios, no los del playground
   const triggers = () =>
     page
-      .locator(
-        '.pg button:not(.pg__nav button):not(.pg__card:has(.pg__tuning) button)',
-      )
+      .locator('.pg button:not(.pg__nav button)')
       // los de las capas cerradas están en el DOM y cada intento espera en vano
       .filter({ visible: true });
   for (const theme of THEMES) {
