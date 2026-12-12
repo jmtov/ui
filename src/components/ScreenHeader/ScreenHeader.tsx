@@ -21,13 +21,17 @@ export default function ScreenHeader(props: ScreenHeaderProps) {
 
   return (
     <header
+      data-part="screen-header"
       class={`${styles.header} ${styles[`header--${size()}`]} ${props.className ?? ''}`}
       classList={{
         [styles['header--sticky']]: props.sticky,
         [styles['header--transparent']]: !scrolled(),
       }}
     >
-      <div class={`${styles.content} ${props.contentClassName ?? ''}`}>
+      <div
+        data-part="screen-header-content"
+        class={`${styles.content} ${props.contentClassName ?? ''}`}
+      >
         <Show when={props.onBack}>
           {(onBack) => (
             <IconButton label="Volver" size="sm" onClick={() => onBack()()}>

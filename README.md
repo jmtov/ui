@@ -16,6 +16,8 @@ import '@enrique/ui/themes/dark.css'; // solo si la app usa el tema oscuro
 import { Button, Sheet } from '@enrique/ui';
 ```
 
+La app ajusta una pieza desde su CSS por `data-part` (`[data-part='screen-header']`, `[data-part='screen-header-content']`), sin envolver el componente para pasarle clases.
+
 `Sheet` es una superficie sin margen lateral: cada elemento de su contenido pone el suyo (`padding-inline: var(--gutter)`).
 
 Montar `<TooltipHost />` una vez en `App` (lo usan `Button` e `IconButton` con `label`).
