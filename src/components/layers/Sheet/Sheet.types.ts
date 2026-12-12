@@ -5,6 +5,8 @@ export type SheetProps = {
   onClose: () => void;
   title?: string;
   subtitle?: string;
+  /** El título solo para lectores de pantalla: el contenido ya lo muestra. */
+  titleHidden?: boolean;
   icon?: JSX.Element;
   headerRight?: JSX.Element;
   fullScreen?: boolean;

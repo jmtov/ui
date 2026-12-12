@@ -24,6 +24,10 @@ export default {
       value: raw('cubic-bezier(0.4, 0, 0.2, 1)'),
     },
     '--sheet-radius': { use: 'Redondeo de arriba', unit: 'rem', step: 0.25 },
+    '--sheet-max-width': {
+      use: 'Ancho máximo al salir por abajo',
+      unit: 'rem',
+    },
     '--sheet-width': { use: 'Ancho al salir por la derecha', unit: 'rem' },
     '--sheet-icon-radius': { use: 'Redondeo del ícono', unit: 'rem' },
   },

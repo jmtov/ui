@@ -19,6 +19,7 @@ export default function Sheet(props: SheetProps) {
   const isOpen = () => props.open;
   const title = retainWhileOpen(isOpen, () => props.title);
   const subtitle = retainWhileOpen(isOpen, () => props.subtitle);
+  const titleHidden = retainWhileOpen(isOpen, () => props.titleHidden);
   const fullScreen = retainWhileOpen(isOpen, () => props.fullScreen);
   const edgeToEdge = retainWhileOpen(isOpen, () => props.edgeToEdge);
   const side = retainWhileOpen(isOpen, () => props.side ?? 'bottom');
@@ -78,6 +79,7 @@ export default function Sheet(props: SheetProps) {
         [styles['sheet--right']]: side() === 'right',
       }}
       style={style()}
+      data-part="sheet"
       data-side={side()}
       data-keyboard={keyboard() > 0 ? '' : undefined}
       aria-label={title()}
@@ -100,12 +102,20 @@ export default function Sheet(props: SheetProps) {
           <Show when={icon()}>
             <span class={styles.sheet__icon}>{icon()}</span>
           </Show>
-          <div class={styles.sheet__titles}>
+          <div class={styles.sheet__titles} data-part="sheet-titles">
             <Show when={title()}>
-              <h2 class={styles.sheet__title}>{title()}</h2>
+              <h2
+                class={styles.sheet__title}
+                classList={{ [styles['sheet__title--hidden']]: titleHidden() }}
+                data-part="sheet-title"
+              >
+                {title()}
+              </h2>
             </Show>
             <Show when={subtitle()}>
-              <p class={styles.sheet__subtitle}>{subtitle()}</p>
+              <p class={styles.sheet__subtitle} data-part="sheet-subtitle">
+                {subtitle()}
+              </p>
             </Show>
           </div>
           <Show when={headerRight() || closable()}>
@@ -119,7 +129,7 @@ export default function Sheet(props: SheetProps) {
           </Show>
         </div>
       </div>
-      <div ref={setBodyRef} class={styles.sheet__body}>
+      <div ref={setBodyRef} class={styles.sheet__body} data-part="sheet-body">
         {body()}
       </div>
     </dialog>

@@ -9,7 +9,7 @@
     inset: 0;
     z-index: var(--z-sheet);
     width: 100%;
-    max-width: clamp(400px, 80vw, 500px);
+    max-width: var(--sheet-max-width, clamp(400px, 80vw, 500px));
     height: fit-content;
     max-height: calc(100vh - env(safe-area-inset-top, 0px) - 6rem);
     margin: auto auto 0;
@@ -164,6 +164,16 @@
   .sheet__titles {
     min-width: 0;
   }
+  /* se queda para el lector de pantalla, sin verse ni ocupar sitio */
+  .sheet__title.sheet__title--hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    white-space: nowrap;
+    clip-path: inset(50%);
+  }
+
   .sheet__aside {
     display: flex;
     flex-direction: row-reverse;
