@@ -3,6 +3,7 @@ import { Button, useOverlay } from '../src';
 import { log } from './log';
 import Components from './scenarios/components';
 import Confirms from './scenarios/confirms';
+import Fields from './scenarios/fields';
 import Menus from './scenarios/menus';
 import Sheets from './scenarios/sheets';
 import ThemeSheet from './ThemeSheet';
@@ -13,6 +14,7 @@ const PAGES: Record<string, () => JSX.Element> = {
   sheets: Sheets,
   menús: Menus,
   confirmaciones: Confirms,
+  campos: Fields,
 };
 
 const fromHash = () => {

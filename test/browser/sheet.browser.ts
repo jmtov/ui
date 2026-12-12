@@ -1,62 +1,24 @@
 // `Sheet` en un navegador de verdad: capa superior, foco y toques no existen en
 // la prueba de servidor. `bun run test:browser` (BROWSER_ENGINE=webkit para Safari).
 import { afterAll, beforeAll, beforeEach, expect, test } from 'bun:test';
-import { existsSync, readdirSync } from 'node:fs';
-import { homedir } from 'node:os';
-import path from 'node:path';
-import { type Browser, chromium, type Page, webkit } from 'playwright-core';
-import { createServer, type ViteDevServer } from 'vite';
-import solid from 'vite-plugin-solid';
+import type { Page } from 'playwright-core';
+import { type BrowserEnv, startBrowser } from './setup';
 
-const ROOT = path.join(import.meta.dir, '../..');
 /** Más que la salida de la hoja. */
 const SETTLE_MS = 600;
 
-let server: ViteDevServer;
-let browser: Browser;
+let env: BrowserEnv;
 let page: Page;
 let url: string;
 
-// el Chromium que Playwright ya haya bajado, aunque sea de otra versión
-function cachedChromium() {
-  const cache = path.join(homedir(), 'Library/Caches/ms-playwright');
-  if (!existsSync(cache)) return undefined;
-  const newest = readdirSync(cache)
-    .filter((name) => name.startsWith('chromium_headless_shell-'))
-    .sort()
-    .at(-1);
-  if (!newest) return undefined;
-  const binary = path.join(
-    cache,
-    newest,
-    'chrome-headless-shell-mac-arm64/chrome-headless-shell',
-  );
-  return existsSync(binary) ? binary : undefined;
-}
-
 beforeAll(async () => {
-  server = await createServer({
-    configFile: false,
-    root: path.join(import.meta.dir, 'fixture'),
-    plugins: [solid()],
-    logLevel: 'error',
-    server: { port: 0, host: '127.0.0.1', fs: { allow: [ROOT] } },
-  });
-  await server.listen();
-  const address = server.httpServer?.address();
-  if (!address || typeof address === 'string') throw new Error('sin puerto');
-  url = `http://127.0.0.1:${address.port}/`;
-  browser =
-    process.env.BROWSER_ENGINE === 'webkit'
-      ? await webkit.launch()
-      : await chromium.launch({ executablePath: cachedChromium() });
-  page = await browser.newPage({ viewport: { width: 390, height: 780 } });
-  page.setDefaultTimeout(2000);
+  env = await startBrowser();
+  page = env.page;
+  url = env.url;
 }, 30_000);
 
 afterAll(async () => {
-  await browser?.close();
-  await server?.close();
+  await env?.close();
 });
 
 beforeEach(async () => {
