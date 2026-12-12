@@ -1,5 +1,5 @@
-import ConfirmDialog from '../../../components/layers/ConfirmDialog/ConfirmDialog';
-import type { ConfirmLayer } from '../../overlay.types';
+import type { ConfirmLayer } from '../../../overlay/overlay.types';
+import ConfirmDialog from './ConfirmDialog';
 
 export default function ConfirmLayerView(props: { layer: ConfirmLayer }) {
   return (

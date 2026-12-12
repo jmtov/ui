@@ -3,9 +3,9 @@
 // navegación); varios a la vez quedan en columna. Sin uno montado, el host
 // dibuja la misma pila flotando abajo de la pantalla (`SnackbarStack` suelto).
 import { For, onCleanup, onMount, useContext } from 'solid-js';
-import FollowTopSheet from '../topSheet/FollowTopSheet';
-import { topSheet } from '../topSheet/topSheet.store';
-import SnackbarLayerView from './layers/SnackbarLayerView/SnackbarLayerView';
+import FollowTopSheet from '../../../topSheet/FollowTopSheet';
+import { topSheet } from '../../../topSheet/topSheet.store';
+import SnackbarLayerView from './SnackbarLayerView';
 import styles from './SnackbarOutlet.module.css';
 import { SnackbarRegionContext } from './snackbar.context';
 

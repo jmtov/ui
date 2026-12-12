@@ -301,8 +301,8 @@ const layers = {
     open: openMenu,
     gone: { selector: '[data-part=menu]' },
     close: () => page.keyboard.press('Escape'),
-    // usa el tiempo de salida de la hoja
-    ms: 240,
+    // --menu-duration (350ms) + 40
+    ms: 390,
   },
 };
 

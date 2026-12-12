@@ -124,7 +124,7 @@
     --ease: ease;
     /* Desplazamientos */
     --ease-smooth: cubic-bezier(0.25, 1, 0.5, 1);
-    /* MenuLayerView. */
+    /* MenuPanel. */
     /* Entrada y salida del panel */
     --menu-duration: calc(var(--duration-slow) * 1.4);
     /* Sheet. */

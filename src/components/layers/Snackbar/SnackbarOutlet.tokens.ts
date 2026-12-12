@@ -1,4 +1,4 @@
-import type { ComponentTokens } from '../theme/theme.types';
+import type { ComponentTokens } from '../../../theme/theme.types';
 
 export default {
   component: 'SnackbarOutlet',

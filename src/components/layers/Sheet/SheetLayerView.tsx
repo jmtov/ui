@@ -1,7 +1,7 @@
 // Monta el componente de un sheet abierto con `overlay.sheet`. Le pasa sus
 // props más `open`/`onClose`/`close`; el dibujo (Sheet) es del componente.
 import { Dynamic } from 'solid-js/web';
-import type { SheetLayer } from '../../overlay.types';
+import type { SheetLayer } from '../../../overlay/overlay.types';
 
 export default function SheetLayerView(props: { layer: SheetLayer }) {
   return (

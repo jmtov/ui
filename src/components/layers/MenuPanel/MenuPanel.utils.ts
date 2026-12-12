@@ -1,4 +1,4 @@
-import type { MenuPlacement } from './MenuLayerView.types';
+import type { MenuPlacement } from './MenuPanel.types';
 
 export interface PlaceMenuInput {
   anchorTop: number;

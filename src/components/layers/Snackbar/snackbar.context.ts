@@ -1,5 +1,5 @@
 import { type Accessor, createContext } from 'solid-js';
-import type { SnackbarLayer } from './overlay.types';
+import type { SnackbarLayer } from '../../../overlay/overlay.types';
 
 // Interno: lo que necesitan SnackbarOutlet y el host para dibujar los avisos.
 export interface SnackbarRegion {

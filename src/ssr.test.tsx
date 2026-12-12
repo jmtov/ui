@@ -47,9 +47,14 @@ import SwitchRow from './components/fields/SwitchRow/SwitchRow';
 import TextAreaRow from './components/fields/TextAreaRow/TextAreaRow';
 import TextRow from './components/fields/TextRow/TextRow';
 import ConfirmDialog from './components/layers/ConfirmDialog/ConfirmDialog';
+import ConfirmLayerView from './components/layers/ConfirmDialog/ConfirmLayerView';
+import MenuPanel from './components/layers/MenuPanel/MenuPanel';
 import SelectSheet from './components/layers/SelectSheet/SelectSheet';
 import Sheet from './components/layers/Sheet/Sheet';
+import SheetLayerView from './components/layers/Sheet/SheetLayerView';
 import Snackbar from './components/layers/Snackbar/Snackbar';
+import SnackbarLayerView from './components/layers/Snackbar/SnackbarLayerView';
+import SnackbarOutlet from './components/layers/Snackbar/SnackbarOutlet';
 import Toast from './components/layers/Toast/Toast';
 import TooltipHost from './components/layers/TooltipHost/TooltipHost';
 import GridItem from './components/lists/GridItem/GridItem';
@@ -62,13 +67,8 @@ import PageTabs from './components/navigation/PageTabs/PageTabs';
 import ScreenHeader from './components/navigation/ScreenHeader/ScreenHeader';
 import TabContent from './components/navigation/TabContent/TabContent';
 import Tabs from './components/navigation/Tabs/Tabs';
-import ConfirmLayerView from './overlay/layers/ConfirmLayerView/ConfirmLayerView';
-import MenuLayerView from './overlay/layers/MenuLayerView/MenuLayerView';
-import SheetLayerView from './overlay/layers/SheetLayerView/SheetLayerView';
-import SnackbarLayerView from './overlay/layers/SnackbarLayerView/SnackbarLayerView';
 import OverlayHost from './overlay/OverlayHost';
 import OverlayProvider from './overlay/OverlayProvider';
-import SnackbarOutlet from './overlay/SnackbarOutlet';
 import FollowTopSheet from './topSheet/FollowTopSheet';
 
 const noop = () => {};
@@ -392,8 +392,8 @@ const cases: Record<string, () => JSX.Element> = {
       }}
     />
   ),
-  MenuLayerView: () => (
-    <MenuLayerView
+  MenuPanel: () => (
+    <MenuPanel
       layer={{
         kind: 'menu',
         id: 2,

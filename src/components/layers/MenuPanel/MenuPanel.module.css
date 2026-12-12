@@ -8,7 +8,7 @@
     margin: var(--space-1) 0;
     /* Debajo del trigger, alineado por el borde derecho (span hacia la
        izquierda) — el trigger suele vivir pegado a la derecha de la fila. Si
-       no cabe debajo, MenuLayerView lo pone encima (data-side) y acota su alto
+       no cabe debajo, MenuPanel lo pone encima (data-side) y acota su alto
        (--menu-max-height): lo que no cabe se desplaza. */
     position-area: bottom span-left;
     max-height: var(--menu-max-height, none);

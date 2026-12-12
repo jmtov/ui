@@ -32,3 +32,11 @@ export function snackbarCloseMs(): number {
   const exit = durationMs('--snackbar-out-duration', DEFAULT_SNACKBAR_OUT_MS);
   return exit > 0 ? exit + CLOSE_GRACE_MS : 0;
 }
+
+// El menú sale en lo que dura su transición (`--menu-duration`), no la de la hoja.
+const DEFAULT_MENU_MS = 350;
+
+export function menuCloseMs(): number {
+  const exit = durationMs('--menu-duration', DEFAULT_MENU_MS);
+  return exit > 0 ? exit + CLOSE_GRACE_MS : 0;
+}

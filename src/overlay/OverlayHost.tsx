@@ -10,14 +10,14 @@ import {
   Switch,
   useContext,
 } from 'solid-js';
+import ConfirmLayerView from '../components/layers/ConfirmDialog/ConfirmLayerView';
+import MenuPanel from '../components/layers/MenuPanel/MenuPanel';
+import SheetLayerView from '../components/layers/Sheet/SheetLayerView';
+import { SnackbarStack } from '../components/layers/Snackbar/SnackbarOutlet';
+import styles from '../components/layers/Snackbar/SnackbarOutlet.module.css';
+import { SnackbarRegionContext } from '../components/layers/Snackbar/snackbar.context';
 import FollowTopSheet from '../topSheet/FollowTopSheet';
-import ConfirmLayerView from './layers/ConfirmLayerView/ConfirmLayerView';
-import MenuLayerView from './layers/MenuLayerView/MenuLayerView';
-import SheetLayerView from './layers/SheetLayerView/SheetLayerView';
 import type { Layer } from './overlay.types';
-import { SnackbarStack } from './SnackbarOutlet';
-import styles from './SnackbarOutlet.module.css';
-import { SnackbarRegionContext } from './snackbar.context';
 
 export default function OverlayHost(props: { layers: Accessor<Layer[]> }) {
   const region = useContext(SnackbarRegionContext);
@@ -56,7 +56,7 @@ export default function OverlayHost(props: { layers: Accessor<Layer[]> }) {
             <Match when={layer.kind === 'menu' && layer}>
               {(menu) => (
                 <FollowTopSheet>
-                  <MenuLayerView layer={menu()} />
+                  <MenuPanel layer={menu()} />
                 </FollowTopSheet>
               )}
             </Match>

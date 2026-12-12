@@ -2,7 +2,7 @@ import type { ComponentTokens } from '../../../theme/theme.types';
 import { ms, times } from '../../../theme/values.utils';
 
 export default {
-  component: 'MenuLayerView',
+  component: 'MenuPanel',
   tokens: {
     '--menu-duration': {
       use: 'Entrada y salida del panel',

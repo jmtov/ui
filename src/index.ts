@@ -133,6 +133,7 @@ export type {
   SnackbarProps,
   SnackbarTone,
 } from './components/layers/Snackbar/Snackbar.types';
+export { default as SnackbarOutlet } from './components/layers/Snackbar/SnackbarOutlet';
 export { default as Toast } from './components/layers/Toast/Toast';
 export {
   hideToast,
@@ -184,7 +185,6 @@ export type {
   SnackbarHandle,
   SnackbarOptions,
 } from './overlay/overlay.types';
-export { default as SnackbarOutlet } from './overlay/SnackbarOutlet';
 export { useOverlay } from './overlay/useOverlay';
 export { errorMessage } from './utils/errorMessage';
 export { mapWithConcurrency } from './utils/mapWithConcurrency';

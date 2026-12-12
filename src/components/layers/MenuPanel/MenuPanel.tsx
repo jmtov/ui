@@ -2,7 +2,7 @@
 // (lo cuelga del botón que lo abrió). Es un popover "manual": cierra con tap
 // afuera y Esc a través del store, no del navegador, para no cerrar por
 // accidente otras capas abiertas debajo. Lo único que mide es el lado y el alto
-// disponibles (ver MenuLayerView.utils).
+// disponibles (ver MenuPanel.utils).
 
 import Check from 'lucide-solid/icons/check';
 import {
@@ -14,13 +14,13 @@ import {
   Show,
 } from 'solid-js';
 import { Dynamic } from 'solid-js/web';
-import type { MenuItem } from '../../../components/actions/Menu/Menu.types';
-import { menuAnchorName } from '../../overlay.constants';
-import type { MenuLayer } from '../../overlay.types';
-import styles from './MenuLayerView.module.css';
-import { ariaPressed, placeMenu } from './MenuLayerView.utils';
+import { menuAnchorName } from '../../../overlay/overlay.constants';
+import type { MenuLayer } from '../../../overlay/overlay.types';
+import type { MenuItem } from '../../actions/Menu/Menu.types';
+import styles from './MenuPanel.module.css';
+import { ariaPressed, placeMenu } from './MenuPanel.utils';
 
-export default function MenuLayerView(props: { layer: MenuLayer }) {
+export default function MenuPanel(props: { layer: MenuLayer }) {
   let menuRef: HTMLDivElement | undefined;
   const anchorName = menuAnchorName(props.layer.id);
   const [side, setSide] = createSignal<'bottom' | 'top'>('bottom');
