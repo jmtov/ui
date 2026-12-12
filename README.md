@@ -13,14 +13,16 @@ Se consume como **fuente** (sin build): la app que lo instala lo compila con su 
 ```ts
 import '@enrique/ui/tokens.css'; // una vez, en el entry
 import '@enrique/ui/themes/dark.css'; // solo si la app usa el tema oscuro
-import { Button, BottomSheet } from '@enrique/ui';
+import { Button, Sheet } from '@enrique/ui';
 ```
+
+`Sheet` es una superficie sin margen lateral: cada elemento de su contenido pone el suyo (`padding-inline: var(--gutter)`).
 
 Montar `<TooltipHost />` una vez en `App` (lo usan `Button` e `IconButton` con `label`).
 
 ## Qué hay
 
-- **Componentes:** BottomSheet, Button, Chip (toggle), ConfirmDialog, GridItem (celda de grilla con arte, título y acciones), IconButton, ListRow (fila con arte, título y subtítulo), NavBar (sin router: recibe los tabs, con su nombre bajo el ícono y un fondo que se desliza al activo), Tabs (segmentado de pocas opciones, con texto o solo ícono; con `children` es un selector de vistas, con el contenido debajo y el alto animado, y puede llevar su propio estado o ser controlado), PopoverMenu, ScreenHeader (título + volver + derecha, sticky con blur), SearchInput, Skeletons (`Bone`, `RowSkeleton`, `GridItemSkeleton`), StatusChip (lectura, con tonos), SwipeRow, Toast (`<Toast />` una vez en el layout y `showToast()` desde cualquier lado), TooltipHost.
+- **Componentes:** Sheet, Button, Chip (toggle), ConfirmDialog, GridItem (celda de grilla con arte, título y acciones), IconButton, ListRow (fila con arte, título y subtítulo), NavBar (sin router: recibe los tabs, con su nombre bajo el ícono y un fondo que se desliza al activo), Tabs (segmentado de pocas opciones, con texto o solo ícono; con `children` es un selector de vistas, con el contenido debajo y el alto animado, y puede llevar su propio estado o ser controlado), PopoverMenu, ScreenHeader (título + volver + derecha, sticky con blur), SearchInput, Skeletons (`Bone`, `RowSkeleton`, `GridItemSkeleton`), StatusChip (lectura, con tonos), SwipeRow, Toast (`<Toast />` una vez en el layout y `showToast()` desde cualquier lado), TooltipHost.
 - **Capas:** `OverlayProvider` + `useOverlay()` (menús, confirmaciones, sheets).
 - **Hooks:** `useDrag`, `useTap`, `usePill` (el fondo que se desliza hasta el activo), `useAnimatedHeight`, `useDebouncedValue`, `usePolling`, `useSlowLoading`.
 - **Utilidades:** `relativeTime`, `errorMessage`, `mapWithConcurrency`.
@@ -82,6 +84,7 @@ Compila directo desde `src/` (no pasa por `node_modules` de ninguna app, así qu
 - `package.json` lleva la condición `solid` en `exports`: es lo que le avisa a `vite-plugin-solid` que este paquete trae JSX para compilar con Solid (sin eso, el dev server lo trata como React y falla con «React is not defined»).
 - `bun test` compila el JSX en modo servidor (`test/preload.ts`). Todo componente nuevo se suma a `src/ssr.test.tsx` (la prueba falla si falta): en servidor no se toca el DOM.
 - Toda hoja CSS empieza con la declaración del orden de capas y va en `@layer ui.*` (lo comprueba `src/styles/layers.test.ts`).
+- Lo que solo pasa en un navegador (hojas, capas, foco) va en `test/browser`: `bun run test:browser`, o con `BROWSER_ENGINE=webkit`.
 - Imports **relativos** dentro del paquete (nada de `@/`: chocaría con el alias de la app).
 - Un componente entra acá si lo usan dos o más apps. Nada de dominio (finanzas, media).
 - Cambio visual → tag nuevo → bump en cada app.

@@ -1,16 +1,16 @@
-// Confirmación genérica para una acción destructiva — envuelve BottomSheet
-// (reusa su mecánica de popover/drag) en vez de armar un modal propio. No se
+// Confirmación genérica para una acción destructiva — envuelve Sheet (reusa su
+// mecánica de `<dialog>` y arrastre) en vez de armar un modal propio. No se
 // monta a mano: se pide con `useOverlay().confirm(...)` y lo dibuja el
 // OverlayHost (que maneja Esc).
 import { Show } from 'solid-js';
-import BottomSheet from '../BottomSheet/BottomSheet';
 import Button from '../Button/Button';
+import Sheet from '../Sheet/Sheet';
 import styles from './ConfirmDialog.module.css';
 import type { ConfirmDialogProps } from './ConfirmDialog.types';
 
 export default function ConfirmDialog(props: ConfirmDialogProps) {
   return (
-    <BottomSheet open={props.open} onClose={props.onClose} title={props.title}>
+    <Sheet open={props.open} onClose={props.onClose} title={props.title}>
       <div class={styles.dialog}>
         <Show when={props.message}>
           <p class={styles.message}>{props.message}</p>
@@ -37,6 +37,6 @@ export default function ConfirmDialog(props: ConfirmDialogProps) {
           </Button>
         </div>
       </div>
-    </BottomSheet>
+    </Sheet>
   );
 }

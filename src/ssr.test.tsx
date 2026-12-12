@@ -5,7 +5,6 @@ import { readdirSync } from 'node:fs';
 import { basename } from 'node:path';
 import type { JSX } from 'solid-js';
 import { renderToString } from 'solid-js/web';
-import BottomSheet from './components/BottomSheet/BottomSheet';
 import Button from './components/Button/Button';
 import Chip from './components/Chip/Chip';
 import ConfirmDialog from './components/ConfirmDialog/ConfirmDialog';
@@ -17,6 +16,7 @@ import NavBar from './components/NavBar/NavBar';
 import PopoverMenu from './components/PopoverMenu/PopoverMenu';
 import ScreenHeader from './components/ScreenHeader/ScreenHeader';
 import SearchInput from './components/SearchInput/SearchInput';
+import Sheet from './components/Sheet/Sheet';
 import Bone from './components/Skeletons/Bone/Bone';
 import GridItemSkeleton from './components/Skeletons/GridItem/GridItemSkeleton';
 import RowSkeleton from './components/Skeletons/Row/RowSkeleton';
@@ -34,16 +34,18 @@ import SnackbarLayerView from './overlay/layers/SnackbarLayerView/SnackbarLayerV
 import OverlayHost from './overlay/OverlayHost';
 import OverlayProvider from './overlay/OverlayProvider';
 import SnackbarOutlet from './overlay/SnackbarOutlet';
+import FollowTopSheet from './topSheet/FollowTopSheet';
 
 const noop = () => {};
 const yes = () => true;
 
 const cases: Record<string, () => JSX.Element> = {
-  BottomSheet: () => (
-    <BottomSheet open title="Hoja" onClose={noop}>
+  Sheet: () => (
+    <Sheet open title="Hoja" onClose={noop}>
       <input />
-    </BottomSheet>
+    </Sheet>
   ),
+  FollowTopSheet: () => <FollowTopSheet>x</FollowTopSheet>,
   Button: () => <Button label="Guardar">Guardar</Button>,
   Chip: () => <Chip onClick={noop}>Chip</Chip>,
   ConfirmDialog: () => (

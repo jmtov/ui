@@ -10,6 +10,7 @@ import {
   Switch,
   useContext,
 } from 'solid-js';
+import FollowTopSheet from '../topSheet/FollowTopSheet';
 import ConfirmLayerView from './layers/ConfirmLayerView/ConfirmLayerView';
 import MenuLayerView from './layers/MenuLayerView/MenuLayerView';
 import SheetLayerView from './layers/SheetLayerView/SheetLayerView';
@@ -27,7 +28,10 @@ export default function OverlayHost(props: { layers: Accessor<Layer[]> }) {
     const top = props
       .layers()
       .findLast((layer) => layer.kind !== 'snackbar' && layer.open());
-    top?.cancel();
+    if (!top) return;
+    // que el mismo Escape no cierre además la hoja `<dialog>` de debajo
+    event.preventDefault();
+    top.cancel();
   }
 
   onMount(() => {
@@ -38,7 +42,9 @@ export default function OverlayHost(props: { layers: Accessor<Layer[]> }) {
   return (
     <>
       <Show when={region && !region.hasOutlet()}>
-        <SnackbarStack class={styles.floating} />
+        <FollowTopSheet>
+          <SnackbarStack class={styles.floating} />
+        </FollowTopSheet>
       </Show>
       <For each={props.layers()}>
         {(layer) => (
@@ -47,7 +53,11 @@ export default function OverlayHost(props: { layers: Accessor<Layer[]> }) {
               {(confirm) => <ConfirmLayerView layer={confirm()} />}
             </Match>
             <Match when={layer.kind === 'menu' && layer}>
-              {(menu) => <MenuLayerView layer={menu()} />}
+              {(menu) => (
+                <FollowTopSheet>
+                  <MenuLayerView layer={menu()} />
+                </FollowTopSheet>
+              )}
             </Match>
             <Match when={layer.kind === 'sheet' && layer}>
               {(sheet) => <SheetLayerView layer={sheet()} />}

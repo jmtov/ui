@@ -44,7 +44,7 @@ body {
   font-size: var(--font-size-xl);
 }
 
-.pg h2 {
+.pg__heading {
   margin: 1.5rem 0 0.5rem;
   font-size: var(--font-size-sm);
   letter-spacing: 0.06em;
@@ -126,12 +126,14 @@ body {
 
 /* La hoja del tema no oscurece ni tapa: hay que ver lo que se edita. Es, de
    paso, lo que haría una app para ajustar una hoja de la lib. */
-[popover]:has(.pg__theme) {
+dialog:has(.pg__theme) {
   --scrim: transparent;
+  max-height: 55dvh;
 }
 
-[popover]:has(.pg__theme) > div {
-  max-height: 55dvh;
+/* el margen lateral del contenido de una hoja: lo pone cada elemento */
+.pg__inset {
+  padding-inline: var(--gutter);
 }
 
 .pg__theme {

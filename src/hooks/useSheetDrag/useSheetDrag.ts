@@ -4,13 +4,13 @@ import {
   SHEET_DISMISS_FRACTION,
   SHEET_FLING_VELOCITY,
   SHEET_RUBBER_BAND,
-} from './useBottomSheet.constants';
+} from './useSheetDrag.constants';
 
 // Portado de ha-pwa: arrastre-para-descartar en eje Y para un bottom sheet
 // parcial. El snap-back / slide-out son transiciones CSS del componente;
 // este hook solo reporta `offset` mientras el dedo está abajo.
 
-export interface UseBottomSheetOptions {
+export interface UseSheetDragOptions {
   handle: () => HTMLElement | undefined;
   height: () => number;
   onDismiss: () => void;
@@ -19,12 +19,12 @@ export interface UseBottomSheetOptions {
   onStart?: (e: PointerEvent) => boolean | undefined;
 }
 
-export interface BottomSheet {
+export interface SheetDrag {
   offset: Accessor<number>;
   dragging: Accessor<boolean>;
 }
 
-export function useBottomSheet(options: UseBottomSheetOptions): BottomSheet {
+export function useSheetDrag(options: UseSheetDragOptions): SheetDrag {
   const [offset, setOffset] = createSignal(0);
   const [dragging, setDragging] = createSignal(false);
 

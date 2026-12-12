@@ -4,6 +4,7 @@
 // lo último que se abrió.
 
 import { createEffect } from 'solid-js';
+import FollowTopSheet from '../../topSheet/FollowTopSheet';
 import styles from './Toast.module.css';
 import { toast } from './Toast.store';
 
@@ -19,15 +20,17 @@ export default function Toast() {
   });
 
   return (
-    <div
-      ref={el}
-      popover="manual"
-      class={styles.toast}
-      classList={{ [styles['toast--error']]: toast()?.tone === 'error' }}
-      role="status"
-      aria-live="polite"
-    >
-      {toast()?.text}
-    </div>
+    <FollowTopSheet>
+      <div
+        ref={el}
+        popover="manual"
+        class={styles.toast}
+        classList={{ [styles['toast--error']]: toast()?.tone === 'error' }}
+        role="status"
+        aria-live="polite"
+      >
+        {toast()?.text}
+      </div>
+    </FollowTopSheet>
   );
 }

@@ -1,5 +1,5 @@
 import { createSignal, For, Show } from 'solid-js';
-import { BottomSheet, Button, type SheetLayerProps } from '../src';
+import { Button, Sheet, type SheetLayerProps } from '../src';
 import { setTheme, THEMES, type ThemeName, theme } from './theme';
 import { TOKENS } from './tokens';
 
@@ -59,14 +59,14 @@ export default function ThemeSheet(props: SheetLayerProps) {
     TOKENS.filter((token) => token.name.includes(filter().trim()));
 
   return (
-    <BottomSheet
+    <Sheet
       open={props.open}
       onClose={props.onClose}
       title="Tema"
       subtitle={`${TOKENS.length} variables, ${UNUSED} sin uso en la lib`}
       autofocus={false}
     >
-      <div class="pg__theme">
+      <div class="pg__theme pg__inset">
         <div class="pg__row">
           <For each={Object.keys(THEMES) as ThemeName[]}>
             {(name) => (
@@ -113,6 +113,6 @@ export default function ThemeSheet(props: SheetLayerProps) {
           {() => <For each={shown()}>{(token) => <Token {...token} />}</For>}
         </For>
       </div>
-    </BottomSheet>
+    </Sheet>
   );
 }

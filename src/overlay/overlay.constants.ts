@@ -1,5 +1,5 @@
 // Cuánto sigue montada una capa tras cerrarse, para que se vea su salida: lo
-// que dura la salida del BottomSheet (`--sheet-duration` por
+// que dura la salida del Sheet (`--sheet-duration` por
 // `--sheet-exit-ratio`, en tokens.css, son la única fuente) más un margen. Se lee del CSS en cada cierre, así que
 // tunearla ahí basta, y con «reducir movimiento» (0ms) se desmonta al instante.
 const CLOSE_GRACE_MS = 40;
