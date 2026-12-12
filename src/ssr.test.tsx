@@ -18,6 +18,7 @@ import NavBar from './components/NavBar/NavBar';
 import PopoverMenu from './components/PopoverMenu/PopoverMenu';
 import ScreenHeader from './components/ScreenHeader/ScreenHeader';
 import SearchInput from './components/SearchInput/SearchInput';
+import SegmentedControl from './components/SegmentedControl/SegmentedControl';
 import Sheet from './components/Sheet/Sheet';
 import Bone from './components/Skeletons/Bone/Bone';
 import GridItemSkeleton from './components/Skeletons/GridItem/GridItemSkeleton';
@@ -56,6 +57,14 @@ const cases: Record<string, () => JSX.Element> = {
   ),
   FieldRow: () => <FieldRow label="Fila">x</FieldRow>,
   TextRow: () => <TextRow label="Nombre" value="Luz" onInput={noop} />,
+  SegmentedControl: () => (
+    <SegmentedControl
+      label="Vista"
+      options={[{ id: 'a', name: 'A' }]}
+      value="a"
+      onChange={noop}
+    />
+  ),
   Button: () => <Button label="Guardar">Guardar</Button>,
   Chip: () => <Chip onClick={noop}>Chip</Chip>,
   ConfirmDialog: () => (

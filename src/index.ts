@@ -26,6 +26,11 @@ export type {
   ScreenHeaderSize,
 } from './components/ScreenHeader/ScreenHeader.types';
 export { default as SearchInput } from './components/SearchInput/SearchInput';
+export { default as SegmentedControl } from './components/SegmentedControl/SegmentedControl';
+export type {
+  SegmentedControlProps,
+  SegmentedOption,
+} from './components/SegmentedControl/SegmentedControl.types';
 export { default as Sheet } from './components/Sheet/Sheet';
 export type { SheetProps } from './components/Sheet/Sheet.types';
 export { default as Bone } from './components/Skeletons/Bone/Bone';
