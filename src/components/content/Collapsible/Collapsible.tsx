@@ -26,11 +26,17 @@ export default function Collapsible(props: CollapsibleProps) {
       ref={flip.rootRef}
       class={[styles.collapsible, props.class].filter(Boolean).join(' ')}
       data-part="collapsible"
+      // con nombre, la sección es una región a la que se puede saltar
+      aria-labelledby={`${id}-title`}
       data-open={flip.initial ? '' : undefined}
       data-inset={props.inset ? '' : undefined}
     >
       <div class={styles.header} data-part="collapsible-header">
-        <Dynamic component={props.as ?? 'h2'} class={styles.heading}>
+        <Dynamic
+          component={props.as ?? 'h2'}
+          id={`${id}-title`}
+          class={styles.heading}
+        >
           <button
             type="button"
             class={styles.toggle}

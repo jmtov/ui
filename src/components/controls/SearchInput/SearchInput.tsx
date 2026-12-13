@@ -38,6 +38,7 @@ export default function SearchInput(props: SearchInputProps) {
         <button
           type="button"
           class={styles.clear}
+          data-part="search-clear"
           aria-label={`Limpiar ${(props.label ?? 'búsqueda').toLowerCase()}`}
           onClick={() => props.onInput('')}
         >

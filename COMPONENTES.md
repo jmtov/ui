@@ -23,7 +23,7 @@
 
 | Necesito | Uso | No confundir con |
 |---|---|---|
-| Cambiar **lo que se ve** | `Tabs` (pocas, en una barra) o `PageTabs` (pestañas de carpeta, para secciones de una página); contenido animado con `TabContent` | `SegmentedControl` |
+| Cambiar **lo que se ve** | `Tabs` (pocas, en una barra) o `PageTabs` (pestañas de carpeta, para secciones de una página; con `href` son enlaces); contenido animado con `TabContent` | `SegmentedControl` |
 | Elegir **un valor** en un formulario, pocas opciones | `SegmentedRow` (`SegmentedControl` suelto) | `Tabs` |
 | Prender y apagar varias, independientes | `ChipsRow` (`ChipGroup`; una sola: `Chip`) | checkboxes en fila |
 | Elegir de una lista larga, o crear/editar opciones | `SelectRow` (abre `SelectSheet`) | un `<select>` |
