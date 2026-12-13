@@ -26,6 +26,7 @@ export default function SelectRow(props: SelectRowProps) {
       label={props.label}
       icon={props.icon}
       as="button"
+      popup="dialog"
       class={props.class}
       error={props.error}
       hint={props.hint}

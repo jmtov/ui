@@ -34,12 +34,15 @@ interface FieldRowBase {
 export interface FieldRowButtonProps extends FieldRowBase {
   as: 'button';
   onClick?: (event: MouseEvent) => void;
+  /** Si al tocarla abre una hoja o un menú (para quien lee la pantalla). */
+  popup?: 'dialog' | 'menu';
 }
 
 // sin as='button' no hay onClick: el tipo lo impide
 export interface FieldRowStaticProps extends FieldRowBase {
   as?: Exclude<FieldRowAs, 'button'>; // default "label"
   onClick?: never;
+  popup?: never;
 }
 
 export type FieldRowProps = FieldRowButtonProps | FieldRowStaticProps;

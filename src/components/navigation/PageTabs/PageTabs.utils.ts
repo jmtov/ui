@@ -33,14 +33,18 @@ export function isPlainClick(event: {
   );
 }
 
-/** El `scrollLeft` que deja entera a la vista una pestaña, moviéndose lo menos posible. */
+/**
+ * El `scrollLeft` que deja entera a la vista una pestaña, moviéndose lo menos posible. `margin` es
+ * lo que asoma a su lado, para que el borde desvanecido no la tape.
+ */
 export function scrollToShow(
   tab: { offsetLeft: number; offsetWidth: number },
   list: { scrollLeft: number; clientWidth: number },
+  margin = 0,
 ): number {
-  const right = tab.offsetLeft + tab.offsetWidth;
-  if (tab.offsetLeft < list.scrollLeft) return tab.offsetLeft;
-  if (right > list.scrollLeft + list.clientWidth)
-    return right - list.clientWidth;
+  const start = tab.offsetLeft - margin;
+  const end = tab.offsetLeft + tab.offsetWidth + margin;
+  if (start < list.scrollLeft) return Math.max(0, start);
+  if (end > list.scrollLeft + list.clientWidth) return end - list.clientWidth;
   return list.scrollLeft;
 }

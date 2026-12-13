@@ -14,13 +14,20 @@ import { isPlainClick, keyTarget, scrollToShow } from './PageTabs.utils';
 // la activa, sea botón o enlace
 const SELECTED = '[aria-selected="true"], [aria-current="page"]';
 
+// lo que asoma junto a la activa al traerla a la vista
+const REVEAL_MARGIN = 32;
+
 export default function PageTabs<K extends string>(props: PageTabsProps<K>) {
   let list: HTMLElement | undefined;
   const links = () => props.tabs.some((tab) => tab.href !== undefined);
   const fadeRef = useScrollFade();
   // los contadores y la cantidad cambian los anchos
+  // cuál es la activa, qué pestañas hay y sus contadores: todo cambia anchos o lugares
   const watch = () =>
-    [props.active, ...props.tabs.map((tab) => tab.count)].join();
+    [
+      props.active,
+      ...props.tabs.map((tab) => `${tab.key}:${tab.count}`),
+    ].join();
   const pill = usePill(SELECTED, watch);
 
   // Si la barra se desplaza, la activa queda a la vista. Se mueve solo la barra:
@@ -28,13 +35,16 @@ export default function PageTabs<K extends string>(props: PageTabsProps<K>) {
   // navegador, saltaría de vuelta a las pestañas).
   const reveal = () => {
     const tab = list?.querySelector<HTMLElement>(SELECTED);
-    if (list && tab) list.scrollLeft = scrollToShow(tab, list);
+    if (list && tab) list.scrollLeft = scrollToShow(tab, list, REVEAL_MARGIN);
   };
   createEffect(() => {
     watch();
     reveal();
   });
   onMount(() => {
+    // al montar puede no haber medidas todavía, y con la tipografía cambian
+    requestAnimationFrame(reveal);
+    void document.fonts?.ready.then(reveal);
     window.addEventListener('resize', reveal);
     onCleanup(() => window.removeEventListener('resize', reveal));
   });

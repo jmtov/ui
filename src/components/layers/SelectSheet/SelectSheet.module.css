@@ -87,6 +87,10 @@
     color: var(--muted);
   }
 
+  .icon[data-tone="accent"] {
+    color: var(--accent);
+  }
+
   .icon[data-tone="success"] {
     color: var(--fg);
   }

@@ -88,6 +88,7 @@ export default function FieldRow(props: FieldRowProps) {
       class={cls()}
       type={isButton() ? 'button' : undefined}
       onClick={props.as === 'button' ? props.onClick : undefined}
+      aria-haspopup={props.as === 'button' ? props.popup : undefined}
     >
       {/* Un legend no se puede acomodar en la fila: se ve su copia (span). */}
       <Show when={isGroup()}>

@@ -2,7 +2,12 @@ import type { Component, JSX } from 'solid-js';
 import type { SheetLayerProps } from '../../../overlay/overlay.types';
 
 /** Color del ícono o de la marca de un elemento. */
-export type SelectItemTone = 'muted' | 'success' | 'warning' | 'danger';
+export type SelectItemTone =
+  | 'muted'
+  | 'accent'
+  | 'success'
+  | 'warning'
+  | 'danger';
 
 /** Un elemento de la lista. Cada caso adapta sus datos a esta forma. */
 export interface SelectItem {
@@ -47,6 +52,8 @@ export interface SelectManage {
   edit?: (id: string) => Promise<SelectItem | undefined>;
   /** Pide confirmación y dice si se borró. */
   remove?: (id: string) => Promise<boolean>;
+  /** El ícono del botón de opciones de cada fila (por omisión, «…»). */
+  menuIcon?: Component;
 }
 
 /** Opciones de la hoja, sin los datos de la elección. */
@@ -71,6 +78,10 @@ export interface SelectSheetOptions {
   confirmLabel?: string;
   create?: SelectCreate;
   manage?: SelectManage;
+  /** Con una «X» para cerrar, además de Esc, tocar afuera y arrastrar. */
+  closeButton?: boolean;
+  /** Foca el primer campo al abrir (por omisión); en el celular abre el teclado. */
+  autofocus?: boolean;
 }
 
 /** Resuelve con los ids elegidos, o sin resultado si se cierra sin elegir. */

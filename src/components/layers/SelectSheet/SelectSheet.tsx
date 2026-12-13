@@ -34,7 +34,9 @@ function ItemText(props: { item: SelectItem }) {
         </Show>
       </span>
       <Show when={props.item.tag}>
-        <span class={styles.tag}>{props.item.tag}</span>
+        <span class={styles.tag} data-part="select-tag">
+          {props.item.tag}
+        </span>
       </Show>
     </>
   );
@@ -49,9 +51,11 @@ export default function SelectSheet(props: SelectSheetProps) {
       onClose={props.onClose}
       title={props.title}
       subtitle={props.subtitle}
+      closeButton={props.closeButton}
+      autofocus={props.autofocus}
     >
       {/* El cuerpo de Sheet no trae margen lateral: lo pone este contenido. */}
-      <div class={styles.content}>
+      <div class={styles.content} data-part="select-content">
         <Show when={props.description}>
           <p class={styles.intro}>{props.description}</p>
         </Show>
@@ -59,6 +63,7 @@ export default function SelectSheet(props: SelectSheetProps) {
           <SearchInput
             value={sheet.query()}
             label={props.searchLabel ?? 'Buscar'}
+            placeholder={props.searchLabel ?? 'Buscar'}
             onInput={sheet.setQuery}
           />
         </Show>
@@ -140,6 +145,7 @@ export default function SelectSheet(props: SelectSheetProps) {
                           <div class={styles.actions}>
                             <Menu
                               label={`Opciones de «${item.title}»`}
+                              trigger={{ icon: props.manage?.menuIcon }}
                               items={actions()}
                             />
                           </div>
@@ -162,7 +168,7 @@ export default function SelectSheet(props: SelectSheetProps) {
           )}
         </Show>
         <Show when={sheet.mode() === 'confirm'}>
-          <div class={styles.footer}>
+          <div class={styles.footer} data-part="select-footer">
             <p class={styles.count}>
               {sheet.selected().length}{' '}
               {sheet.selected().length === 1 ? 'elegido' : 'elegidos'}

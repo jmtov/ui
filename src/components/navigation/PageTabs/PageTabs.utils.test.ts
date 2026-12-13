@@ -35,3 +35,11 @@ test('scrollToShow mueve lo menos posible', () => {
   expect(scrollToShow({ offsetLeft: 40, offsetWidth: 80 }, list)).toBe(40);
   expect(scrollToShow({ offsetLeft: 380, offsetWidth: 80 }, list)).toBe(160);
 });
+
+test('scrollToShow deja el margen pedido a cada lado', () => {
+  const list = { scrollLeft: 100, clientWidth: 300 };
+  expect(scrollToShow({ offsetLeft: 380, offsetWidth: 80 }, list, 30)).toBe(
+    190,
+  );
+  expect(scrollToShow({ offsetLeft: 10, offsetWidth: 80 }, list, 30)).toBe(0);
+});
