@@ -17,6 +17,8 @@ export default function IconButton(props: IconButtonProps) {
     'variant',
     'autoSize',
     'pressed',
+    'tooltip',
+    'keepFocus',
     'class',
     'disabled',
     'aria-pressed',
@@ -33,7 +35,7 @@ export default function IconButton(props: IconButtonProps) {
   // Su `label` también es su tooltip: con el mouse al dejarlo encima, en el
   // celular con un long-press (que no ejecuta la acción del botón).
   const [button, setButton] = createSignal<HTMLElement>();
-  const tooltip = useTooltip(button, () => local.label);
+  const tooltip = useTooltip(button, () => local.tooltip ?? local.label);
 
   return (
     <Dynamic
@@ -62,6 +64,9 @@ export default function IconButton(props: IconButtonProps) {
       aria-pressed={local.pressed ?? local['aria-pressed']}
       disabled={local.disabled}
       onClick={tap.onClick}
+      on:mousedown={(event: MouseEvent) => {
+        if (local.keepFocus) event.preventDefault();
+      }}
       on:pointerenter={tooltip.onPointerEnter}
       on:pointerleave={tooltip.onPointerLeave}
       on:pointerdown={tooltip.onPointerDown}

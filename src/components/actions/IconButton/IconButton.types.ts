@@ -20,5 +20,9 @@ export interface IconButtonProps
   variant?: IconButtonVariant; // default "ghost"
   autoSize?: IconButtonAutoSize; // default: ninguno, tamaño fijo por `size`
   pressed?: boolean; // estado activo (tab actual, toggle) — omitir si no aplica
+  // lo que dice el tooltip; por omisión, `label`. Para dar más contexto que el nombre
+  tooltip?: string;
+  // al presionarlo no le quita el foco (ni la selección) a lo que lo tenía: un editor de texto
+  keepFocus?: boolean;
   class?: string;
 }
