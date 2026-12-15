@@ -14,7 +14,7 @@
 | Necesito | Uso | No confundir con |
 |---|---|---|
 | Un botón con texto (o enlace con aspecto de botón) | `Button` (`href` lo vuelve `<a>`) | — |
-| Un botón de solo ícono | `IconButton` (`label` obligatorio; trae tooltip) | `Button` con un SVG suelto |
+| Un botón de solo ícono | `IconButton` (`label` obligatorio; trae tooltip, que con `tooltip` puede decir más que el nombre; `keepFocus` si no debe quitarle el foco a un editor) | `Button` con un SVG suelto |
 | Varias acciones tras un «…» | `Menu` (o `useOverlay().menu`) | un popover propio |
 | Confirmar algo destructivo | `useOverlay().confirm({ action })` (dibuja `ConfirmDialog`; no se monta a mano) | `window.confirm` o un modal propio |
 | Borrar deslizando una fila | `SwipeRow` (además, deja la misma acción en un botón o menú) | gestos a mano |
