@@ -49,6 +49,7 @@ export default function Menu(props: MenuProps) {
           <Button
             icon={props.trigger?.icon}
             size={props.trigger?.size}
+            variant={props.trigger?.variant}
             aria-haspopup="menu"
             // quien dice en voz alta lo que ve tiene que acertarle: el nombre
             // incluye el texto del botón

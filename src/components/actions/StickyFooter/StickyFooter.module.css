@@ -1,0 +1,23 @@
+@layer reset, ui;
+@layer ui.tokens, ui.theme, ui.components;
+
+@layer ui.components {
+  /* pegado abajo del cuerpo de la hoja, que es el que se desplaza */
+  .footer {
+    position: sticky;
+    bottom: 0;
+    /* hasta las orillas de la hoja, para tapar lo que pasa por debajo; un app con
+       --gutter de dos valores define --gutter-left y --gutter-right */
+    margin-inline: calc(-1 * var(--gutter-left, var(--gutter)))
+      calc(-1 * var(--gutter-right, var(--gutter)));
+    padding: var(--space-2) var(--gutter)
+      calc(var(--space-4) + env(safe-area-inset-bottom, 0px));
+    border-top: var(--border-w) solid var(--line);
+    background: var(--surface-glass-strong);
+    backdrop-filter: var(--surface-glass-filter);
+  }
+
+  :global(dialog[data-keyboard]) .footer {
+    position: static;
+  }
+}

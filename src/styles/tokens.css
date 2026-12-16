@@ -93,6 +93,10 @@
     --space-7: calc(2rem * var(--space-scale));
     /* Margen a los lados de las pantallas */
     --gutter: 1rem;
+    /* Margen izquierdo (una app con --gutter de dos valores lo separa) */
+    --gutter-left: var(--gutter);
+    /* Margen derecho (una app con --gutter de dos valores lo separa) */
+    --gutter-right: var(--gutter);
     /* Aire al pie */
     --bottom-padding: 1.25rem;
     /* Controles. Alto mínimo de lo que se toca: tantas veces su letra. */

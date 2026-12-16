@@ -27,6 +27,7 @@
 | Elegir **un valor** en un formulario, pocas opciones | `SegmentedRow` (`SegmentedControl` suelto) | `Tabs` |
 | Prender y apagar varias, independientes | `ChipsRow` (`ChipGroup`; una sola: `Chip`) | checkboxes en fila |
 | Elegir de una lista larga, o crear/editar opciones | `SelectRow` (abre `SelectSheet`) | un `<select>` |
+| Una fila que muestra lo elegido y abre **tu** hoja o menú | `ChoiceRow` (`value` + `onClick`; `SelectRow` es `ChoiceRow` con `SelectSheet`) | una fila `button` armada a mano |
 | Sí o no, con efecto inmediato | `SwitchRow` (`Switch`) | un checkbox |
 | Marcar en una lista o aceptar algo | `CheckRow` (`Checkbox`) | un switch |
 | Un color / un ícono | `ColorRow` / `IconRow` (`ColorPicker` / `IconPicker`) | cuadrículas propias |
@@ -69,6 +70,7 @@
 | Cabecera de pantalla | `ScreenHeader` | un `<h1>` con flecha propia |
 | Navegación principal | `NavBar` (sin router: tú dices la activa) | `Tabs` |
 | Hoja inferior o lateral | `Sheet`; desde código, `useOverlay().sheet(Componente, props)` | un `<dialog>` propio |
+| Acciones siempre a la vista al pie de una hoja que se desplaza | `StickyFooter` (dentro del contenido; se suelta con el teclado abierto) | un `position: sticky` propio |
 | Aviso corto que se va solo | `showToast()` (con `<Toast />` montado) | `Snackbar` |
 | Aviso que se queda, con acción | `useOverlay().snackbar()` (con `<SnackbarOutlet />`) | `Toast` |
 

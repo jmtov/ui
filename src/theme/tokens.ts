@@ -189,6 +189,14 @@ export const SECTIONS: Section[] = [
         use: 'Margen a los lados de las pantallas',
         step: 0.25,
       },
+      '--gutter-left': {
+        value: ref('--gutter'),
+        use: 'Margen izquierdo (una app con --gutter de dos valores lo separa)',
+      },
+      '--gutter-right': {
+        value: ref('--gutter'),
+        use: 'Margen derecho (una app con --gutter de dos valores lo separa)',
+      },
       '--bottom-padding': { value: rem(1.25), use: 'Aire al pie', step: 0.25 },
     },
   },

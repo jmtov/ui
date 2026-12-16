@@ -97,6 +97,20 @@
     max-height: 100vh;
   }
 
+  /* dvh: en iOS, 100vh es el alto con las barras recogidas y la hoja, anclada abajo, se
+     sale por arriba. vh queda de respaldo. */
+  @supports (height: 100dvh) {
+    .sheet--fullscreen {
+      height: calc(100dvh - env(safe-area-inset-top, 0px) - 2rem);
+      max-height: calc(100dvh - env(safe-area-inset-top, 0px) - 2rem);
+    }
+
+    .sheet--fullscreen.sheet--edge {
+      height: 100dvh;
+      max-height: 100dvh;
+    }
+  }
+
   /* a la derecha: alto completo, redondeada del lado de la página */
   .sheet.sheet--right {
     width: var(--sheet-width, 26rem);

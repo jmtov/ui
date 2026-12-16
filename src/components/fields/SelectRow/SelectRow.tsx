@@ -1,7 +1,6 @@
-// Fila de un formulario: muestra lo elegido y, al tocarla, abre SelectSheet.
-import ChevronRightIcon from 'lucide-solid/icons/chevron-right';
+// Fila de un formulario: muestra lo elegido y, al tocarla, abre SelectSheet (ChoiceRow con la hoja de la lib).
 import { Dynamic } from 'solid-js/web';
-import FieldRow from '../FieldRow/FieldRow';
+import ChoiceRow from '../ChoiceRow/ChoiceRow';
 import { useSelectRow } from './SelectRow.hooks';
 import styles from './SelectRow.module.css';
 import type { SelectRowProps } from './SelectRow.types';
@@ -22,33 +21,22 @@ export default function SelectRow(props: SelectRowProps) {
   };
 
   return (
-    <FieldRow
+    <ChoiceRow
       label={props.label}
       icon={props.icon}
-      as="button"
-      popup="dialog"
       class={props.class}
       error={props.error}
       hint={props.hint}
       valueText={props.valueText}
+      empty={empty()}
+      leading={leading()}
+      value={summarizeSelection(
+        props.items,
+        props.value,
+        props.maxShown ?? 2,
+        props.placeholder,
+      )}
       onClick={row.open}
-    >
-      <span
-        data-part="select-row-value"
-        data-empty={empty() ? '' : undefined}
-        class={styles.value}
-      >
-        {leading()}
-        <span class={styles.text}>
-          {summarizeSelection(
-            props.items,
-            props.value,
-            props.maxShown ?? 2,
-            props.placeholder,
-          )}
-        </span>
-      </span>
-      <ChevronRightIcon class={styles.chevron} aria-hidden="true" />
-    </FieldRow>
+    />
   );
 }

@@ -13,6 +13,8 @@ export type {
   MenuItem,
   MenuProps,
 } from './components/actions/Menu/Menu.types';
+export { default as StickyFooter } from './components/actions/StickyFooter/StickyFooter';
+export type { StickyFooterProps } from './components/actions/StickyFooter/StickyFooter.types';
 export { default as Avatar } from './components/content/Avatar/Avatar';
 export type { AvatarProps } from './components/content/Avatar/Avatar.types';
 export { default as Collapsible } from './components/content/Collapsible/Collapsible';
@@ -84,6 +86,8 @@ export { default as CheckRow } from './components/fields/CheckRow/CheckRow';
 export type { CheckRowProps } from './components/fields/CheckRow/CheckRow.types';
 export { default as ChipsRow } from './components/fields/ChipsRow/ChipsRow';
 export type { ChipsRowProps } from './components/fields/ChipsRow/ChipsRow.types';
+export { default as ChoiceRow } from './components/fields/ChoiceRow/ChoiceRow';
+export type { ChoiceRowProps } from './components/fields/ChoiceRow/ChoiceRow.types';
 export { default as ColorRow } from './components/fields/ColorRow/ColorRow';
 export type { ColorRowProps } from './components/fields/ColorRow/ColorRow.types';
 export { default as FieldRow } from './components/fields/FieldRow/FieldRow';

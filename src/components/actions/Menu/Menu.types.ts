@@ -1,4 +1,5 @@
 import type { Component, JSX } from 'solid-js';
+import type { ButtonVariant } from '../Button/Button.types';
 
 export interface MenuItem {
   label: string;
@@ -32,7 +33,13 @@ interface MenuBaseProps {
   note?: string; // texto al pie del menú, no seleccionable
   // sin `label`: botón de ícono (Ellipsis por defecto). Con `label`: botón con
   // ese texto e ícono.
-  trigger?: { icon?: Component; label?: string; size?: 'xs' | 'sm' | 'md' };
+  // `variant` solo vale con `label` (el botón con texto)
+  trigger?: {
+    icon?: Component;
+    label?: string;
+    size?: 'xs' | 'sm' | 'md';
+    variant?: ButtonVariant;
+  };
   header?: () => JSX.Element;
   onOpen?: () => void; // al tocar el botón, antes de abrir (pedir datos)
   class?: string; // al envoltorio

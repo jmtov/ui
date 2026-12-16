@@ -8,6 +8,7 @@ import { renderToString } from 'solid-js/web';
 import Button from './components/actions/Button/Button';
 import IconButton from './components/actions/IconButton/IconButton';
 import Menu from './components/actions/Menu/Menu';
+import StickyFooter from './components/actions/StickyFooter/StickyFooter';
 import Avatar from './components/content/Avatar/Avatar';
 import Collapsible from './components/content/Collapsible/Collapsible';
 import EmptyState from './components/content/EmptyState/EmptyState';
@@ -32,6 +33,7 @@ import Switch from './components/controls/Switch/Switch';
 import TextArea from './components/controls/TextArea/TextArea';
 import CheckRow from './components/fields/CheckRow/CheckRow';
 import ChipsRow from './components/fields/ChipsRow/ChipsRow';
+import ChoiceRow from './components/fields/ChoiceRow/ChoiceRow';
 import ColorRow from './components/fields/ColorRow/ColorRow';
 import FieldRow from './components/fields/FieldRow/FieldRow';
 import FieldRowSlot from './components/fields/FieldRow/FieldRowSlot';
@@ -144,6 +146,16 @@ const cases: Record<string, () => JSX.Element> = {
         onClose={noop}
       />
     </OverlayProvider>
+  ),
+  StickyFooter: () => <StickyFooter>Guardar</StickyFooter>,
+  ChoiceRow: () => (
+    <ChoiceRow
+      label="Responsable"
+      value="Elegir…"
+      empty
+      error="Falta"
+      onClick={noop}
+    />
   ),
   SelectRow: () => (
     <OverlayProvider>

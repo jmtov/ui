@@ -17,7 +17,7 @@ export default function ConfirmDialog(props: ConfirmDialogProps) {
     (tone() === 'danger' ? 'Eliminando…' : 'Confirmando…');
   return (
     <Sheet open={props.open} onClose={props.onClose} title={props.title}>
-      <div class={styles.dialog}>
+      <div class={styles.dialog} data-part="confirm-dialog">
         <Show when={props.message}>
           <p class={styles.message}>{props.message}</p>
         </Show>
