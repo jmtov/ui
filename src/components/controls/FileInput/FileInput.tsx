@@ -24,6 +24,11 @@ export default function FileInput(props: FileInputProps) {
     'zoneHint',
     'dropLabel',
     'buttonLabel',
+    'variant',
+    'reading',
+    'hint',
+    'zoneTitle',
+    'changeLabel',
     'class',
   ]);
   const picker = useFileInput(() => local.onFile);
@@ -36,13 +41,20 @@ export default function FileInput(props: FileInputProps) {
     (field && button.id ? `${field.labelId} ${button.id}` : undefined);
   const buttonText = () => local.buttonLabel ?? 'Elegir archivo';
 
+  const dropzone = () => local.variant === 'dropzone';
+
   return (
     /* acepta archivos soltados; el control accesible es el botón de adentro */
     // biome-ignore lint/a11y/noStaticElementInteractions: zona para soltar archivos; el control accesible es el botón
     <div
       class={[styles.picker, local.class].filter(Boolean).join(' ')}
       data-part="file-picker"
-      classList={{ [styles.dragging]: picker.dragging() }}
+      data-variant={local.variant ?? 'inline'}
+      data-dragging={picker.dragging() ? '' : undefined}
+      classList={{
+        [styles.dragging]: picker.dragging() && !dropzone(),
+        [styles.dropzone]: dropzone(),
+      }}
       onDragEnter={picker.onDragEnter}
       onDragOver={picker.onDragOver}
       onDragLeave={picker.onDragLeave}
@@ -56,41 +68,102 @@ export default function FileInput(props: FileInputProps) {
         onChange={(event) => picker.pick(event.currentTarget.files?.[0])}
       />
       <Show
-        when={local.showFile !== false && local.file}
+        when={dropzone()}
         fallback={
-          <Show when={picker.dragging() || (!local.file && local.zoneHint)}>
-            <span class={styles.hint}>
-              {picker.dragging()
-                ? (local.dropLabel ?? 'Suéltalo aquí')
-                : local.zoneHint}
-            </span>
-          </Show>
+          <>
+            <Show
+              when={local.showFile !== false && local.file}
+              fallback={
+                <Show
+                  when={picker.dragging() || (!local.file && local.zoneHint)}
+                >
+                  <span class={styles.hint}>
+                    {picker.dragging()
+                      ? (local.dropLabel ?? 'Suéltalo aquí')
+                      : local.zoneHint}
+                  </span>
+                </Show>
+              }
+            >
+              {(file) => (
+                <span class={styles.name}>
+                  <FileTextIcon class={styles.fileIcon} aria-hidden="true" />
+                  <span class={styles.fileName}>{file().name}</span>
+                  <span class={styles.size}>{formatSize(file().size)}</span>
+                </span>
+              )}
+            </Show>
+            <Button
+              {...button}
+              aria-describedby={a11y['aria-describedby']}
+              aria-labelledby={name()}
+              // suelto y con nombre propio: el nombre no tapa lo que dice el botón
+              aria-label={
+                button['aria-label']
+                  ? `${button['aria-label']}: ${buttonText()}`
+                  : undefined
+              }
+              size="sm"
+              icon={UploadIcon}
+              onClick={picker.openPicker}
+            >
+              {buttonText()}
+            </Button>
+          </>
         }
       >
-        {(file) => (
-          <span class={styles.name}>
-            <FileTextIcon class={styles.fileIcon} aria-hidden="true" />
-            <span class={styles.fileName}>{file().name}</span>
-            <span class={styles.size}>{formatSize(file().size)}</span>
-          </span>
-        )}
+        <Show
+          when={local.file}
+          fallback={
+            <button
+              {...button}
+              type="button"
+              class={styles.zone}
+              data-part="file-zone"
+              data-flat
+              aria-describedby={a11y['aria-describedby']}
+              onClick={picker.openPicker}
+            >
+              <UploadIcon class={styles.zoneIcon} aria-hidden="true" />
+              <span class={styles.zoneTitle}>
+                {picker.dragging()
+                  ? (local.dropLabel ?? 'Suéltalo aquí')
+                  : (local.zoneTitle ?? 'Arrastra tu archivo aquí')}
+              </span>
+              <span class={styles.zoneSub}>
+                {local.buttonLabel ?? 'o haz clic para elegirlo'}
+              </span>
+              <Show when={local.hint}>
+                <span class={styles.zoneHint} data-part="file-zone-hint">
+                  {local.hint}
+                </span>
+              </Show>
+            </button>
+          }
+        >
+          {(file) => (
+            <div class={styles.chip} data-part="file-chip">
+              <FileTextIcon class={styles.chipIcon} aria-hidden="true" />
+              <span class={styles.chipName}>
+                {file().name}
+                <span class={styles.size}>
+                  {local.reading ? 'Leyendo…' : formatSize(file().size)}
+                </span>
+              </span>
+              <Button
+                {...button}
+                aria-describedby={a11y['aria-describedby']}
+                size="sm"
+                icon={UploadIcon}
+                disabled={local.reading}
+                onClick={picker.openPicker}
+              >
+                {local.changeLabel ?? 'Cambiar archivo'}
+              </Button>
+            </div>
+          )}
+        </Show>
       </Show>
-      <Button
-        {...button}
-        aria-describedby={a11y['aria-describedby']}
-        aria-labelledby={name()}
-        // suelto y con nombre propio: el nombre no tapa lo que dice el botón
-        aria-label={
-          button['aria-label']
-            ? `${button['aria-label']}: ${buttonText()}`
-            : undefined
-        }
-        size="sm"
-        icon={UploadIcon}
-        onClick={picker.openPicker}
-      >
-        {buttonText()}
-      </Button>
     </div>
   );
 }

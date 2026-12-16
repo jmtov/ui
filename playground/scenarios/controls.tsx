@@ -89,6 +89,10 @@ function Loose(props: { label: string; children: JSX.Element }) {
 function Controls() {
   const [level, setLevel] = createSignal<number | undefined>(undefined);
   const [on, setOn] = createSignal(true);
+  const [dropped, setDropped] = createSignal<{
+    name: string;
+    size: number;
+  } | null>(null);
   const [color, setColor] = createSignal('rojo');
   const [icon, setIcon] = createSignal('estrella');
   const [segment, setSegment] = createSignal('dia');
@@ -205,6 +209,15 @@ function Controls() {
           <FileInput
             zoneHint="Hasta 5 MB"
             onFile={() => {}}
+            aria-label="Archivo"
+          />
+        </Loose>
+        <Loose label="Archivo (zona para soltar)">
+          <FileInput
+            variant="dropzone"
+            file={dropped()}
+            onFile={(f) => setDropped({ name: f.name, size: f.size })}
+            hint="Word (.docx), Markdown (.md) o JSON"
             aria-label="Archivo"
           />
         </Loose>

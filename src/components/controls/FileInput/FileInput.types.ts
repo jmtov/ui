@@ -28,5 +28,15 @@ export interface FileInputProps
   dropLabel?: string;
   /** Texto del botón; por omisión «Elegir archivo». */
   buttonLabel?: string;
+  /** `inline` (por omisión): un botón con la zona alrededor. `dropzone`: zona grande para arrastrar o tocar. */
+  variant?: 'inline' | 'dropzone';
+  /** Solo `dropzone`: se está leyendo el archivo; en lugar del tamaño dice «Leyendo…» y no deja cambiarlo. */
+  reading?: boolean;
+  /** Solo `dropzone`: qué se puede subir, bajo «o haz clic para elegirlo». */
+  hint?: string;
+  /** Solo `dropzone`: título de la zona; por omisión «Arrastra tu archivo aquí». */
+  zoneTitle?: string;
+  /** Solo `dropzone`: texto del cambio con archivo elegido; por omisión «Cambiar archivo». */
+  changeLabel?: string;
   class?: string; // al envoltorio
 }

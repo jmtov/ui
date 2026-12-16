@@ -41,7 +41,7 @@
 | Texto de una línea | `TextRow` |
 | Texto largo | `TextAreaRow` (`TextArea` suelto) |
 | Fecha u hora | `PickerRow` (`PickerInput` suelto) |
-| Archivo | `FileRow` (`FileInput` suelto, también para soltar archivos) |
+| Archivo | `FileRow` (`FileInput` suelto; `variant="dropzone"` para la zona grande de arrastrar) |
 | Buscar | `SearchInput` (no es una fila) |
 | Otro control | `FieldRow` + el control (`FieldInput` para un input suelto) |
 

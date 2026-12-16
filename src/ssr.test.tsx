@@ -254,13 +254,31 @@ const cases: Record<string, () => JSX.Element> = {
     />
   ),
   FileInput: () => (
-    <FileInput
-      accept=".md"
-      file={{ name: 'nota.md', size: 2048 }}
-      onFile={noop}
-      zoneHint="Markdown"
-      aria-label="Archivo"
-    />
+    <>
+      <FileInput
+        accept=".md"
+        file={{ name: 'nota.md', size: 2048 }}
+        onFile={noop}
+        zoneHint="Markdown"
+        aria-label="Archivo"
+      />
+      <FileInput
+        variant="dropzone"
+        accept=".md"
+        file={null}
+        onFile={noop}
+        hint="Markdown"
+        aria-label="Archivo"
+      />
+      <FileInput
+        variant="dropzone"
+        accept=".md"
+        file={{ name: 'nota.md', size: 2048 }}
+        reading
+        onFile={noop}
+        aria-label="Archivo"
+      />
+    </>
   ),
   FileRow: () => (
     <FileRow

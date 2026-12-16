@@ -52,4 +52,96 @@
     color: var(--muted);
     font-size: var(--font-size-xs);
   }
+
+  /* variante dropzone */
+  .dropzone {
+    display: grid;
+    align-items: stretch;
+    border-radius: var(--file-zone-radius, var(--radius-surface));
+  }
+
+  .zone {
+    display: grid;
+    gap: var(--space-2);
+    justify-items: center;
+    width: 100%;
+    padding: var(--space-6) var(--space-4);
+    font: inherit;
+    color: var(--fg);
+    text-align: center;
+    cursor: pointer;
+    background: var(--bg);
+    border: var(--border-w) dashed var(--line);
+    border-radius: var(--file-zone-radius, var(--radius-surface));
+    --icon-color: var(--muted);
+  }
+
+  .zone:hover,
+  .zone:focus-visible,
+  .dropzone[data-dragging] .zone {
+    --icon-color: var(--fg);
+    background: var(--surface-hover);
+    border-color: var(--fg);
+  }
+
+  .zone:focus-visible {
+    outline: var(--border-w-strong) solid var(--fg);
+    outline-offset: 2px;
+  }
+
+  /* arrastrando un archivo encima: el borde pasa a sólido */
+  .dropzone[data-dragging] .zone {
+    border-style: solid;
+  }
+
+  .zoneIcon {
+    width: 1.75rem;
+    height: 1.75rem;
+    color: var(--icon-color);
+  }
+
+  .zoneTitle {
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .zoneSub {
+    color: var(--muted);
+    font-size: var(--font-size-sm);
+  }
+
+  .zoneHint {
+    color: var(--muted);
+    font-size: var(--font-size-xs);
+  }
+
+  .chip {
+    display: flex;
+    gap: var(--space-3);
+    align-items: center;
+    padding: var(--space-3) var(--space-4);
+    border: var(--border-w) solid var(--line);
+    border-radius: var(--file-zone-radius, var(--radius-surface));
+  }
+
+  .dropzone[data-dragging] .chip {
+    border-color: var(--fg);
+  }
+
+  .chipIcon {
+    flex: none;
+    width: 1.5rem;
+    height: 1.5rem;
+    color: var(--muted);
+  }
+
+  .chipName {
+    display: grid;
+    flex: 1;
+    gap: var(--space-1);
+    min-width: 0;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    overflow-wrap: anywhere;
+  }
 }

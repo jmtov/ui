@@ -33,12 +33,15 @@ export default function FileRow(props: FileRowProps) {
       class={local.class}
       error={local.error}
       hint={local.hint}
-      valueText={local.valueText ?? fileText()}
+      valueText={
+        local.valueText ??
+        (control.variant === 'dropzone' ? undefined : fileText())
+      }
     >
       <FileInput
         {...control}
         id={id}
-        showFile={false}
+        showFile={control.variant === 'dropzone' ? undefined : false}
         class={styles.control}
         aria-invalid={local.error ? 'true' : undefined}
       />
