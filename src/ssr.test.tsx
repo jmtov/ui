@@ -9,6 +9,7 @@ import Button from './components/actions/Button/Button';
 import IconButton from './components/actions/IconButton/IconButton';
 import Menu from './components/actions/Menu/Menu';
 import StickyFooter from './components/actions/StickyFooter/StickyFooter';
+import AttentionDot from './components/content/AttentionDot/AttentionDot';
 import Avatar from './components/content/Avatar/Avatar';
 import Collapsible from './components/content/Collapsible/Collapsible';
 import EmptyState from './components/content/EmptyState/EmptyState';
@@ -339,6 +340,11 @@ const cases: Record<string, () => JSX.Element> = {
     />
   ),
   SectionTitle: () => <SectionTitle count={0}>Sección</SectionTitle>,
+  AttentionDot: () => (
+    <AttentionDot show>
+      <button type="button">Más</button>
+    </AttentionDot>
+  ),
   Collapsible: () => (
     <Collapsible title="Fijados" note="(1)" noteAlways>
       Contenido

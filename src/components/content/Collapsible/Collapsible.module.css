@@ -65,8 +65,27 @@
     height: 1.125em;
   }
 
+  /* Título y nota: si no caben en una línea, la nota baja; el título no se parte
+     y la flecha se queda en la fila, siempre al final. */
+  .text {
+    display: flex;
+    flex: 0 1 auto;
+    flex-wrap: wrap;
+    column-gap: var(--space-2);
+    min-width: 0;
+  }
+
+  .label {
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
   .note {
     color: var(--muted);
+    white-space: nowrap;
   }
 
   .chevron {

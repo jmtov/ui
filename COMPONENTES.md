@@ -57,6 +57,7 @@
 | Fila con imagen cuadrada (portada, miniatura) | `ListRow` |
 | Grilla de portadas | `ItemGrid` + `GridItem` |
 | Título de una sección | `SectionTitle`; si se pliega, `Collapsible` (`aside` para lo que va a la derecha) |
+| Avisar, en la esquina de un botón, de que dentro hay algo por ver | `AttentionDot` (`show`; el botón va dentro) |
 | Estado de algo (solo lectura) | `StatusChip` (si se toca, es `Chip`) |
 | Persona | `Avatar` |
 | Nada que mostrar | `EmptyState` |

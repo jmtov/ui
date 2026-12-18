@@ -52,12 +52,14 @@ export default function Collapsible(props: CollapsibleProps) {
                 </span>
               )}
             </Show>
-            {props.title}
-            <Show when={props.note && (props.noteAlways || !open())}>
-              <span class={styles.note} data-part="collapsible-note">
-                {props.note}
-              </span>
-            </Show>
+            <span class={styles.text}>
+              <span class={styles.label}>{props.title}</span>
+              <Show when={props.note && (props.noteAlways || !open())}>
+                <span class={styles.note} data-part="collapsible-note">
+                  {props.note}
+                </span>
+              </Show>
+            </span>
             <ChevronDown class={styles.chevron} aria-hidden="true" />
           </button>
         </Dynamic>

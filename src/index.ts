@@ -15,6 +15,8 @@ export type {
 } from './components/actions/Menu/Menu.types';
 export { default as StickyFooter } from './components/actions/StickyFooter/StickyFooter';
 export type { StickyFooterProps } from './components/actions/StickyFooter/StickyFooter.types';
+export { default as AttentionDot } from './components/content/AttentionDot/AttentionDot';
+export type { AttentionDotProps } from './components/content/AttentionDot/AttentionDot.types';
 export { default as Avatar } from './components/content/Avatar/Avatar';
 export type { AvatarProps } from './components/content/Avatar/Avatar.types';
 export { default as Collapsible } from './components/content/Collapsible/Collapsible';
