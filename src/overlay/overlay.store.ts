@@ -121,8 +121,10 @@ export function createOverlayStore(): OverlayStore {
   const snackbar: OverlayStore['snackbar'] = (options) => {
     const [open, setOpen] = createSignal(true);
     const [current, setCurrent] = createSignal(options);
+    let timer: ReturnType<typeof setTimeout> | undefined;
     const close = () => {
       if (!open()) return;
+      clearTimeout(timer);
       remove(layer, setOpen, snackbarCloseMs());
     };
     const layer: SnackbarLayer = {
@@ -132,14 +134,28 @@ export function createOverlayStore(): OverlayStore {
       open,
       cancel: close,
     };
+    // autodescarte: arranca (o se reinicia) con `durationMs`; sin él, no hay
+    const schedule = () => {
+      clearTimeout(timer);
+      const ms = current().durationMs;
+      if (ms !== undefined && ms > 0) timer = setTimeout(close, ms);
+    };
     add(layer);
+    schedule();
     return {
       update: (changes) => {
-        if (open()) setCurrent((previous) => ({ ...previous, ...changes }));
+        if (!open()) return;
+        setCurrent((previous) => ({ ...previous, ...changes }));
+        // solo si cambia la duración: un cambio de texto no alarga el aviso
+        if ('durationMs' in changes) schedule();
       },
       close,
     };
   };
 
-  return { layers, confirm, menu, sheet, snackbar };
+  // Los snackbar no son modales: no cuentan como «hay algo abierto».
+  const isOpen = () =>
+    layers().some((layer) => layer.kind !== 'snackbar' && layer.open());
+
+  return { layers, isOpen, confirm, menu, sheet, snackbar };
 }

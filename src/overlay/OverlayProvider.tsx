@@ -29,6 +29,7 @@ export default function OverlayProvider(props: ParentProps) {
   return (
     <OverlayContext.Provider
       value={{
+        isOpen: store.isOpen,
         confirm: store.confirm,
         menu: store.menu,
         sheet: store.sheet,

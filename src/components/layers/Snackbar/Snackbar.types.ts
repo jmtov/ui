@@ -1,6 +1,6 @@
 import type { JSX } from 'solid-js';
 
-export type SnackbarTone = 'default' | 'danger';
+export type SnackbarTone = 'default' | 'danger' | 'success';
 
 export interface SnackbarAction {
   /** Etiqueta y tooltip: el botón es solo el ícono. */
@@ -19,6 +19,8 @@ export interface SnackbarProps {
   icon?: JSX.Element; // al inicio
   tone?: SnackbarTone; // default "default"
   action?: SnackbarAction;
+  /** Con esto, el mensaje es un botón: tocarlo la ejecuta. La «X» y la acción siguen aparte. */
+  onClick?: () => void;
   /** Con esto aparece el botón de cerrar. */
   onClose?: () => void;
   closeLabel?: string; // default "Cerrar"

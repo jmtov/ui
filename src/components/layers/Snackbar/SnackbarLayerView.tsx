@@ -13,6 +13,14 @@ export default function SnackbarLayerView(props: { layer: SnackbarLayer }) {
       icon={options().icon}
       tone={options().tone}
       action={options().action}
+      onClick={
+        options().onClick
+          ? () => {
+              options().onClick?.();
+              props.layer.cancel();
+            }
+          : undefined
+      }
       closeLabel={options().closeLabel}
       closing={!props.layer.open()}
       onClose={

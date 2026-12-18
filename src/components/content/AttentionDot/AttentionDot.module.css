@@ -17,6 +17,8 @@
     width: var(--attention-dot-size, var(--space-2));
     height: var(--attention-dot-size, var(--space-2));
     background: var(--fg);
+    /* la forma es la de los botones del tema: cuadrada con radios en 0, redondeada si el tema lo está */
+    border-radius: var(--radius-action);
     translate: 50% -50%;
     pointer-events: none;
   }

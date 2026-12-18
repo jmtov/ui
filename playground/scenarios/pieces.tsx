@@ -218,6 +218,19 @@ function Avisos() {
         >
           Abrir largo
         </Button>
+        <Button
+          onClick={() =>
+            overlay.snackbar({
+              tone: 'success',
+              icon: <Check />,
+              message: 'Listo: se cierra solo; tócalo para ver',
+              durationMs: 4000,
+              onClick: () => logLine('snackbar: tocado entero'),
+            })
+          }
+        >
+          Éxito, se va solo
+        </Button>
         {/* dónde se dibujan: fijo abajo, como encima de una barra de navegación */}
         <SnackbarOutlet class="pg__snackbars" />
       </Card>

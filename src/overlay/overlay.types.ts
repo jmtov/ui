@@ -67,6 +67,10 @@ export interface SnackbarOptions {
   icon?: JSX.Element;
   tone?: SnackbarTone;
   action?: SnackbarAction;
+  /** Tocar el mensaje lo ejecuta y cierra el aviso (el mensaje pasa a ser un botón). */
+  onClick?: () => void;
+  /** Se cierra solo tras estos ms, con la animación de salida. Sin él, se queda. */
+  durationMs?: number;
   /** Sin la «X» de cerrar. */
   persistent?: boolean;
   closeLabel?: string;
@@ -88,6 +92,9 @@ export interface SnackbarLayer extends LayerBase {
 export type Layer = ConfirmLayer | MenuLayer | SheetLayer | SnackbarLayer;
 
 export interface OverlayApi {
+  // true si hay alguna capa abierta (confirmación, menú o sheet). Los
+  // snackbar no cuentan: no son modales. Reactivo.
+  isOpen: Accessor<boolean>;
   // Abre un aviso que se queda hasta que se cierre (con su «X», con el handle,
   // o por quien lo abrió). No es modal: no tapa la página ni responde a Esc.
   // Puede haber varios a la vez. Se dibuja en el `SnackbarOutlet` de la app

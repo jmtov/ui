@@ -84,6 +84,40 @@
     color: var(--danger);
   }
 
+  .snackbar--success {
+    border-color: var(--success);
+  }
+
+  .snackbar--success .snackbar__icon {
+    color: var(--success);
+  }
+
+  /* icono + texto: ocupa lo que sobra entre el borde y los botones */
+  .snackbar__body {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  /* el mismo cuerpo, como botón: sin el aspecto del navegador */
+  .snackbar__body--button {
+    padding: 0;
+    border: none;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+    border-radius: var(--radius-action);
+  }
+
+  .snackbar__body--button:focus-visible {
+    outline: var(--border-w-strong) solid var(--fg);
+    outline-offset: 2px;
+  }
+
   .snackbar__text {
     flex: 1;
     min-width: 0;

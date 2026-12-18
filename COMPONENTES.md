@@ -73,7 +73,8 @@
 | Hoja inferior o lateral | `Sheet`; desde código, `useOverlay().sheet(Componente, props)` | un `<dialog>` propio |
 | Acciones siempre a la vista al pie de una hoja que se desplaza | `StickyFooter` (dentro del contenido; se suelta con el teclado abierto) | un `position: sticky` propio |
 | Aviso corto que se va solo | `showToast()` (con `<Toast />` montado) | `Snackbar` |
-| Aviso que se queda, con acción | `useOverlay().snackbar()` (con `<SnackbarOutlet />`) | `Toast` |
+| Aviso que se queda, con acción; o que se va solo (`durationMs`), o que es un botón entero (`onClick`); tono `default`, `danger` o `success` | `useOverlay().snackbar()` (con `<SnackbarOutlet />`) | `Toast` |
+| Saber si hay una capa abierta (diálogo, menú o sheet; los snackbar no cuentan) | `useOverlay().isOpen()` | |
 
 ## Se montan una vez, en la raíz de la app
 

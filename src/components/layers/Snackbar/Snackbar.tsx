@@ -7,6 +7,7 @@
 // `overlay.snackbar`, que lo desmonta al terminar la salida.
 import X from 'lucide-solid/icons/x';
 import { Show } from 'solid-js';
+import { Dynamic } from 'solid-js/web';
 import IconButton from '../../actions/IconButton/IconButton';
 import TextMarquee from '../../content/TextMarquee/TextMarquee';
 import { createMarqueeGroup } from '../../content/TextMarquee/TextMarquee.hooks';
@@ -21,31 +22,42 @@ export default function Snackbar(props: SnackbarProps) {
       class={`${styles.snackbar} ${props.class ?? ''}`}
       classList={{
         [styles['snackbar--danger']]: props.tone === 'danger',
+        [styles['snackbar--success']]: props.tone === 'success',
         [styles['snackbar--closing']]: !!props.closing,
       }}
       role="status"
     >
-      <Show when={props.icon}>
-        <span class={styles.snackbar__icon} aria-hidden="true">
-          {props.icon}
-        </span>
-      </Show>
-      <div class={styles.snackbar__text}>
-        <TextMarquee
-          class={styles.snackbar__message}
-          text={props.message}
-          group={marquee}
-        />
-        <Show when={props.detail}>
-          {(detail) => (
-            <TextMarquee
-              class={styles.snackbar__detail}
-              text={detail()}
-              group={marquee}
-            />
-          )}
+      {/* con `onClick` el icono y el texto son un botón; la acción y la «X»
+          quedan fuera, nunca un botón dentro de otro */}
+      <Dynamic
+        component={props.onClick ? 'button' : 'div'}
+        class={styles.snackbar__body}
+        classList={{ [styles['snackbar__body--button']]: !!props.onClick }}
+        type={props.onClick ? 'button' : undefined}
+        onClick={props.onClick}
+      >
+        <Show when={props.icon}>
+          <span class={styles.snackbar__icon} aria-hidden="true">
+            {props.icon}
+          </span>
         </Show>
-      </div>
+        <div class={styles.snackbar__text}>
+          <TextMarquee
+            class={styles.snackbar__message}
+            text={props.message}
+            group={marquee}
+          />
+          <Show when={props.detail}>
+            {(detail) => (
+              <TextMarquee
+                class={styles.snackbar__detail}
+                text={detail()}
+                group={marquee}
+              />
+            )}
+          </Show>
+        </div>
+      </Dynamic>
       <Show when={props.action}>
         {(action) => (
           <IconButton
