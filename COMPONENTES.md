@@ -79,6 +79,7 @@
 | Aviso que se queda, con acción; o que se va solo (`durationMs`), o que es un botón entero (`onClick`); tono `default`, `danger` o `success` | `useOverlay().snackbar()` (con `<SnackbarOutlet />`) | `Toast` |
 | Aviso repetible sin apilar (mismo `key` renueva el abierto y reinicia su `durationMs`), con tope (`<OverlayProvider maxSnackbars={3}>`: sale el más viejo) y `onClose` (una vez, por cualquier causa de cierre; va después de `onDismiss`/`onClick`) | `useOverlay().snackbar({ key, onClose })` | un helper propio con temporizadores y mapa de avisos |
 | Saber si hay una capa abierta (diálogo, menú o sheet; los snackbar no cuentan) | `useOverlay().isOpen()` | |
+| Saber en JS si la pantalla es angosta / una media query | `useMediaQuery(query)` (señal; `query` puede ser un accessor; en servidor, `false`). Solo para decidir qué **montar**: si basta con cambiar un estilo, resuélvelo en el CSS con `@media` | `window.matchMedia` o un `resize` a mano |
 
 ## Se montan una vez, en la raíz de la app
 
@@ -96,7 +97,7 @@ Las capas (`sheet`, `confirm`, `menu`, `snackbar`) las dibuja el host, bajo el `
 
 ## Hooks y utilidades
 
-`useDrag`, `useTap`, `usePill`, `useAnimatedHeight`, `useDebouncedValue`, `usePolling`, `useSlowLoading` · `relativeTime`, `errorMessage`, `mapWithConcurrency`, `sheetCloseMs`, `installPopoverPolyfill`, `isPopoverOpen`.
+`useDrag`, `useTap`, `usePill`, `useAnimatedHeight`, `useDebouncedValue`, `usePolling`, `useSlowLoading`, `useMediaQuery` · `relativeTime`, `errorMessage`, `mapWithConcurrency`, `sheetCloseMs`, `installPopoverPolyfill`, `isPopoverOpen`.
 
 ## Reglas al usarlos
 

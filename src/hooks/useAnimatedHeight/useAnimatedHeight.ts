@@ -1,8 +1,8 @@
 import { onCleanup, onMount } from 'solid-js';
+import { REDUCED_MOTION_QUERY } from '../useMediaQuery/useMediaQuery.constants';
+import { readMedia } from '../useMediaQuery/useMediaQuery.utils';
 
-const prefersReducedMotion = () =>
-  typeof matchMedia === 'function' &&
-  matchMedia('(prefers-reduced-motion: reduce)').matches;
+const prefersReducedMotion = () => readMedia(REDUCED_MOTION_QUERY);
 
 type Options = {
   enabled?: () => boolean; // default: siempre. `() => false` lo apaga.

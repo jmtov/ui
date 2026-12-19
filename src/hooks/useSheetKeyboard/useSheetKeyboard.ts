@@ -1,4 +1,6 @@
 import { type Accessor, createEffect, createSignal, onCleanup } from 'solid-js';
+import { REDUCED_MOTION_QUERY } from '../useMediaQuery/useMediaQuery.constants';
+import { readMedia } from '../useMediaQuery/useMediaQuery.utils';
 import { keyboardHeight, scrollToReveal } from './useSheetKeyboard.utils';
 
 /** Aire entre el campo enfocado y el borde del área que se ve. */
@@ -13,7 +15,7 @@ function revealFocused(body: HTMLElement) {
   const box = body.getBoundingClientRect();
   // el relleno de abajo es lo que tapa el teclado
   const covered = Number.parseFloat(getComputedStyle(body).paddingBottom) || 0;
-  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const still = readMedia(REDUCED_MOTION_QUERY);
   body.scrollBy({
     top: scrollToReveal(
       target.getBoundingClientRect(),

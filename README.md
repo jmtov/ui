@@ -54,7 +54,7 @@ Cuál usar para cada cosa: [COMPONENTES.md](COMPONENTES.md).
 - **SelectSheet:** hoja para `overlay.sheet(SelectSheet, props)` que resuelve con los ids elegidos (única o múltiple, `tap` o `confirm`; buscador con más de 5, grupos, «agregar» y editar o borrar por fila).
 - **Row:** fila genérica con `leading`, título, descripción y `trailing`; sin acción es un `div`, con `onClick` un botón y con `href` un enlace.
 - **Capas:** `OverlayProvider` + `useOverlay()` (menús, confirmaciones, sheets).
-- **Hooks:** `useDrag`, `useTap`, `usePill` (el fondo que se desliza hasta el activo), `useAnimatedHeight`, `useDebouncedValue`, `usePolling`, `useSlowLoading`.
+- **Hooks:** `useDrag`, `useTap`, `usePill` (el fondo que se desliza hasta el activo), `useAnimatedHeight`, `useDebouncedValue`, `usePolling`, `useSlowLoading`, `useMediaQuery` (si una media query cumple; para decidir qué montar, no para estilos).
 - **Utilidades:** `relativeTime`, `errorMessage`, `mapWithConcurrency`.
 - **Íconos:** la lib usa Lucide (`lucide-solid`, peer dependency), un import por ícono. `themes/dark.css` fija en 1.5 el grosor de Lucide y de Tabler.
 

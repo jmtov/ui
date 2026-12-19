@@ -185,6 +185,7 @@ export type {
 export { useAnimatedHeight } from './hooks/useAnimatedHeight/useAnimatedHeight';
 export { useDebouncedValue } from './hooks/useDebouncedValue/useDebouncedValue';
 export { useDrag } from './hooks/useDrag/useDrag';
+export { useMediaQuery } from './hooks/useMediaQuery/useMediaQuery';
 export { usePill } from './hooks/usePill/usePill';
 export { usePolling } from './hooks/usePolling/usePolling';
 export { useSlowLoading } from './hooks/useSlowLoading/useSlowLoading';

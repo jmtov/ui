@@ -72,6 +72,7 @@ import PageTabs from './components/navigation/PageTabs/PageTabs';
 import ScreenHeader from './components/navigation/ScreenHeader/ScreenHeader';
 import TabContent from './components/navigation/TabContent/TabContent';
 import Tabs from './components/navigation/Tabs/Tabs';
+import { useMediaQuery } from './hooks/useMediaQuery/useMediaQuery';
 import OverlayHost from './overlay/OverlayHost';
 import OverlayProvider from './overlay/OverlayProvider';
 import OwnedLayer from './overlay/OwnedLayer';
@@ -637,5 +638,16 @@ describe('acciones junto al título', () => {
     expect(out).toContain('<h3');
     expect(out).toContain('group-title');
     expect(out).toContain('group-hint');
+  });
+});
+
+describe('useMediaQuery en servidor', () => {
+  it('devuelve false, también con un accessor, sin tocar el DOM', () => {
+    const out = renderToString(() => {
+      const fixed = useMediaQuery('(max-width: 600px)');
+      const reactive = useMediaQuery(() => '(max-width: 600px)');
+      return `${fixed()}-${reactive()}`;
+    });
+    expect(out).toBe('false-false');
   });
 });
