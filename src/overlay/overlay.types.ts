@@ -78,8 +78,23 @@ export interface SnackbarOptions {
   /** Sin la «X» de cerrar. */
   persistent?: boolean;
   closeLabel?: string;
-  /** El usuario lo cerró con la «X» (ya se está cerrando). */
+  /** El usuario lo cerró con la «X» (se llama antes que `onClose`). */
   onDismiss?: () => void;
+  /**
+   * Identifica el aviso: si ya hay uno abierto con la misma `key`, abrir otro
+   * no apila; actualiza el existente con estas opciones, reinicia su
+   * `durationMs` y devuelve el mismo handle. Uno que ya está saliendo no se
+   * reutiliza. Sin `key`, cada llamada abre uno nuevo.
+   */
+  key?: string;
+  /**
+   * Se llama una sola vez cuando el aviso se cierra, sea cual sea la causa:
+   * `durationMs`, la «X», `onClick`, `handle.close()` o desalojado por el tope
+   * (`maxSnackbars`). Va siempre después de `onDismiss` y de `onClick`, y
+   * cuando se llama el aviso ya no está abierto (empieza su salida). Usa el
+   * `onClose` vigente (el último de `update` o de la renovación por `key`).
+   */
+  onClose?: () => void;
 }
 
 /** Lo que devuelve `overlay.snackbar`: cambiarlo mientras está o cerrarlo. */
@@ -101,7 +116,8 @@ export interface OverlayApi {
   isOpen: Accessor<boolean>;
   // Abre un aviso que se queda hasta que se cierre (con su «X», con el handle,
   // o por quien lo abrió). No es modal: no tapa la página ni responde a Esc.
-  // Puede haber varios a la vez. Se dibuja en el `SnackbarOutlet` de la app
+  // Puede haber varios a la vez (tope: `maxSnackbars` del OverlayProvider).
+  // Con `key`, repetir el aviso lo renueva en vez de apilarlo. Se dibuja en el `SnackbarOutlet` de la app
   // (encima de la barra de navegación, por ejemplo); sin uno, flota abajo.
   snackbar: (options: SnackbarOptions) => SnackbarHandle;
   // Resuelve true si se confirmó, false si se canceló.

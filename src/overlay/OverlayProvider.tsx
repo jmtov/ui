@@ -8,8 +8,16 @@ import { OverlayContext } from './overlay.context';
 import { createOverlayStore } from './overlay.store';
 import type { SnackbarLayer } from './overlay.types';
 
-export default function OverlayProvider(props: ParentProps) {
-  const store = createOverlayStore();
+export default function OverlayProvider(
+  props: ParentProps<{
+    // Tope de snackbar apilados: al abrir otro con el cupo lleno, sale el más
+    // viejo. Sin él, sin tope.
+    maxSnackbars?: number;
+  }>,
+) {
+  const store = createOverlayStore({
+    maxSnackbars: () => props.maxSnackbars,
+  });
   const snackbars = createMemo(() =>
     store
       .layers()

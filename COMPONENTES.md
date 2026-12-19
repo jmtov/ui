@@ -74,6 +74,7 @@
 | Acciones siempre a la vista al pie de una hoja que se desplaza | `StickyFooter` (dentro del contenido; se suelta con el teclado abierto) | un `position: sticky` propio |
 | Aviso corto que se va solo | `showToast()` (con `<Toast />` montado) | `Snackbar` |
 | Aviso que se queda, con acción; o que se va solo (`durationMs`), o que es un botón entero (`onClick`); tono `default`, `danger` o `success` | `useOverlay().snackbar()` (con `<SnackbarOutlet />`) | `Toast` |
+| Aviso repetible sin apilar (mismo `key` renueva el abierto y reinicia su `durationMs`), con tope (`<OverlayProvider maxSnackbars={3}>`: sale el más viejo) y `onClose` (una vez, por cualquier causa de cierre; va después de `onDismiss`/`onClick`) | `useOverlay().snackbar({ key, onClose })` | un helper propio con temporizadores y mapa de avisos |
 | Saber si hay una capa abierta (diálogo, menú o sheet; los snackbar no cuentan) | `useOverlay().isOpen()` | |
 
 ## Se montan una vez, en la raíz de la app

@@ -231,6 +231,20 @@ function Avisos() {
         >
           Éxito, se va solo
         </Button>
+        <Button
+          onClick={() =>
+            overlay.snackbar({
+              key: 'guardado',
+              tone: 'success',
+              icon: <Check />,
+              message: 'Guardado (repetir lo renueva, no apila)',
+              durationMs: 4000,
+              onClose: () => logLine('snackbar: cerrado (onClose)'),
+            })
+          }
+        >
+          Con key, se renueva
+        </Button>
         {/* dónde se dibujan: fijo abajo, como encima de una barra de navegación */}
         <SnackbarOutlet class="pg__snackbars" />
       </Card>

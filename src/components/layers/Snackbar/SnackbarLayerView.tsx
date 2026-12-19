@@ -27,8 +27,9 @@ export default function SnackbarLayerView(props: { layer: SnackbarLayer }) {
         options().persistent
           ? undefined
           : () => {
-              props.layer.cancel();
+              // `onClose` (al cancelar) va después de `onDismiss`
               options().onDismiss?.();
+              props.layer.cancel();
             }
       }
     />

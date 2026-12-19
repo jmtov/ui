@@ -15,7 +15,14 @@ import type {
   SnackbarOptions,
 } from './overlay.types';
 
-export function createOverlayStore(): OverlayStore {
+export interface OverlayStoreConfig {
+  // Tope de snackbar abiertos a la vez; sin él (o menor que 1), sin tope.
+  maxSnackbars?: () => number | undefined;
+}
+
+export function createOverlayStore({
+  maxSnackbars,
+}: OverlayStoreConfig = {}): OverlayStore {
   const [layers, setLayers] = createSignal<Layer[]>([]);
   let nextId = 0;
 
@@ -137,10 +144,44 @@ export function createOverlayStore(): OverlayStore {
     });
   }
 
+  // Lo que hace falta para reutilizar un aviso abierto con la misma `key`.
+  const snackbarEntries = new WeakMap<
+    SnackbarLayer,
+    { handle: SnackbarHandle; reuse: (options: SnackbarOptions) => void }
+  >();
+
+  const openSnackbars = () =>
+    layers().filter(
+      (layer): layer is SnackbarLayer =>
+        layer.kind === 'snackbar' && layer.open(),
+    );
+
   function snackbar(
     options: SnackbarOptions,
     owner?: Owner | null,
   ): SnackbarHandle {
+    // misma `key` que uno abierto: lo renueva en vez de apilar otro (uno que
+    // ya está saliendo no cuenta: se abre uno nuevo)
+    if (options.key !== undefined) {
+      const existing = openSnackbars().find(
+        (layer) => layer.options().key === options.key,
+      );
+      const entry = existing && snackbarEntries.get(existing);
+      if (entry) {
+        entry.reuse(options);
+        return entry.handle;
+      }
+    }
+
+    // tope: con el cupo lleno sale el abierto más viejo (con su `onClose`)
+    const max = maxSnackbars?.();
+    if (max !== undefined && max >= 1) {
+      const open = openSnackbars();
+      for (const old of open.slice(0, Math.max(0, open.length - max + 1))) {
+        old.cancel();
+      }
+    }
+
     const [open, setOpen] = createSignal(true);
     const [current, setCurrent] = createSignal(options);
     let timer: ReturnType<typeof setTimeout> | undefined;
@@ -148,6 +189,8 @@ export function createOverlayStore(): OverlayStore {
       if (!open()) return;
       clearTimeout(timer);
       remove(layer, setOpen, snackbarCloseMs());
+      // una sola vez: `open()` ya es false, así que un segundo cierre sale arriba
+      current().onClose?.();
     };
     const layer: SnackbarLayer = {
       kind: 'snackbar',
@@ -163,9 +206,7 @@ export function createOverlayStore(): OverlayStore {
       const ms = current().durationMs;
       if (ms !== undefined && ms > 0) timer = setTimeout(close, ms);
     };
-    add(layer);
-    schedule();
-    return {
+    const handle: SnackbarHandle = {
       update: (changes) => {
         if (!open()) return;
         setCurrent((previous) => ({ ...previous, ...changes }));
@@ -174,6 +215,16 @@ export function createOverlayStore(): OverlayStore {
       },
       close,
     };
+    snackbarEntries.set(layer, {
+      handle,
+      reuse: (next) => {
+        setCurrent(() => next);
+        schedule();
+      },
+    });
+    add(layer);
+    schedule();
+    return handle;
   }
 
   // Los snackbar no son modales: no cuentan como «hay algo abierto».
