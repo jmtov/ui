@@ -70,8 +70,8 @@
     padding: 0;
   }
 
-  .icon-btn-xxs svg {
-    height: 100;
+  .icon-btn--xxs svg {
+    height: 75%;
   }
 
   .icon-btn--xs {

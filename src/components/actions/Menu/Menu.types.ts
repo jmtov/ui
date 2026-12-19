@@ -34,12 +34,20 @@ interface MenuBaseProps {
   // sin `label`: botón de ícono (Ellipsis por defecto). Con `label`: botón con
   // ese texto e ícono.
   // `variant` solo vale con `label` (el botón con texto)
-  trigger?: {
-    icon?: Component;
-    label?: string;
-    size?: 'xs' | 'sm' | 'md';
-    variant?: ButtonVariant;
-  };
+  // `size: 'xxs'` solo existe en el botón de ícono (el Button no lo tiene)
+  trigger?:
+    | {
+        icon?: Component;
+        label?: undefined;
+        size?: 'xxs' | 'xs' | 'sm' | 'md';
+        variant?: undefined;
+      }
+    | {
+        icon?: Component;
+        label: string;
+        size?: 'xs' | 'sm' | 'md';
+        variant?: ButtonVariant;
+      };
   header?: () => JSX.Element;
   onOpen?: () => void; // al tocar el botón, antes de abrir (pedir datos)
   class?: string; // al envoltorio
