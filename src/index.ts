@@ -21,6 +21,12 @@ export { default as Avatar } from './components/content/Avatar/Avatar';
 export type { AvatarProps } from './components/content/Avatar/Avatar.types';
 export { default as Collapsible } from './components/content/Collapsible/Collapsible';
 export type { CollapsibleProps } from './components/content/Collapsible/Collapsible.types';
+export { default as Dot } from './components/content/Dot/Dot';
+export type {
+  DotProps,
+  DotSize,
+  DotTone,
+} from './components/content/Dot/Dot.types';
 export { default as EmptyState } from './components/content/EmptyState/EmptyState';
 export type { EmptyStateProps } from './components/content/EmptyState/EmptyState.types';
 export { default as SectionTitle } from './components/content/SectionTitle/SectionTitle';
@@ -195,4 +201,8 @@ export type {
 export { useOverlay } from './overlay/useOverlay';
 export { errorMessage } from './utils/errorMessage';
 export { mapWithConcurrency } from './utils/mapWithConcurrency';
+export {
+  installPopoverPolyfill,
+  isPopoverOpen,
+} from './utils/popover.polyfill';
 export { relativeTime } from './utils/relativeTime';

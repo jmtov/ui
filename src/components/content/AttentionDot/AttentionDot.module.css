@@ -11,34 +11,13 @@
     grid-area: 1 / 1;
   }
 
-  /* El cuadrito va montado en la esquina superior derecha del botón, mitad fuera. */
-  .dot {
+  /* El cuadrito (un `Dot` con ping) va montado en la esquina superior derecha del botón, mitad fuera. */
+  .wrap > .dot {
+    --dot-size: var(--attention-dot-size, var(--space-2));
+    --dot-ping: var(--attention-dot-ping, var(--space-2));
+
     place-self: start end;
-    width: var(--attention-dot-size, var(--space-2));
-    height: var(--attention-dot-size, var(--space-2));
-    background: var(--fg);
-    /* la forma es la de los botones del tema: cuadrada con radios en 0, redondeada si el tema lo está */
-    border-radius: var(--radius-action);
     translate: 50% -50%;
     pointer-events: none;
-  }
-
-  /* De vez en cuando sale una silueta del punto y se desvanece. */
-  @media (prefers-reduced-motion: no-preference) {
-    .dot {
-      animation: attention-dot-ping calc(var(--duration-slow) * 10) var(--ease)
-        infinite;
-    }
-  }
-
-  @keyframes attention-dot-ping {
-    0% {
-      box-shadow: 0 0 0 0 var(--fg);
-    }
-
-    15%,
-    100% {
-      box-shadow: 0 0 0 var(--attention-dot-ping, var(--space-2)) transparent;
-    }
   }
 }

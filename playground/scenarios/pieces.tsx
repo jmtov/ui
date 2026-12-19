@@ -10,8 +10,10 @@ import Trash from 'lucide-solid/icons/trash';
 import Users from 'lucide-solid/icons/users';
 import type { JSX } from 'solid-js';
 import {
+  AttentionDot,
   Avatar,
   Button,
+  Dot,
   EmptyState,
   GridItem,
   GridItemSkeleton,
@@ -262,6 +264,16 @@ function Avisos() {
 function Varios() {
   return (
     <>
+      <Card title="Dot · AttentionDot">
+        <Dot />
+        <Dot tone="danger" />
+        <Dot tone="success" size="lg" />
+        <Dot tone="warning" ring />
+        <Dot tone="danger" ping />
+        <AttentionDot show>
+          <Button>Notificaciones</Button>
+        </AttentionDot>
+      </Card>
       <Card title="TextMarquee">
         <div style={{ width: '12rem' }}>
           <TextMarquee text="Cabe en el ancho: queda quieto" />

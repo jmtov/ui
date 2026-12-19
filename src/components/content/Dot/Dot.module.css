@@ -1,0 +1,60 @@
+@layer reset, ui;
+@layer ui.tokens, ui.theme, ui.components;
+
+@layer ui.components {
+  .dot {
+    --dot-color: var(--fg);
+    --dot-side: var(--dot-size, var(--space-2));
+
+    display: inline-block;
+    flex: none;
+    width: var(--dot-side);
+    height: var(--dot-side);
+    background: var(--dot-color);
+    /* la forma es la de los botones del tema: cuadrada con radios en 0, redondeada si el tema lo está */
+    border-radius: var(--radius-action);
+  }
+
+  .dot--sm {
+    --dot-side: var(--dot-size, var(--space-1));
+  }
+
+  .dot--lg {
+    --dot-side: var(--dot-size, var(--space-3));
+  }
+
+  .dot--danger {
+    --dot-color: var(--danger);
+  }
+
+  .dot--success {
+    --dot-color: var(--success);
+  }
+
+  .dot--warning {
+    --dot-color: var(--warning);
+  }
+
+  .dot--ring {
+    box-shadow: 0 0 0 var(--dot-ring, var(--border-w-strong))
+      color-mix(in srgb, var(--dot-color) 30%, transparent);
+  }
+
+  /* De vez en cuando sale una silueta del punto y se desvanece. */
+  @media (prefers-reduced-motion: no-preference) {
+    .dot--ping {
+      animation: dot-ping calc(var(--duration-slow) * 10) var(--ease) infinite;
+    }
+  }
+
+  @keyframes dot-ping {
+    0% {
+      box-shadow: 0 0 0 0 var(--dot-color);
+    }
+
+    15%,
+    100% {
+      box-shadow: 0 0 0 var(--dot-ping, var(--space-2)) transparent;
+    }
+  }
+}

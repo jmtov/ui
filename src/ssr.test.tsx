@@ -12,6 +12,7 @@ import StickyFooter from './components/actions/StickyFooter/StickyFooter';
 import AttentionDot from './components/content/AttentionDot/AttentionDot';
 import Avatar from './components/content/Avatar/Avatar';
 import Collapsible from './components/content/Collapsible/Collapsible';
+import Dot from './components/content/Dot/Dot';
 import EmptyState from './components/content/EmptyState/EmptyState';
 import SectionTitle from './components/content/SectionTitle/SectionTitle';
 import GridItemSkeleton from './components/content/Skeletons/GridItem/GridItemSkeleton';
@@ -345,6 +346,13 @@ const cases: Record<string, () => JSX.Element> = {
     <AttentionDot show>
       <button type="button">Más</button>
     </AttentionDot>
+  ),
+  Dot: () => (
+    <>
+      <Dot />
+      <Dot tone="danger" size="lg" ping ring />
+      <Dot label="Tiene problemas" />
+    </>
   ),
   Collapsible: () => (
     <Collapsible title="Fijados" note="(1)" noteAlways>

@@ -57,7 +57,8 @@
 | Fila con imagen cuadrada (portada, miniatura) | `ListRow` |
 | Grilla de portadas | `ItemGrid` + `GridItem` |
 | Título de una sección | `SectionTitle`; si se pliega, `Collapsible` (`aside` para lo que va a la derecha) |
-| Avisar, en la esquina de un botón, de que dentro hay algo por ver | `AttentionDot` (`show`; el botón va dentro) |
+| Avisar, en la esquina de un botón, de que dentro hay algo por ver | `AttentionDot` (`show`; el botón va dentro; compone un `Dot` con `ping`) |
+| Punto de estado suelto (pendiente, con problemas, conectado) | `Dot` (`tone`, `size`, `ping` = silueta que se desvanece, `ring` = aro fijo; decorativo salvo con `label`) |
 | Estado de algo (solo lectura) | `StatusChip` (si se toca, es `Chip`) |
 | Persona | `Avatar` |
 | Nada que mostrar | `EmptyState` |
@@ -81,6 +82,8 @@
 
 `<OverlayProvider>` (envuelve la app), `<Toast />`, `<TooltipHost />` y, si hay snackbars sobre una barra, `<SnackbarOutlet />`.
 
+**Polyfill de `popover`:** el `OverlayProvider` lo instala solo al montar (solo en cliente, idempotente; en un navegador que ya trae `popover` no hace nada). Cubre `showPopover`, `hidePopover`, `popovertarget`, cierre con clic fuera o Esc y el evento `toggle` (`newState`): lo que usan `MenuPanel` y las capas, para Safari < 17. Si una app necesita `showPopover()` antes de montar el provider, llama a `installPopoverPolyfill()` (exportado); `isPopoverOpen(el)` lee el estado con o sin soporte nativo.
+
 ### Contexto de las capas (`useOverlay`)
 
 Las capas (`sheet`, `confirm`, `menu`, `snackbar`) las dibuja el host, bajo el `OverlayProvider`; aun así **ven el contexto de quien las abrió**. `useOverlay()` captura el owner de Solid al llamarse (en el setup de un componente o hook) y lo guarda en cada capa que abre; el host monta su contenido con `createRoot(…, owner)` (`OwnedLayer`). Así una hoja que usa `useContext` de un provider que la app puso *debajo* del `OverlayProvider` lo encuentra.
@@ -91,7 +94,7 @@ Las capas (`sheet`, `confirm`, `menu`, `snackbar`) las dibuja el host, bajo el `
 
 ## Hooks y utilidades
 
-`useDrag`, `useTap`, `usePill`, `useAnimatedHeight`, `useDebouncedValue`, `usePolling`, `useSlowLoading` · `relativeTime`, `errorMessage`, `mapWithConcurrency`, `sheetCloseMs`.
+`useDrag`, `useTap`, `usePill`, `useAnimatedHeight`, `useDebouncedValue`, `usePolling`, `useSlowLoading` · `relativeTime`, `errorMessage`, `mapWithConcurrency`, `sheetCloseMs`, `installPopoverPolyfill`, `isPopoverOpen`.
 
 ## Reglas al usarlos
 

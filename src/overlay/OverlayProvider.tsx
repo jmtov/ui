@@ -1,8 +1,9 @@
 // Punto único de montaje de las capas de la app. Quien quiera abrir un
 // diálogo o un menú lo pide con `useOverlay()` (confirm / menu); no monta
 // nada por su cuenta.
-import { createMemo, createSignal, type ParentProps } from 'solid-js';
+import { createMemo, createSignal, onMount, type ParentProps } from 'solid-js';
 import { SnackbarRegionContext } from '../components/layers/Snackbar/snackbar.context';
+import { installPopoverPolyfill } from '../utils/popover.polyfill';
 import OverlayHost from './OverlayHost';
 import { OverlayContext } from './overlay.context';
 import { createOverlayStore } from './overlay.store';
@@ -15,6 +16,9 @@ export default function OverlayProvider(
     maxSnackbars?: number;
   }>,
 ) {
+  // Safari antiguo no trae `popover`: las capas llaman showPopover() directo.
+  // onMount no corre en el servidor, así que el SSR no toca el DOM.
+  onMount(installPopoverPolyfill);
   const store = createOverlayStore({
     maxSnackbars: () => props.maxSnackbars,
   });
