@@ -197,6 +197,22 @@ export const SECTIONS: Section[] = [
         value: ref('--gutter'),
         use: 'Margen derecho (una app con --gutter de dos valores lo separa)',
       },
+      '--safe-top': {
+        value: raw('env(safe-area-inset-top, 0px)'),
+        use: 'Área segura del teléfono arriba (notch, barra de estado); 0 donde no hay. La respeta `SafeArea`',
+      },
+      '--safe-right': {
+        value: raw('env(safe-area-inset-right, 0px)'),
+        use: 'Área segura del teléfono a la derecha',
+      },
+      '--safe-bottom': {
+        value: raw('env(safe-area-inset-bottom, 0px)'),
+        use: 'Área segura del teléfono abajo (indicador de inicio)',
+      },
+      '--safe-left': {
+        value: raw('env(safe-area-inset-left, 0px)'),
+        use: 'Área segura del teléfono a la izquierda',
+      },
       '--bottom-padding': { value: rem(1.25), use: 'Aire al pie', step: 0.25 },
     },
   },

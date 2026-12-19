@@ -61,6 +61,7 @@
 | Fila de título + acciones (interno de `SectionTitle` y `Group`; no se usa suelto) | `TitleBar` |
 | Avisar, en la esquina de un botón, de que dentro hay algo por ver | `AttentionDot` (`show`; el botón va dentro; compone un `Dot` con `ping`) |
 | Punto de estado suelto (pendiente, con problemas, conectado) | `Dot` (`tone`, `size`, `ping` = silueta que se desvanece, `ring` = aro fijo; `tooltip` = el tooltip de la lib; decorativo salvo con `label` o `tooltip`) |
+| Respetar el área segura del teléfono (notch, barra de estado, indicador de inicio) en un contenedor | `SafeArea` (`edges` = lados con padding; usa los tokens `--safe-top/right/bottom/left`, que también sirven sueltos en CSS) |
 | Estado de algo (solo lectura) | `StatusChip` (si se toca, es `Chip`) |
 | Persona | `Avatar` |
 | Nada que mostrar | `EmptyState` |
@@ -79,6 +80,7 @@
 | Aviso que se queda, con acción; o que se va solo (`durationMs`), o que es un botón entero (`onClick`); tono `default`, `danger` o `success` | `useOverlay().snackbar()` (con `<SnackbarOutlet />`) | `Toast` |
 | Aviso repetible sin apilar (mismo `key` renueva el abierto y reinicia su `durationMs`), con tope (`<OverlayProvider maxSnackbars={3}>`: sale el más viejo) y `onClose` (una vez, por cualquier causa de cierre; va después de `onDismiss`/`onClick`) | `useOverlay().snackbar({ key, onClose })` | un helper propio con temporizadores y mapa de avisos |
 | Saber si hay una capa abierta (diálogo, menú o sheet; los snackbar no cuentan) | `useOverlay().isOpen()` | |
+| Medir un elemento en JS (ancho y alto vivos) | `useElementSize()` (`ref={el.ref}`, `el.size()` = `{ width, height }` de la caja de borde; `0 × 0` sin elemento) | un `ResizeObserver` a mano |
 | Saber en JS si la pantalla es angosta / una media query | `useMediaQuery(query)` (señal; `query` puede ser un accessor; en servidor, `false`). Solo para decidir qué **montar**: si basta con cambiar un estilo, resuélvelo en el CSS con `@media` | `window.matchMedia` o un `resize` a mano |
 
 ## Se montan una vez, en la raíz de la app
@@ -97,7 +99,7 @@ Las capas (`sheet`, `confirm`, `menu`, `snackbar`) las dibuja el host, bajo el `
 
 ## Hooks y utilidades
 
-`useDrag`, `useTap`, `usePill`, `useAnimatedHeight`, `useDebouncedValue`, `usePolling`, `useSlowLoading`, `useMediaQuery` · `relativeTime`, `errorMessage`, `mapWithConcurrency`, `sheetCloseMs`, `installPopoverPolyfill`, `isPopoverOpen`.
+`useDrag`, `useTap`, `usePill`, `useAnimatedHeight`, `useDebouncedValue`, `usePolling`, `useSlowLoading`, `useMediaQuery`, `useElementSize` · `relativeTime`, `errorMessage`, `mapWithConcurrency`, `sheetCloseMs`, `installPopoverPolyfill`, `isPopoverOpen`.
 
 ## Reglas al usarlos
 

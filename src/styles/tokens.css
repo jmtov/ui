@@ -97,6 +97,14 @@
     --gutter-left: var(--gutter);
     /* Margen derecho (una app con --gutter de dos valores lo separa) */
     --gutter-right: var(--gutter);
+    /* Área segura del teléfono arriba (notch, barra de estado); 0 donde no hay. La respeta `SafeArea` */
+    --safe-top: env(safe-area-inset-top, 0px);
+    /* Área segura del teléfono a la derecha */
+    --safe-right: env(safe-area-inset-right, 0px);
+    /* Área segura del teléfono abajo (indicador de inicio) */
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    /* Área segura del teléfono a la izquierda */
+    --safe-left: env(safe-area-inset-left, 0px);
     /* Aire al pie */
     --bottom-padding: 1.25rem;
     /* Controles. Alto mínimo de lo que se toca: tantas veces su letra. */

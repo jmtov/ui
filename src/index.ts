@@ -29,6 +29,11 @@ export type {
 } from './components/content/Dot/Dot.types';
 export { default as EmptyState } from './components/content/EmptyState/EmptyState';
 export type { EmptyStateProps } from './components/content/EmptyState/EmptyState.types';
+export { default as SafeArea } from './components/content/SafeArea/SafeArea';
+export type {
+  SafeAreaProps,
+  SafeEdge,
+} from './components/content/SafeArea/SafeArea.types';
 export { default as SectionTitle } from './components/content/SectionTitle/SectionTitle';
 export type { SectionTitleProps } from './components/content/SectionTitle/SectionTitle.types';
 export { default as GridItemSkeleton } from './components/content/Skeletons/GridItem/GridItemSkeleton';
@@ -185,6 +190,10 @@ export type {
 export { useAnimatedHeight } from './hooks/useAnimatedHeight/useAnimatedHeight';
 export { useDebouncedValue } from './hooks/useDebouncedValue/useDebouncedValue';
 export { useDrag } from './hooks/useDrag/useDrag';
+export {
+  type ElementSize,
+  useElementSize,
+} from './hooks/useElementSize/useElementSize';
 export { useMediaQuery } from './hooks/useMediaQuery/useMediaQuery';
 export { usePill } from './hooks/usePill/usePill';
 export { usePolling } from './hooks/usePolling/usePolling';

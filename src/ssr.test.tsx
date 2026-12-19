@@ -14,6 +14,7 @@ import Avatar from './components/content/Avatar/Avatar';
 import Collapsible from './components/content/Collapsible/Collapsible';
 import Dot from './components/content/Dot/Dot';
 import EmptyState from './components/content/EmptyState/EmptyState';
+import SafeArea from './components/content/SafeArea/SafeArea';
 import SectionTitle from './components/content/SectionTitle/SectionTitle';
 import GridItemSkeleton from './components/content/Skeletons/GridItem/GridItemSkeleton';
 import RowSkeleton from './components/content/Skeletons/Row/RowSkeleton';
@@ -376,6 +377,11 @@ const cases: Record<string, () => JSX.Element> = {
         <h2>Título</h2>
       </TitleBar>
     </>
+  ),
+  SafeArea: () => (
+    <SafeArea edges={['top', 'bottom']} class="x">
+      Contenido
+    </SafeArea>
   ),
   AttentionDot: () => (
     <AttentionDot show>

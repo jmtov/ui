@@ -1,0 +1,21 @@
+@layer reset, ui;
+@layer ui.tokens, ui.theme, ui.components;
+
+@layer ui.components {
+  /* Cada lado que se respeta suma el área segura del teléfono como padding (`--safe-*`). */
+  .top {
+    padding-top: var(--safe-top);
+  }
+
+  .right {
+    padding-right: var(--safe-right);
+  }
+
+  .bottom {
+    padding-bottom: var(--safe-bottom);
+  }
+
+  .left {
+    padding-left: var(--safe-left);
+  }
+}
