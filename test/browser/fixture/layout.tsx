@@ -42,14 +42,15 @@ function App() {
   const [tab, setTab] = createSignal<Key>('uno');
   const [open, setOpen] = createSignal(false);
   const [sheet, setSheet] = createSignal<
-    'bottom' | 'right' | 'free' | 'bare' | null
+    'bottom' | 'right' | 'left' | 'free' | 'bare' | null
   >(null);
   const [choice, setChoice] = createSignal('o0');
   const [taps, setTaps] = createSignal(0);
   let snackbar: { close: () => void } | undefined;
-  const closer = (name: 'bottom' | 'right' | 'free' | 'bare') => () => {
-    if (sheet() === name) setSheet(null);
-  };
+  const closer =
+    (name: 'bottom' | 'right' | 'left' | 'free' | 'bare') => () => {
+      if (sheet() === name) setSheet(null);
+    };
 
   return (
     <>
@@ -128,6 +129,7 @@ function App() {
       <div id="capas">
         <Button onClick={() => setSheet('bottom')}>Hoja abajo</Button>
         <Button onClick={() => setSheet('right')}>Hoja al costado</Button>
+        <Button onClick={() => setSheet('left')}>Hoja a la izquierda</Button>
         <Button onClick={() => setSheet('free')}>Hoja libre</Button>
         <Button onClick={() => setSheet('bare')}>Hoja sin botón</Button>
         <Button onClick={() => setTaps((n) => n + 1)}>Contar: {taps()}</Button>
@@ -157,6 +159,14 @@ function App() {
         onClose={closer('right')}
         title="Costado"
         side="right"
+      >
+        <p>Cuerpo</p>
+      </Sheet>
+      <Sheet
+        open={sheet() === 'left'}
+        onClose={closer('left')}
+        title="Izquierda"
+        side="left"
       >
         <p>Cuerpo</p>
       </Sheet>

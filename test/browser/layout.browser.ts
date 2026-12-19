@@ -207,6 +207,18 @@ test('Sheet al costado: pegada a la derecha y con botón que cierra', async () =
   expect(await page.locator('dialog[open]').count()).toBe(0);
 });
 
+test('Sheet a la izquierda: pegada al borde izquierdo y con botón que cierra', async () => {
+  await button('Hoja a la izquierda').click();
+  await wait(600);
+  const dialog = page.locator('dialog[open]');
+  const d = await box(dialog);
+  expect(await dialog.getAttribute('data-side')).toBe('left');
+  expect(Math.abs(d.x)).toBeLessThan(1);
+  await button('Cerrar').click();
+  await wait(600);
+  expect(await page.locator('dialog[open]').count()).toBe(0);
+});
+
 test('Sheet con closeButton={false} no lo muestra ni al costado', async () => {
   await button('Hoja sin botón').click();
   await wait(600);

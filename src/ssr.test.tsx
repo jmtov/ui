@@ -542,6 +542,26 @@ describe('render en servidor', () => {
   }
 });
 
+describe('Sheet al costado', () => {
+  const html = (side: 'right' | 'left') =>
+    renderToString(() => (
+      <Sheet open title="Hoja" side={side} onClose={noop}>
+        <input />
+      </Sheet>
+    ));
+
+  it('left y right marcan su lado, comparten la clase aside y traen cerrar', () => {
+    for (const side of ['right', 'left'] as const) {
+      const out = html(side);
+      expect(out).toContain(`data-side="${side}"`);
+      expect(out).toContain(`sheet--${side}`);
+      expect(out).toContain('sheet--aside');
+      expect(out).toContain('aria-label="Cerrar"');
+    }
+    expect(html('left')).not.toContain('sheet--right');
+  });
+});
+
 describe('acciones junto al título', () => {
   const action = () => <IconButton label="Añadir" icon={() => 'x'} size="xs" />;
   const html = (render: () => JSX.Element) => renderToString(render);

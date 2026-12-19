@@ -28,7 +28,7 @@ export default {
       use: 'Ancho máximo al salir por abajo',
       unit: 'rem',
     },
-    '--sheet-width': { use: 'Ancho al salir por la derecha', unit: 'rem' },
+    '--sheet-width': { use: 'Ancho al salir por un costado', unit: 'rem' },
     '--sheet-icon-radius': { use: 'Redondeo del ícono', unit: 'rem' },
   },
 } satisfies ComponentTokens;

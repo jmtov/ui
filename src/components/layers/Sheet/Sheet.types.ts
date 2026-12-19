@@ -12,11 +12,11 @@ export type SheetProps = {
   fullScreen?: boolean;
   /** Con `fullScreen`: hasta el borde de arriba de la pantalla. */
   edgeToEdge?: boolean;
-  /** De dónde sale (por omisión, `bottom`). A la derecha no se arrastra. */
-  side?: 'bottom' | 'right';
+  /** De dónde sale (por omisión, `bottom`). A un costado no se arrastra. */
+  side?: 'bottom' | 'right' | 'left';
   /** `false`: sin velo, y la página de atrás sigue usable y se desplaza. */
   modal?: boolean;
-  /** Botón para cerrar en la cabecera. Por omisión, a la derecha o sin velo. */
+  /** Botón para cerrar en la cabecera. Por omisión, a un costado o sin velo. */
   closeButton?: boolean;
   /** Foca el primer campo al abrir (por defecto). */
   autofocus?: boolean;

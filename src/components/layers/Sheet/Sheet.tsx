@@ -1,4 +1,4 @@
-// Hoja sobre `<dialog>`, abajo o a la derecha. Modal (por omisión): capa superior,
+// Hoja sobre `<dialog>`, abajo o a un costado (derecha o izquierda). Modal (por omisión): capa superior,
 // foco atrapado, el resto inerte y velo en `::backdrop`, todo del navegador; se
 // cierra con Esc, el velo o arrastrando la cabecera. Con `modal={false}` la
 // página sigue usable y se cierra con Esc (con el foco dentro) o desde quien la usa.
@@ -23,10 +23,11 @@ export default function Sheet(props: SheetProps) {
   const fullScreen = retainWhileOpen(isOpen, () => props.fullScreen);
   const edgeToEdge = retainWhileOpen(isOpen, () => props.edgeToEdge);
   const side = retainWhileOpen(isOpen, () => props.side ?? 'bottom');
+  const aside = () => side() !== 'bottom';
   // sin velo o a un costado no se puede arrastrar ni tocar fuera: hace falta
   const closable = retainWhileOpen(
     isOpen,
-    () => props.closeButton ?? (side() === 'right' || props.modal === false),
+    () => props.closeButton ?? (aside() || props.modal === false),
   );
   const icon = retainWhileOpen(
     isOpen,
@@ -42,7 +43,7 @@ export default function Sheet(props: SheetProps) {
   );
 
   const drag = useSheetDrag({
-    handle: () => (side() === 'right' ? undefined : handleRef()),
+    handle: () => (aside() ? undefined : handleRef()),
     height: () => dialogRef()?.offsetHeight ?? 0,
     onDismiss: () => props.onClose(),
     onStart: (event) =>
@@ -76,7 +77,9 @@ export default function Sheet(props: SheetProps) {
         [styles['sheet--dragging']]: drag.dragging(),
         [styles['sheet--fullscreen']]: fullScreen(),
         [styles['sheet--edge']]: edgeToEdge(),
+        [styles['sheet--aside']]: aside(),
         [styles['sheet--right']]: side() === 'right',
+        [styles['sheet--left']]: side() === 'left',
       }}
       style={style()}
       data-part="sheet"

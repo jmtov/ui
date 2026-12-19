@@ -73,7 +73,7 @@
 |---|---|---|
 | Cabecera de pantalla | `ScreenHeader` | un `<h1>` con flecha propia |
 | Navegación principal | `NavBar` (sin router: tú dices la activa) | `Tabs` |
-| Hoja inferior o lateral | `Sheet`; desde código, `useOverlay().sheet(Componente, props)` | un `<dialog>` propio |
+| Hoja inferior o lateral (`side`: `bottom`, `right`, `left`) | `Sheet`; desde código, `useOverlay().sheet(Componente, props)` | un `<dialog>` propio |
 | Acciones siempre a la vista al pie de una hoja que se desplaza | `StickyFooter` (dentro del contenido; se suelta con el teclado abierto) | un `position: sticky` propio |
 | Aviso corto que se va solo | `showToast()` (con `<Toast />` montado) | `Snackbar` |
 | Aviso que se queda, con acción; o que se va solo (`durationMs`), o que es un botón entero (`onClick`); tono `default`, `danger` o `success` | `useOverlay().snackbar()` (con `<SnackbarOutlet />`) | `Toast` |

@@ -111,21 +111,34 @@
     }
   }
 
-  /* a la derecha: alto completo, redondeada del lado de la página */
-  .sheet.sheet--right {
+  /* a un costado: alto completo, redondeada del lado de la página. `--sheet-dir`
+     (1 derecha, -1 izquierda) es la dirección de entrada y salida. */
+  .sheet.sheet--aside {
     width: var(--sheet-width, 26rem);
     max-width: calc(100vw - 2rem);
     height: 100dvh;
     max-height: 100dvh;
-    margin: 0 0 0 auto;
     border-block: 0;
-    border-inline-end: 0;
+  }
+
+  .sheet.sheet--right {
+    --sheet-dir: 1;
+    margin: 0 0 0 auto;
+    border-right: 0;
     border-radius: var(--sheet-radius, var(--radius-surface)) 0 0
       var(--sheet-radius, var(--radius-surface));
   }
 
-  .sheet.sheet--right:not([data-state="open"]) {
-    transform: translateX(110%);
+  .sheet.sheet--left {
+    --sheet-dir: -1;
+    margin: 0 auto 0 0;
+    border-left: 0;
+    border-radius: 0 var(--sheet-radius, var(--radius-surface))
+      var(--sheet-radius, var(--radius-surface)) 0;
+  }
+
+  .sheet.sheet--aside:not([data-state="open"]) {
+    transform: translateX(calc(110% * var(--sheet-dir)));
   }
 
   .sheet.sheet--dragging {
@@ -237,13 +250,13 @@
     padding-bottom: var(--kb);
   }
 
-  .sheet.sheet--right .sheet__handle {
+  .sheet.sheet--aside .sheet__handle {
     padding-block-start: calc(env(safe-area-inset-top, 0px) + var(--space-4));
     cursor: auto;
     touch-action: auto;
   }
 
-  .sheet.sheet--right .sheet__grabber {
+  .sheet.sheet--aside .sheet__grabber {
     display: none;
   }
 }
