@@ -27,4 +27,11 @@
   .floating > * {
     pointer-events: auto;
   }
+
+  /* Un aviso es del momento: no sale en el papel (ni flotando ni en el hueco de la app). */
+  @media print {
+    .stack {
+      display: none;
+    }
+  }
 }
