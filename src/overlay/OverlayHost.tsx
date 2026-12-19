@@ -17,6 +17,7 @@ import { SnackbarStack } from '../components/layers/Snackbar/SnackbarOutlet';
 import styles from '../components/layers/Snackbar/SnackbarOutlet.module.css';
 import { SnackbarRegionContext } from '../components/layers/Snackbar/snackbar.context';
 import FollowTopSheet from '../topSheet/FollowTopSheet';
+import OwnedLayer from './OwnedLayer';
 import type { Layer } from './overlay.types';
 
 export default function OverlayHost(props: { layers: Accessor<Layer[]> }) {
@@ -51,17 +52,27 @@ export default function OverlayHost(props: { layers: Accessor<Layer[]> }) {
         {(layer) => (
           <Switch>
             <Match when={layer.kind === 'confirm' && layer}>
-              {(confirm) => <ConfirmLayerView layer={confirm()} />}
+              {(confirm) => (
+                <OwnedLayer owner={confirm().owner}>
+                  {() => <ConfirmLayerView layer={confirm()} />}
+                </OwnedLayer>
+              )}
             </Match>
             <Match when={layer.kind === 'menu' && layer}>
               {(menu) => (
                 <FollowTopSheet>
-                  <MenuPanel layer={menu()} />
+                  <OwnedLayer owner={menu().owner}>
+                    {() => <MenuPanel layer={menu()} />}
+                  </OwnedLayer>
                 </FollowTopSheet>
               )}
             </Match>
             <Match when={layer.kind === 'sheet' && layer}>
-              {(sheet) => <SheetLayerView layer={sheet()} />}
+              {(sheet) => (
+                <OwnedLayer owner={sheet().owner}>
+                  {() => <SheetLayerView layer={sheet()} />}
+                </OwnedLayer>
+              )}
             </Match>
           </Switch>
         )}

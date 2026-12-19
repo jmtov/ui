@@ -1,8 +1,68 @@
 // Página mínima para las pruebas de navegador: solo lo que ellas tocan.
-import { createSignal, Show } from 'solid-js';
+import {
+  createContext,
+  createSignal,
+  onCleanup,
+  Show,
+  useContext,
+} from 'solid-js';
 import { render } from 'solid-js/web';
 import '../../../src/styles/tokens.css';
-import { Button, Menu, OverlayProvider, Sheet, useOverlay } from '../../../src';
+import {
+  Button,
+  Menu,
+  OverlayProvider,
+  Sheet,
+  type SheetLayerProps,
+  useOverlay,
+} from '../../../src';
+
+// un contexto de la app, debajo del OverlayProvider, que la hoja debe ver
+const AppContext = createContext('sin contexto');
+
+function ContextSheet(props: SheetLayerProps) {
+  const value = useContext(AppContext);
+  onCleanup(() => {
+    (window as unknown as { sheetCleanups: number }).sheetCleanups += 1;
+  });
+  return (
+    <Sheet
+      open={props.open}
+      onClose={props.onClose}
+      title={`Contexto ${value}`}
+    >
+      <Button onClick={() => props.close()}>Cerrar contexto</Button>
+    </Sheet>
+  );
+}
+
+// abre una hoja y se desmonta enseguida: la hoja debe seguir viva
+function Opener(props: { onOpened: () => void }) {
+  const overlay = useOverlay();
+  return (
+    <Button
+      onClick={() => {
+        void overlay.sheet(ContextSheet, {});
+        props.onOpened();
+      }}
+    >
+      Hoja con contexto
+    </Button>
+  );
+}
+
+function ContextArea() {
+  const [shown, setShown] = createSignal(true);
+  return (
+    <AppContext.Provider value="de la app">
+      <Show when={shown()}>
+        <Opener onOpened={() => setShown(false)} />
+      </Show>
+    </AppContext.Provider>
+  );
+}
+
+(window as unknown as { sheetCleanups: number }).sheetCleanups = 0;
 
 function App() {
   const overlay = useOverlay();
@@ -15,6 +75,7 @@ function App() {
       <Button onClick={() => setOuter(true)}>Abrir</Button>
       <Button onClick={() => setTaps((n) => n + 1)}>Contar: {taps()}</Button>
       <Button onClick={() => setName('Luz')}>Con datos</Button>
+      <ContextArea />
       {/* la barra fija de una app, después en el HTML */}
       <div class="bar" />
 

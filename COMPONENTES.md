@@ -80,6 +80,14 @@
 
 `<OverlayProvider>` (envuelve la app), `<Toast />`, `<TooltipHost />` y, si hay snackbars sobre una barra, `<SnackbarOutlet />`.
 
+### Contexto de las capas (`useOverlay`)
+
+Las capas (`sheet`, `confirm`, `menu`, `snackbar`) las dibuja el host, bajo el `OverlayProvider`; aun así **ven el contexto de quien las abrió**. `useOverlay()` captura el owner de Solid al llamarse (en el setup de un componente o hook) y lo guarda en cada capa que abre; el host monta su contenido con `createRoot(…, owner)` (`OwnedLayer`). Así una hoja que usa `useContext` de un provider que la app puso *debajo* del `OverlayProvider` lo encuentra.
+
+- Llamar `useOverlay()` en el setup, no dentro de un manejador: ahí no hay owner y la capa cae al contexto del host.
+- La capa no depende del ciclo de vida de quien la abrió: si ese componente se desmonta, la hoja sigue (el contexto se lee, no se suscribe). Su root se descarta cuando la capa termina de salir.
+- El contexto sigue el árbol de owners, no el del DOM: reubicar nodos (`FollowTopSheet`) no lo afecta.
+
 ## Hooks y utilidades
 
 `useDrag`, `useTap`, `usePill`, `useAnimatedHeight`, `useDebouncedValue`, `usePolling`, `useSlowLoading` · `relativeTime`, `errorMessage`, `mapWithConcurrency`, `sheetCloseMs`.

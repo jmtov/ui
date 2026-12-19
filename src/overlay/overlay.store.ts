@@ -1,15 +1,18 @@
 // Estado de las capas (diálogos, menús): qué hay abierto y en qué orden. Sin
 // JSX — quien lo dibuja es OverlayHost.
-import { createSignal } from 'solid-js';
+import { type Component, createSignal, type Owner } from 'solid-js';
 import { closeMs, menuCloseMs, snackbarCloseMs } from './overlay.constants';
 import type {
   ConfirmLayer,
   ConfirmOptions,
   Layer,
   MenuLayer,
+  OverlayApi,
   OverlayStore,
   SheetLayer,
+  SnackbarHandle,
   SnackbarLayer,
+  SnackbarOptions,
 } from './overlay.types';
 
 export function createOverlayStore(): OverlayStore {
@@ -34,7 +37,10 @@ export function createOverlayStore(): OverlayStore {
     );
   }
 
-  function confirm(options: ConfirmOptions): Promise<boolean> {
+  function confirm(
+    options: ConfirmOptions,
+    owner?: Owner | null,
+  ): Promise<boolean> {
     return new Promise((resolve) => {
       const [open, setOpen] = createSignal(true);
       const [pending, setPending] = createSignal(false);
@@ -42,6 +48,7 @@ export function createOverlayStore(): OverlayStore {
       const layer: ConfirmLayer = {
         kind: 'confirm',
         id: nextId++,
+        owner,
         options,
         open,
         pending,
@@ -74,7 +81,11 @@ export function createOverlayStore(): OverlayStore {
     });
   }
 
-  function menu(anchor: HTMLElement, content: MenuLayer['content']): void {
+  function menu(
+    anchor: HTMLElement,
+    content: MenuLayer['content'],
+    owner?: Owner | null,
+  ): void {
     const current = layers().find(
       (layer): layer is MenuLayer => layer.kind === 'menu' && layer.open(),
     );
@@ -87,6 +98,7 @@ export function createOverlayStore(): OverlayStore {
     const layer: MenuLayer = {
       kind: 'menu',
       id: nextId++,
+      owner,
       anchor,
       content,
       open,
@@ -98,17 +110,23 @@ export function createOverlayStore(): OverlayStore {
     add(layer);
   }
 
-  const sheet: OverlayStore['sheet'] = (component, props) =>
-    new Promise((resolve) => {
+  function sheet(
+    // biome-ignore lint/suspicious/noExplicitAny: heterogéneo por diseño
+    component: Component<any>,
+    props: object,
+    owner?: Owner | null,
+  ): Promise<unknown> {
+    return new Promise((resolve) => {
       const [open, setOpen] = createSignal(true);
       const close = (result?: unknown) => {
         if (!open()) return;
-        resolve(result as never);
+        resolve(result);
         remove(layer, setOpen);
       };
       const layer: SheetLayer = {
         kind: 'sheet',
         id: nextId++,
+        owner,
         component,
         props,
         open,
@@ -117,8 +135,12 @@ export function createOverlayStore(): OverlayStore {
       };
       add(layer);
     });
+  }
 
-  const snackbar: OverlayStore['snackbar'] = (options) => {
+  function snackbar(
+    options: SnackbarOptions,
+    owner?: Owner | null,
+  ): SnackbarHandle {
     const [open, setOpen] = createSignal(true);
     const [current, setCurrent] = createSignal(options);
     let timer: ReturnType<typeof setTimeout> | undefined;
@@ -130,6 +152,7 @@ export function createOverlayStore(): OverlayStore {
     const layer: SnackbarLayer = {
       kind: 'snackbar',
       id: nextId++,
+      owner,
       options: current,
       open,
       cancel: close,
@@ -151,11 +174,22 @@ export function createOverlayStore(): OverlayStore {
       },
       close,
     };
-  };
+  }
 
   // Los snackbar no son modales: no cuentan como «hay algo abierto».
   const isOpen = () =>
     layers().some((layer) => layer.kind !== 'snackbar' && layer.open());
 
-  return { layers, isOpen, confirm, menu, sheet, snackbar };
+  // El api ligado a un owner: las capas que abre montan su contenido con el
+  // contexto de ese owner (ver `OwnedLayer`). Sin owner, con el del host.
+  const forOwner = (owner?: Owner | null): OverlayApi => ({
+    isOpen,
+    confirm: (options) => confirm(options, owner),
+    menu: (anchor, content) => menu(anchor, content, owner),
+    sheet: ((component, props) =>
+      sheet(component, props, owner)) as OverlayApi['sheet'],
+    snackbar: (options) => snackbar(options, owner),
+  });
+
+  return { ...forOwner(), layers, forOwner };
 }

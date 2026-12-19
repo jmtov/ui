@@ -3,6 +3,7 @@
 // navegación); varios a la vez quedan en columna. Sin uno montado, el host
 // dibuja la misma pila flotando abajo de la pantalla (`SnackbarStack` suelto).
 import { For, onCleanup, onMount, useContext } from 'solid-js';
+import OwnedLayer from '../../../overlay/OwnedLayer';
 import FollowTopSheet from '../../../topSheet/FollowTopSheet';
 import { topSheet } from '../../../topSheet/topSheet.store';
 import SnackbarLayerView from './SnackbarLayerView';
@@ -14,7 +15,11 @@ export function SnackbarStack(props: { class?: string }) {
   return (
     <div class={`${styles.stack} ${props.class ?? ''}`}>
       <For each={region?.layers()}>
-        {(layer) => <SnackbarLayerView layer={layer} />}
+        {(layer) => (
+          <OwnedLayer owner={layer.owner}>
+            {() => <SnackbarLayerView layer={layer} />}
+          </OwnedLayer>
+        )}
       </For>
     </div>
   );

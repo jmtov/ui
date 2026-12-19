@@ -1,4 +1,4 @@
-import type { Accessor, Component, JSX } from 'solid-js';
+import type { Accessor, Component, JSX, Owner } from 'solid-js';
 import type { MenuContent } from '../components/actions/Menu/Menu.types';
 import type {
   SnackbarAction,
@@ -23,6 +23,10 @@ export interface ConfirmOptions {
 
 interface LayerBase {
   id: number;
+  // Quien abrió la capa (el owner de su `useOverlay()`): su contenido se monta
+  // con el contexto de ese owner. Sin él (se abrió fuera de un componente), con
+  // el del host.
+  owner?: Owner | null;
   // false desde que se pide cerrar hasta que termina la animación de salida
   open: Accessor<boolean>;
   // lo que pasa con Esc, el scrim o el gesto de cerrar
@@ -121,4 +125,6 @@ export interface OverlayApi {
 
 export interface OverlayStore extends OverlayApi {
   layers: Accessor<Layer[]>;
+  // El mismo api, con las capas que abra ligadas a `owner`.
+  forOwner: (owner?: Owner | null) => OverlayApi;
 }

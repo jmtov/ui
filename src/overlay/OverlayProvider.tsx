@@ -34,6 +34,7 @@ export default function OverlayProvider(props: ParentProps) {
         menu: store.menu,
         sheet: store.sheet,
         snackbar: store.snackbar,
+        forOwner: store.forOwner,
       }}
     >
       <SnackbarRegionContext.Provider value={region}>

@@ -168,3 +168,20 @@ test('autofocus={false} no enfoca el campo', async () => {
     'INPUT',
   );
 });
+
+test('una hoja abierta con useOverlay ve el contexto de quien la abrió, aunque este se desmonte', async () => {
+  await press('Hoja con contexto');
+  // el botón que la abrió ya no está; la hoja sí, con el contexto de la app
+  expect(await button('Hoja con contexto').count()).toBe(0);
+  expect(
+    await page.getByRole('heading', { name: 'Contexto de la app' }).count(),
+  ).toBe(1);
+  const cleanups = () =>
+    page.evaluate(
+      () => (window as unknown as { sheetCleanups: number }).sheetCleanups,
+    );
+  expect(await cleanups()).toBe(0);
+  // al cerrarse y terminar de salir, el root de la hoja se descarta
+  await press('Cerrar contexto');
+  expect(await cleanups()).toBe(1);
+});

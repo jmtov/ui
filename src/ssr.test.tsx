@@ -72,6 +72,7 @@ import TabContent from './components/navigation/TabContent/TabContent';
 import Tabs from './components/navigation/Tabs/Tabs';
 import OverlayHost from './overlay/OverlayHost';
 import OverlayProvider from './overlay/OverlayProvider';
+import OwnedLayer from './overlay/OwnedLayer';
 import FollowTopSheet from './topSheet/FollowTopSheet';
 
 const noop = () => {};
@@ -466,6 +467,7 @@ const cases: Record<string, () => JSX.Element> = {
   ),
   OverlayHost: () => <OverlayHost layers={() => []} />,
   OverlayProvider: () => <OverlayProvider>x</OverlayProvider>,
+  OwnedLayer: () => <OwnedLayer>{() => 'x'}</OwnedLayer>,
   SnackbarOutlet: () => (
     <OverlayProvider>
       <SnackbarOutlet />
