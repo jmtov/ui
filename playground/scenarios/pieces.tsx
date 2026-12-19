@@ -17,6 +17,8 @@ import {
   EmptyState,
   GridItem,
   GridItemSkeleton,
+  Group,
+  IconButton,
   ItemGrid,
   RowSkeleton,
   ScreenHeader,
@@ -117,7 +119,7 @@ function Titulos() {
   return (
     <Scenario
       title="SectionTitle"
-      note="Simple, con ícono y contador, con contador en 0, y como h3 (el nivel de la página lo decide quien lo usa)."
+      note="Simple, con ícono y contador, con contador en 0, como h3 (el nivel de la página lo decide quien lo usa), con acciones (IconButton xs), con acciones en estrecho (el título se corta, no se parte) y en un Group."
     >
       <SectionTitle>Simple</SectionTitle>
       <SectionTitle icon={ListMusic} count={12}>
@@ -129,6 +131,31 @@ function Titulos() {
       <SectionTitle as="h3" icon={CalendarPlus} count={3}>
         Como h3
       </SectionTitle>
+      <SectionTitle
+        icon={ListMusic}
+        count={3}
+        actions={
+          <>
+            <IconButton label="Añadir" icon={Plus} size="xs" />
+            <IconButton label="Quitar" icon={Trash} size="xs" />
+          </>
+        }
+      >
+        Con acciones
+      </SectionTitle>
+      <div style={{ width: '12rem' }}>
+        <SectionTitle
+          actions={<IconButton label="Añadir" icon={Plus} size="xs" />}
+        >
+          Un título muy largo que no cabe
+        </SectionTitle>
+      </div>
+      <Group
+        title="Group con acciones"
+        actions={<IconButton label="Añadir" icon={Plus} size="xs" />}
+      >
+        <div style={{ padding: 'var(--space-3)' }}>Contenido</div>
+      </Group>
     </Scenario>
   );
 }

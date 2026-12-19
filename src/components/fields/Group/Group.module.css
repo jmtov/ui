@@ -16,6 +16,11 @@
     font-size: var(--font-size-sm);
   }
 
+  /* acciones: el mismo margen del título, al otro lado */
+  .titleBar {
+    padding-inline-end: var(--space-4);
+  }
+
   /* La línea entre filas es el `gap`, que deja ver el fondo de la tarjeta; así
      no hace falta saber cuál es la última. Color: `--group-line` (con
      `transparent` se ve lo que haya detrás). */

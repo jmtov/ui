@@ -52,11 +52,12 @@
 
 | Necesito | Uso |
 |---|---|
-| Tarjeta que junta filas, con título y nota | `Group` |
+| Tarjeta que junta filas, con título y nota | `Group` (`actions` = botones a la derecha del título) |
 | Fila con ícono, título, descripción y algo al final | `Row` |
 | Fila con imagen cuadrada (portada, miniatura) | `ListRow` |
 | Grilla de portadas | `ItemGrid` + `GridItem` |
-| Título de una sección | `SectionTitle`; si se pliega, `Collapsible` (`aside` para lo que va a la derecha) |
+| Título de una sección | `SectionTitle` (`actions` = botones a la derecha; `IconButton` `size="xs"`, o `Button` `size="sm"`); si se pliega, `Collapsible` (`aside` para lo que va a la derecha) |
+| Fila de título + acciones (interno de `SectionTitle` y `Group`; no se usa suelto) | `TitleBar` |
 | Avisar, en la esquina de un botón, de que dentro hay algo por ver | `AttentionDot` (`show`; el botón va dentro; compone un `Dot` con `ping`) |
 | Punto de estado suelto (pendiente, con problemas, conectado) | `Dot` (`tone`, `size`, `ping` = silueta que se desvanece, `ring` = aro fijo; `tooltip` = el tooltip de la lib; decorativo salvo con `label` o `tooltip`) |
 | Estado de algo (solo lectura) | `StatusChip` (si se toca, es `Chip`) |

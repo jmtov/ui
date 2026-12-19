@@ -20,6 +20,7 @@ import RowSkeleton from './components/content/Skeletons/Row/RowSkeleton';
 import Skeleton from './components/content/Skeletons/Skeleton/Skeleton';
 import StatusChip from './components/content/StatusChip/StatusChip';
 import TextMarquee from './components/content/TextMarquee/TextMarquee';
+import TitleBar from './components/content/TitleBar/TitleBar';
 import Checkbox from './components/controls/Checkbox/Checkbox';
 import Chip from './components/controls/Chip/Chip';
 import ChipGroup from './components/controls/ChipGroup/ChipGroup';
@@ -88,9 +89,18 @@ const cases: Record<string, () => JSX.Element> = {
   ),
   FollowTopSheet: () => <FollowTopSheet>x</FollowTopSheet>,
   Group: () => (
-    <Group title="Grupo" hint="Nota">
-      x
-    </Group>
+    <>
+      <Group title="Grupo" hint="Nota">
+        x
+      </Group>
+      <Group
+        title="Con acciones"
+        actions={<IconButton label="Añadir" icon={() => 'x'} size="xs" />}
+      >
+        x
+      </Group>
+      <Group actions={<IconButton label="Añadir" icon={() => 'x'} />}>x</Group>
+    </>
   ),
   FieldRowSlot: () => <FieldRowSlot open>Texto</FieldRowSlot>,
   FieldRow: () => (
@@ -341,7 +351,25 @@ const cases: Record<string, () => JSX.Element> = {
       onChange={noop}
     />
   ),
-  SectionTitle: () => <SectionTitle count={0}>Sección</SectionTitle>,
+  SectionTitle: () => (
+    <>
+      <SectionTitle count={0}>Sección</SectionTitle>
+      <SectionTitle
+        class="extra"
+        actions={<IconButton label="Añadir" icon={() => 'x'} size="xs" />}
+      >
+        Con acciones
+      </SectionTitle>
+    </>
+  ),
+  TitleBar: () => (
+    <>
+      <TitleBar>Sin acciones</TitleBar>
+      <TitleBar actions={<button type="button">x</button>}>
+        <h2>Título</h2>
+      </TitleBar>
+    </>
+  ),
   AttentionDot: () => (
     <AttentionDot show>
       <button type="button">Más</button>
@@ -505,4 +533,48 @@ describe('render en servidor', () => {
       await Bun.sleep(0);
     });
   }
+});
+
+describe('acciones junto al título', () => {
+  const action = () => <IconButton label="Añadir" icon={() => 'x'} size="xs" />;
+  const html = (render: () => JSX.Element) => renderToString(render);
+
+  it('SectionTitle sin acciones no dibuja la fila', () => {
+    const out = html(() => <SectionTitle class="extra">Hola</SectionTitle>);
+    expect(out).not.toContain('title-bar');
+    expect(out).not.toContain('title-actions');
+    expect(out).toContain('extra');
+  });
+
+  it('SectionTitle con acciones las dibuja tras el título', () => {
+    const out = html(() => (
+      <SectionTitle actions={action()} class="extra">
+        Hola
+      </SectionTitle>
+    ));
+    expect(out).toContain('title-bar');
+    expect(out.indexOf('section-title')).toBeLessThan(
+      out.indexOf('title-actions'),
+    );
+    expect(out).toContain('aria-label="Añadir"');
+  });
+
+  it('Group sin acciones conserva el título solo', () => {
+    const out = html(() => <Group title="Grupo">x</Group>);
+    expect(out).toContain('group-title');
+    expect(out).not.toContain('title-actions');
+  });
+
+  it('Group con acciones, con y sin título', () => {
+    const con = html(() => (
+      <Group title="Grupo" actions={action()}>
+        x
+      </Group>
+    ));
+    expect(con).toContain('group-title');
+    expect(con).toContain('title-actions');
+    const sin = html(() => <Group actions={action()}>x</Group>);
+    expect(sin).not.toContain('group-title');
+    expect(sin).toContain('title-actions');
+  });
 });

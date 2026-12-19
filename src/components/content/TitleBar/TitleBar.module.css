@@ -1,0 +1,30 @@
+@layer reset, ui;
+@layer ui.tokens, ui.theme, ui.components;
+
+@layer ui.components {
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-width: 0;
+  }
+
+  /* el título cede: si no cabe, se corta con puntos suspensivos; no se parte
+     (como el de Collapsible) y las acciones no se mueven */
+  .bar > :first-child:not(.actions) {
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* siempre al final, haya o no texto de título */
+  .actions {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--space-1);
+    margin-inline-start: auto;
+  }
+}
