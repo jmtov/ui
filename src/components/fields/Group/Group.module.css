@@ -49,4 +49,19 @@
     border-end-start-radius: calc(var(--_radius) - var(--border-w));
     border-end-end-radius: calc(var(--_radius) - var(--border-w));
   }
+
+  /* variante `bare`: sin tarjeta; título y contenido en columna */
+  .bare {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .content {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
 }

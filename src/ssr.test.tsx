@@ -100,6 +100,12 @@ const cases: Record<string, () => JSX.Element> = {
         x
       </Group>
       <Group actions={<IconButton label="Añadir" icon={() => 'x'} />}>x</Group>
+      <Group bare title="Sin tarjeta" hint="Nota">
+        <Group bare as="h2">
+          x
+        </Group>
+        <Group title="Tarjeta">x</Group>
+      </Group>
     </>
   ),
   FieldRowSlot: () => <FieldRowSlot open>Texto</FieldRowSlot>,
@@ -576,5 +582,60 @@ describe('acciones junto al título', () => {
     const sin = html(() => <Group actions={action()}>x</Group>);
     expect(sin).not.toContain('group-title');
     expect(sin).toContain('title-actions');
+  });
+
+  it('Group bare: título como SectionTitle, con y sin título/acciones', () => {
+    const con = html(() => (
+      <Group bare title="Sección" actions={action()}>
+        x
+      </Group>
+    ));
+    expect(con).toContain('data-bare');
+    expect(con).toContain('section-title');
+    expect(con).toContain('title-actions');
+    expect(con).toContain('<h3');
+    expect(con).not.toContain('group-title');
+    const h2 = html(() => (
+      <Group bare as="h2" title="Sección">
+        x
+      </Group>
+    ));
+    expect(h2).toContain('<h2');
+    const solo = html(() => <Group bare>x</Group>);
+    expect(solo).not.toContain('section-title');
+    expect(solo).not.toContain('title-actions');
+    const acc = html(() => (
+      <Group bare actions={action()}>
+        x
+      </Group>
+    ));
+    expect(acc).toContain('title-actions');
+  });
+
+  it('Group bare anida bare y tarjeta sin mezclar la variante', () => {
+    const out = html(() => (
+      <Group bare title="Fuera">
+        <Group bare title="Dentro">
+          x
+        </Group>
+        <Group title="Tarjeta">y</Group>
+      </Group>
+    ));
+    expect(out.match(/data-bare/g)?.length).toBe(2);
+    expect(out.match(/data-part="group"/g)?.length).toBe(3);
+    expect(out).toContain('group-title');
+  });
+
+  it('Group sin bare no cambia: tarjeta, sin data-bare ni section-title', () => {
+    const out = html(() => (
+      <Group title="Grupo" hint="Nota" as="h2">
+        x
+      </Group>
+    ));
+    expect(out).not.toContain('data-bare');
+    expect(out).not.toContain('section-title');
+    expect(out).toContain('<h3');
+    expect(out).toContain('group-title');
+    expect(out).toContain('group-hint');
   });
 });

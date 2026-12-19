@@ -156,6 +156,21 @@ function Titulos() {
       >
         <div style={{ padding: 'var(--space-3)' }}>Contenido</div>
       </Group>
+      <Group
+        bare
+        title="Group bare"
+        actions={<IconButton label="Añadir" icon={Plus} size="xs" />}
+        hint="Sin tarjeta: el contenido es libre y se anida."
+      >
+        <div style={{ padding: 'var(--space-3)' }}>Contenido libre</div>
+        <Group bare title="Bare anidado">
+          <div style={{ padding: 'var(--space-3)' }}>Otro nivel</div>
+        </Group>
+        <Group title="Tarjeta anidada">
+          <div style={{ padding: 'var(--space-3)' }}>Fila</div>
+          <div style={{ padding: 'var(--space-3)' }}>Fila</div>
+        </Group>
+      </Group>
     </Scenario>
   );
 }

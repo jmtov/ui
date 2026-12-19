@@ -53,6 +53,7 @@
 | Necesito | Uso |
 |---|---|
 | Tarjeta que junta filas, con título y nota | `Group` (`actions` = botones a la derecha del título) |
+| Sección con título y acciones y contenido libre, sin tarjeta | `Group bare` (`as` = nivel del título, h3 por defecto; se anida) |
 | Fila con ícono, título, descripción y algo al final | `Row` |
 | Fila con imagen cuadrada (portada, miniatura) | `ListRow` |
 | Grilla de portadas | `ItemGrid` + `GridItem` |
