@@ -10,5 +10,7 @@ export interface DotProps {
   ring?: boolean;
   // Con etiqueta el punto es una imagen para lectores de pantalla; sin ella, decorativo.
   label?: string;
+  // Texto del tooltip de la lib (mouse encima, o long-press en el celular). Sin `label`, también es el nombre accesible.
+  tooltip?: string;
   class?: string;
 }

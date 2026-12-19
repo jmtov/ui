@@ -352,6 +352,7 @@ const cases: Record<string, () => JSX.Element> = {
       <Dot />
       <Dot tone="danger" size="lg" ping ring />
       <Dot label="Tiene problemas" />
+      <Dot tone="warning" tooltip="Falta un campo" />
     </>
   ),
   Collapsible: () => (
