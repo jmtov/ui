@@ -35,7 +35,7 @@ export function useElementSize() {
     read();
     if (typeof ResizeObserver === 'undefined') return;
     observer = new ResizeObserver(read);
-    observer.observe(element);
+    observer.observe(element, { box: 'border-box' });
   };
 
   onCleanup(stop);

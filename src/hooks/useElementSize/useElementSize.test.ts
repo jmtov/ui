@@ -3,15 +3,24 @@ import { createRoot } from 'solid-js';
 import { useElementSize } from './useElementSize';
 
 type Callback = () => void;
-let observers: { callback: Callback; disconnected: boolean }[] = [];
+let observers: {
+  callback: Callback;
+  disconnected: boolean;
+  box?: ResizeObserverBoxOptions;
+}[] = [];
 
 class FakeObserver {
-  entry = { callback: () => {}, disconnected: false };
+  entry: (typeof observers)[number] = {
+    callback: () => {},
+    disconnected: false,
+  };
   constructor(callback: Callback) {
     this.entry.callback = callback;
     observers.push(this.entry);
   }
-  observe() {}
+  observe(_element: Element, options?: ResizeObserverOptions) {
+    this.entry.box = options?.box;
+  }
   disconnect() {
     this.entry.disconnected = true;
   }
@@ -50,6 +59,15 @@ test('mide al recibir el elemento y sigue sus cambios', () => {
     box.height = 60;
     observers[0]?.callback();
     expect(el.size()).toEqual({ width: 100, height: 60 });
+    dispose();
+  });
+});
+
+// Con `content-box` (el valor por defecto) un cambio solo de padding no avisa.
+test('observa la caja de borde, la misma que mide', () => {
+  createRoot((dispose) => {
+    useElementSize().ref(fakeElement(10, 10).element);
+    expect(observers[0]?.box).toBe('border-box');
     dispose();
   });
 });

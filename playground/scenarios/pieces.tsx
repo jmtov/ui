@@ -8,7 +8,7 @@ import Plus from 'lucide-solid/icons/plus';
 import Receipt from 'lucide-solid/icons/receipt';
 import Trash from 'lucide-solid/icons/trash';
 import Users from 'lucide-solid/icons/users';
-import type { JSX } from 'solid-js';
+import { createSignal, type JSX } from 'solid-js';
 import {
   AttentionDot,
   Avatar,
@@ -21,6 +21,7 @@ import {
   IconButton,
   ItemGrid,
   RowSkeleton,
+  SafeArea,
   ScreenHeader,
   SectionTitle,
   Skeleton,
@@ -28,6 +29,7 @@ import {
   showToast,
   TextMarquee,
   Toast,
+  useElementSize,
   useOverlay,
 } from '../../src';
 import { logLine } from '../log';
@@ -199,6 +201,52 @@ function Huesos() {
   );
 }
 
+// En escritorio `--safe-*` vale 0: se pisa solo en el contenedor del ejemplo.
+const NOTCH = {
+  '--safe-top': '2.75rem',
+  '--safe-right': '1rem',
+  '--safe-bottom': '2rem',
+  '--safe-left': '1rem',
+};
+
+function AreaSegura() {
+  const [notch, setNotch] = createSignal(true);
+  // Se mide la caja que envuelve al SafeArea: su tamaño incluye el área segura.
+  const outer = useElementSize();
+  const inner = useElementSize();
+  const format = (size: { width: number; height: number }) =>
+    `${Math.round(size.width)} × ${Math.round(size.height)} px`;
+  return (
+    <Scenario
+      title="SafeArea · useElementSize"
+      note="El borde punteado es el contenedor: el padding del área segura queda entre él y el contenido. La muesca es simulada."
+    >
+      <div class="pg__row">
+        <Button size="sm" onClick={() => setNotch(!notch())}>
+          {notch() ? 'Quitar muesca' : 'Simular muesca'}
+        </Button>
+      </div>
+      <div
+        ref={outer.ref}
+        style={{
+          border: 'var(--border-w) dashed var(--border)',
+          ...(notch() ? NOTCH : {}),
+        }}
+      >
+        <SafeArea edges={['top', 'right', 'bottom', 'left']}>
+          <div
+            ref={inner.ref}
+            style={{ padding: 'var(--space-3)', background: 'var(--bg)' }}
+          >
+            <p>Con área segura: {format(outer.size())}</p>
+            <p>Contenido: {format(inner.size())}</p>
+          </div>
+        </SafeArea>
+      </div>
+    </Scenario>
+  );
+}
+
 function Card(props: { title: string; children: JSX.Element }) {
   return (
     <div class="pg__card">
@@ -340,6 +388,7 @@ export default function Pieces() {
       <Vacios />
       <Huesos />
       <Grilla />
+      <AreaSegura />
       <Avisos />
       <Varios />
     </div>
