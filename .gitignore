@@ -9,3 +9,4 @@ scripts/inventory.cjs
 
 # copia formularios de apps privadas: solo en local
 playground/scenarios/forms/
+.DS_Store
