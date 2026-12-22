@@ -40,7 +40,7 @@
 | Campo | Fila |
 |---|---|
 | Texto de una línea | `TextRow` |
-| Texto largo | `TextAreaRow` (`TextArea` suelto) |
+| Texto largo | `TextAreaRow` (`TextArea` suelto; texto libre fuera de una fila, `TextArea boxed`) |
 | Fecha u hora | `PickerRow` (`PickerInput` suelto) |
 | Archivo | `FileRow` (`FileInput` suelto; `variant="dropzone"` para la zona grande de arrastrar) |
 | Buscar | `SearchInput` (no es una fila) |

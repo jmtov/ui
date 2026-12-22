@@ -7,5 +7,7 @@ export interface TextAreaProps
   > {
   value: string;
   onInput: (value: string) => void;
+  /** Caja con borde y texto a la izquierda, para texto libre fuera de una fila. */
+  boxed?: boolean;
   class?: string;
 }

@@ -204,6 +204,14 @@ function Controls() {
         </Loose>
         <Loose label="Texto de varias líneas">
           <TextArea value={note()} onInput={setNote} aria-label="Nota" />
+          <TextArea
+            boxed
+            rows={3}
+            value={note()}
+            onInput={setNote}
+            aria-label="Texto libre"
+            placeholder="Texto libre…"
+          />
         </Loose>
         <Loose label="Archivo">
           <FileInput

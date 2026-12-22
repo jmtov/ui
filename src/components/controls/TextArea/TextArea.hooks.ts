@@ -13,7 +13,9 @@ export function useAutoSize(value: () => string) {
     if (native || !element) return;
     element.style.height = 'auto';
     if (element.scrollHeight > 0) {
-      element.style.height = `${element.scrollHeight}px`;
+      // con borde (`boxed`), `scrollHeight` no lo cuenta
+      const border = element.offsetHeight - element.clientHeight;
+      element.style.height = `${element.scrollHeight + border}px`;
     }
   }
 

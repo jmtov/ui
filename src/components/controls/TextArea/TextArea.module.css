@@ -19,6 +19,28 @@
     resize: none;
   }
 
+  .boxed {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: calc(
+      var(--_rows) *
+      1lh +
+      2 *
+      var(--space-3) +
+      2 *
+      var(--border-w)
+    );
+    padding: var(--space-3);
+    border: var(--border-w) solid var(--border);
+    border-radius: min(var(--radius-surface), var(--space-3));
+    background: var(--surface-inset);
+    text-align: left;
+  }
+
+  .boxed:focus-visible {
+    border-color: var(--fg);
+  }
+
   .area:disabled {
     color: var(--muted);
   }
