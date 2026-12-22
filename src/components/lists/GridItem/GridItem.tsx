@@ -10,7 +10,7 @@ import styles from './GridItem.module.css';
 export default function GridItem(props: {
   image?: string | null;
   title: string;
-  subtitle?: string;
+  subtitle?: JSX.Element;
   disabled?: boolean;
   onClick: () => void;
   actions?: JSX.Element;

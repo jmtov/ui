@@ -37,7 +37,9 @@
     border-radius: min(var(--radius-surface), var(--space-2));
     object-fit: cover;
     background: var(--surface-inset);
-    transition: all 1000ms var(--ease-smooth);
+    /* solo la inclinación al tocar: con `all` también se animaban ancho y alto
+       al cargar y las portadas de una grilla se veían de tamaños distintos */
+    transition: transform 1000ms var(--ease-smooth);
     transform-origin: bottom;
   }
 
