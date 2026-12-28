@@ -57,14 +57,27 @@
     inset: 0 0 calc(var(--header-fade-extend, 2rem) * -1);
     z-index: -1;
     pointer-events: none;
+  }
+
+  .fade::before {
+    content: "";
+    position: absolute;
+    inset: 0;
     background: var(
       --header-fade,
       linear-gradient(to bottom, var(--bg), transparent)
     );
+  }
+
+  /* la transición va en cada capa y no en `.fade`: con un padre a media opacidad
+     el `backdrop-filter` no ve la página y el blur aparece de golpe al final */
+  .fade::before,
+  .layer {
     transition: opacity var(--duration-medium) var(--ease);
   }
 
-  .header--transparent .fade {
+  .header--transparent .fade::before,
+  .header--transparent .layer {
     opacity: 0;
   }
 
