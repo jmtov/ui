@@ -41,11 +41,13 @@
        al cargar y las portadas de una grilla se veían de tamaños distintos */
     transition: transform 1000ms var(--ease-smooth);
     transform-origin: bottom;
+    /* el toque es del botón. Ponerlo solo en `:active` perdía el clic: se
+       apretaba en la imagen y se soltaba en otro elemento */
+    pointer-events: none;
   }
 
   .item:active .item__art {
     transform: rotateX(20deg);
-    pointer-events: none;
   }
 
   .item__art--empty {
