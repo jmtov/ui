@@ -72,7 +72,7 @@
 
 | Necesito | Uso | No confundir con |
 |---|---|---|
-| Cabecera de pantalla | `ScreenHeader` | un `<h1>` con flecha propia |
+| Cabecera de pantalla (con `sticky` y `fade`: el contenido se desvanece por debajo en vez de una barra) | `ScreenHeader` | un `<h1>` con flecha propia |
 | Navegación principal | `NavBar` (sin router: tú dices la activa) | `Tabs` |
 | Hoja inferior o lateral (`side`: `bottom`, `right`, `left`) | `Sheet`; desde código, `useOverlay().sheet(Componente, props)` | un `<dialog>` propio |
 | Acciones siempre a la vista al pie de una hoja que se desplaza | `StickyFooter` (dentro del contenido; se suelta con el teclado abierto) | un `position: sticky` propio |

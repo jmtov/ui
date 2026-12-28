@@ -2,9 +2,13 @@
 // libre a la derecha. Tonto — `onBack` ya viene resuelto. Sticky, el fondo/blur
 // aparece recién al scrollear.
 import ArrowLeft from 'lucide-solid/icons/arrow-left';
-import { createSignal, onCleanup, onMount, Show } from 'solid-js';
+import { createSignal, For, onCleanup, onMount, Show } from 'solid-js';
 import IconButton from '../../actions/IconButton/IconButton';
-import { SCROLLED_THRESHOLD_PX } from './ScreenHeader.constants';
+import {
+  BLUR_LAYER_COUNT,
+  BLUR_LAYERS,
+  SCROLLED_THRESHOLD_PX,
+} from './ScreenHeader.constants';
 import styles from './ScreenHeader.module.css';
 import type { ScreenHeaderProps } from './ScreenHeader.types';
 
@@ -26,8 +30,22 @@ export default function ScreenHeader(props: ScreenHeaderProps) {
       classList={{
         [styles['header--sticky']]: props.sticky,
         [styles['header--transparent']]: !scrolled(),
+        [styles['header--fade']]: props.sticky && props.fade,
       }}
     >
+      <Show when={props.sticky && props.fade}>
+        <div
+          class={styles.fade}
+          style={{ '--layers': BLUR_LAYER_COUNT }}
+          aria-hidden="true"
+        >
+          <For each={BLUR_LAYERS}>
+            {(layer) => (
+              <span class={styles.layer} style={{ '--layer': layer }} />
+            )}
+          </For>
+        </div>
+      </Show>
       <div
         data-part="screen-header-content"
         class={`${styles.content} ${props.contentClassName ?? ''}`}
