@@ -4,6 +4,7 @@
 import ArrowLeft from 'lucide-solid/icons/arrow-left';
 import { createSignal, For, onCleanup, onMount, Show } from 'solid-js';
 import IconButton from '../../actions/IconButton/IconButton';
+import TextMarquee from '../../content/TextMarquee/TextMarquee';
 import {
   BLUR_LAYER_COUNT,
   BLUR_LAYERS,
@@ -61,9 +62,11 @@ export default function ScreenHeader(props: ScreenHeaderProps) {
             />
           )}
         </Show>
-        <h2 class={`${styles.title} ${styles[`title--${size()}`]}`}>
-          {props.title}
-        </h2>
+        <TextMarquee
+          as="h2"
+          class={`${styles.title} ${styles[`title--${size()}`]}`}
+          text={props.title}
+        />
         {props.right}
       </div>
     </header>

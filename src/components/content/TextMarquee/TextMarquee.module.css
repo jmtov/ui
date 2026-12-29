@@ -5,6 +5,8 @@
   .text-marquee {
     overflow: hidden;
     min-width: 0;
+    /* quieto, el texto va directo aquí: de una línea, para poder medirlo */
+    white-space: nowrap;
   }
 
   /* Si no cabe, los bordes se desvanecen en vez de cortarse de golpe (como el

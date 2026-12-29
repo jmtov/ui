@@ -67,7 +67,7 @@
 | Nada que mostrar | `EmptyState` |
 | Presentar una página de ajustes | `PageIntro` |
 | Cargando | `RowSkeleton`, `GridItemSkeleton`, `Skeleton`; con `useSlowLoading` |
-| Texto de una línea que no cabe | `TextMarquee` |
+| Texto de una línea que no cabe (se desliza; `as` para que el contenedor sea un título) | `TextMarquee` |
 
 ## Pantalla y capas
 
