@@ -80,6 +80,9 @@ export type {
   IconOption,
   IconPickerProps,
 } from './components/controls/IconPicker/IconPicker.types';
+export { default as MoneyInput } from './components/controls/MoneyInput/MoneyInput';
+export type { MoneyInputProps } from './components/controls/MoneyInput/MoneyInput.types';
+export { groupDigits } from './components/controls/MoneyInput/MoneyInput.utils';
 export { default as PickerInput } from './components/controls/PickerInput/PickerInput';
 export type { PickerInputProps } from './components/controls/PickerInput/PickerInput.types';
 export { default as SearchInput } from './components/controls/SearchInput/SearchInput';
@@ -118,6 +121,8 @@ export { default as HelperText } from './components/fields/HelperText/HelperText
 export type { HelperTextProps } from './components/fields/HelperText/HelperText.types';
 export { default as IconRow } from './components/fields/IconRow/IconRow';
 export type { IconRowProps } from './components/fields/IconRow/IconRow.types';
+export { default as MoneyRow } from './components/fields/MoneyRow/MoneyRow';
+export type { MoneyRowProps } from './components/fields/MoneyRow/MoneyRow.types';
 export { default as PickerRow } from './components/fields/PickerRow/PickerRow';
 export type { PickerRowProps } from './components/fields/PickerRow/PickerRow.types';
 export { default as SegmentedRow } from './components/fields/SegmentedRow/SegmentedRow';

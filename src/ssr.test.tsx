@@ -30,6 +30,7 @@ import ColorPicker from './components/controls/ColorPicker/ColorPicker';
 import FieldInput from './components/controls/FieldInput/FieldInput';
 import FileInput from './components/controls/FileInput/FileInput';
 import IconPicker from './components/controls/IconPicker/IconPicker';
+import MoneyInput from './components/controls/MoneyInput/MoneyInput';
 import PickerInput from './components/controls/PickerInput/PickerInput';
 import SearchInput from './components/controls/SearchInput/SearchInput';
 import SegmentedControl from './components/controls/SegmentedControl/SegmentedControl';
@@ -46,6 +47,7 @@ import FileRow from './components/fields/FileRow/FileRow';
 import Group from './components/fields/Group/Group';
 import HelperText from './components/fields/HelperText/HelperText';
 import IconRow from './components/fields/IconRow/IconRow';
+import MoneyRow from './components/fields/MoneyRow/MoneyRow';
 import PickerRow from './components/fields/PickerRow/PickerRow';
 import SegmentedRow from './components/fields/SegmentedRow/SegmentedRow';
 import SelectRow from './components/fields/SelectRow/SelectRow';
@@ -132,6 +134,8 @@ const cases: Record<string, () => JSX.Element> = {
     </>
   ),
   FieldInput: () => <FieldInput value="x" onInput={noop} class="extra" />,
+  MoneyInput: () => <MoneyInput value="80000" onInput={noop} />,
+  MoneyRow: () => <MoneyRow label="Valor" value="80000" onInput={noop} />,
   PickerInput: () => (
     <PickerInput
       aria-label="Fecha"
