@@ -14,6 +14,7 @@ import Avatar from './components/content/Avatar/Avatar';
 import Collapsible from './components/content/Collapsible/Collapsible';
 import Dot from './components/content/Dot/Dot';
 import EmptyState from './components/content/EmptyState/EmptyState';
+import PageIntro from './components/content/PageIntro/PageIntro';
 import SafeArea from './components/content/SafeArea/SafeArea';
 import SectionTitle from './components/content/SectionTitle/SectionTitle';
 import GridItemSkeleton from './components/content/Skeletons/GridItem/GridItemSkeleton';
@@ -415,6 +416,9 @@ const cases: Record<string, () => JSX.Element> = {
     </TabContent>
   ),
   Avatar: () => <Avatar name="Luz Espejo" />,
+  PageIntro: () => (
+    <PageIntro icon={() => <svg />} title="Respaldo" text="Un archivo" />
+  ),
   EmptyState: () => (
     <EmptyState title="Nada" action={{ label: 'Crear', onClick: noop }} />
   ),

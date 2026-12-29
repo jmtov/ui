@@ -65,6 +65,7 @@
 | Estado de algo (solo lectura) | `StatusChip` (si se toca, es `Chip`) |
 | Persona | `Avatar` |
 | Nada que mostrar | `EmptyState` |
+| Presentar una página de ajustes | `PageIntro` |
 | Cargando | `RowSkeleton`, `GridItemSkeleton`, `Skeleton`; con `useSlowLoading` |
 | Texto de una línea que no cabe | `TextMarquee` |
 

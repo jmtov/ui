@@ -29,6 +29,8 @@ export type {
 } from './components/content/Dot/Dot.types';
 export { default as EmptyState } from './components/content/EmptyState/EmptyState';
 export type { EmptyStateProps } from './components/content/EmptyState/EmptyState.types';
+export { default as PageIntro } from './components/content/PageIntro/PageIntro';
+export type { PageIntroProps } from './components/content/PageIntro/PageIntro.types';
 export { default as SafeArea } from './components/content/SafeArea/SafeArea';
 export type {
   SafeAreaProps,
