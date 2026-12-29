@@ -40,6 +40,8 @@
     font-size: max(1rem, var(--font-size-md));
     background-color: transparent;
     appearance: none;
+    /* una ayuda o un texto que no cabe se corta con «…» */
+    text-overflow: ellipsis;
   }
 
   .field--sm > .input {

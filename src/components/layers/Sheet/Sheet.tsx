@@ -58,6 +58,7 @@ export default function Sheet(props: SheetProps) {
     open: isOpen,
     autofocus: () => props.autofocus ?? true,
     modal: () => props.modal ?? true,
+    keyboard: () => keyboard(),
     onClose: () => props.onClose(),
   });
 
@@ -86,6 +87,7 @@ export default function Sheet(props: SheetProps) {
       data-side={side()}
       data-keyboard={keyboard() > 0 ? '' : undefined}
       aria-label={title()}
+      onPointerDown={dialog.onPointerDown}
       onClick={dialog.onClick}
       onKeyDown={dialog.onKeyDown}
       onTransitionEnd={dialog.onTransitionEnd}

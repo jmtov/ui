@@ -74,6 +74,21 @@ function focusWithoutPanning(body: HTMLElement): () => void {
 }
 
 /**
+ * Tocar «Guardar» no le quita el foco al campo: si se lo quita, la hoja baja
+ * antes del clic, el botón se va de debajo del dedo y no se envía nada.
+ */
+function keepFocusOnSubmit(body: HTMLElement): () => void {
+  const onDown = (event: MouseEvent) => {
+    const focused = document.activeElement;
+    if (!focused?.matches(FIELDS) || !body.contains(focused)) return;
+    if ((event.target as Element).closest('button[type="submit"]'))
+      event.preventDefault();
+  };
+  body.addEventListener('mousedown', onDown);
+  return () => body.removeEventListener('mousedown', onDown);
+}
+
+/**
  * El teclado en pantalla dentro de una hoja: cuánto tapa, y que el campo
  * enfocado quede a la vista. `setBodyRef` va en el cuerpo que se desplaza.
  */
@@ -118,7 +133,9 @@ export function useSheetKeyboard(options: {
   const [bodyRef, setBodyRef] = createSignal<HTMLElement>();
   createEffect(() => {
     const el = bodyRef();
-    if (el) onCleanup(focusWithoutPanning(el));
+    if (!el) return;
+    onCleanup(focusWithoutPanning(el));
+    onCleanup(keepFocusOnSubmit(el));
   });
 
   // Con teclado, el campo enfocado queda a la vista: al aparecer o cambiar de

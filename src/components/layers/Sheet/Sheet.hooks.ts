@@ -17,6 +17,8 @@ export function useSheetDialog(options: {
   open: Accessor<boolean>;
   autofocus: Accessor<boolean>;
   modal: Accessor<boolean>;
+  /** Alto del teclado en pantalla; 0 sin él. */
+  keyboard: Accessor<number>;
   onClose: () => void;
 }) {
   let timer: ReturnType<typeof setTimeout> | undefined;
@@ -24,6 +26,18 @@ export function useSheetDialog(options: {
   // quien tenía el foco al abrir: se le devuelve al salir
   let opener: HTMLElement | null = null;
   let frame = 0;
+  // si el toque en curso empezó en el velo
+  let pressedOutside = false;
+
+  /** El campo de la hoja que tiene el foco, si lo hay. */
+  const typingIn = (dialog: HTMLDialogElement) => {
+    const focused = document.activeElement;
+    return focused instanceof HTMLElement &&
+      dialog.contains(focused) &&
+      focused.matches(FIELDS)
+      ? focused
+      : undefined;
+  };
 
   const leaveStack = () => {
     unregister?.();
@@ -81,6 +95,8 @@ export function useSheetDialog(options: {
   function hide(dialog: HTMLDialogElement) {
     if (!unregister) return;
     leaveStack();
+    // el teclado empieza a irse con la hoja, no cuando ella ya salió
+    typingIn(dialog)?.blur();
     // Con otra hoja debajo sigue modal: si no, saldría por detrás de ella.
     const modals = 'dialog[open]:not([data-modeless])';
     const modeless = dialog.dataset.modeless !== undefined;
@@ -122,9 +138,23 @@ export function useSheetDialog(options: {
       if (event.propertyName !== 'transform') return;
       if (dialog.dataset.state === 'closing') finish(dialog);
     },
-    // un clic sobre el velo (`::backdrop`) llega con el propio <dialog> como destino
+    onPointerDown: (event: PointerEvent) => {
+      const dialog = options.dialog();
+      pressedOutside = !!dialog && event.target === dialog;
+      // con el teclado puesto, el primer toque afuera solo lo esconde
+      if (!pressedOutside || !dialog || options.keyboard() === 0) return;
+      const field = typingIn(dialog);
+      if (!field) return;
+      event.preventDefault();
+      pressedOutside = false;
+      field.blur();
+    },
+    // un clic sobre el velo (`::backdrop`) llega con el propio <dialog> como destino. También llega
+    // así uno que empezó dentro, si la hoja se movió antes de soltar: ese no cierra
     onClick: (event: MouseEvent) => {
-      if (event.target !== options.dialog()) return;
+      const outside = pressedOutside;
+      pressedOutside = false;
+      if (!outside || event.target !== options.dialog()) return;
       if (options.modal()) options.onClose();
     },
     // sin modal no hay `cancel`: Esc se atiende acá

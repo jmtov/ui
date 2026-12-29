@@ -35,9 +35,11 @@
     border-bottom: var(--border-w) solid var(--group-line, var(--line));
   }
 
+  /* el fondo es de la entrada: también cubre la columna de opciones */
   .entry {
     display: flex;
     align-items: stretch;
+    background: var(--surface);
     border-bottom: var(--border-w) solid var(--group-line, var(--line));
   }
 
@@ -63,12 +65,12 @@
     font-size: var(--font-size-md);
     color: var(--fg);
     text-align: start;
-    background: var(--surface);
+    background: transparent;
     border: 0;
     cursor: pointer;
   }
 
-  .option:hover {
+  .entry:hover {
     background: var(--surface-hover);
   }
 
