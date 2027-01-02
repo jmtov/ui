@@ -1,12 +1,18 @@
+import Calendar from 'lucide-solid/icons/calendar';
 import Ellipsis from 'lucide-solid/icons/ellipsis';
+import Palette from 'lucide-solid/icons/palette';
+import Settings from 'lucide-solid/icons/settings';
+import Tag from 'lucide-solid/icons/tag';
 import Trash from 'lucide-solid/icons/trash';
 import { createSignal, type JSX } from 'solid-js';
 import {
   Group,
   IconButton,
   ListRow,
+  PageIntro,
   Row,
   RowSkeleton,
+  StatusChip,
   SwipeRow,
 } from '../../src';
 import { logLine } from '../log';
@@ -22,6 +28,50 @@ function Scenario(props: {
       <p class="pg__muted">{props.note}</p>
       {props.children}
     </div>
+  );
+}
+
+function Ajustes() {
+  const row = (title: string, description: string, icon: JSX.Element) => (
+    <Row
+      leading={icon}
+      leadingBox
+      title={title}
+      description={description}
+      chevron
+      onClick={() => logLine(title)}
+    />
+  );
+  return (
+    <Scenario
+      title="Configuración"
+      note="La pantalla de ajustes: PageIntro, Group y Row con ícono en caja y flecha. Toda la fila se toca, también el aviso."
+    >
+      <PageIntro
+        icon={Settings}
+        text="Ajusta cómo funciona y se ve la app: tu ciclo de pago, la apariencia y tus cuentas."
+      />
+      <Group>
+        {row(
+          'Ciclo de pago',
+          'Día del mes en que arranca tu ciclo',
+          <Calendar />,
+        )}
+        {row('Apariencia', 'Tamaño del texto y colores', <Palette />)}
+      </Group>
+      <Group>
+        <Row
+          leading={<Tag />}
+          leadingBox
+          title="Conceptos"
+          description="El detalle dentro de cada categoría"
+          meta={<StatusChip>3 por ordenar</StatusChip>}
+          chevron
+          onClick={() => logLine('conceptos')}
+        />
+        <Row title="Versión" meta="a1b2c3" />
+      </Group>
+    </Scenario>
   );
 }
 
@@ -114,6 +164,7 @@ function Deslizable() {
 export default function Rows() {
   return (
     <div class="pg__long">
+      <Ajustes />
       <Filas />
       <Listas />
       <Deslizable />

@@ -2,7 +2,8 @@ import type { Component } from 'solid-js';
 
 export interface PageIntroProps {
   icon: Component;
-  title: string;
+  // sin título cuando el encabezado de la pantalla ya lo dice
+  title?: string;
   text: string;
   class?: string;
 }

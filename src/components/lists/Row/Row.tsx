@@ -1,6 +1,7 @@
 // Fila genérica: leading, título, descripción y trailing. Sin acción es un <div>;
 // con onClick, un <button>; con href, un <a>. El trailing va aparte del área
 // principal, así no anida un botón dentro de otro.
+import ChevronRight from 'lucide-solid/icons/chevron-right';
 import { children, Show } from 'solid-js';
 import { Dynamic } from 'solid-js/web';
 import styles from './Row.module.css';
@@ -11,6 +12,7 @@ export default function Row(props: RowProps) {
   const tag = () => rowTag(props);
   // una sola instancia por hueco: cada lectura de un prop JSX lo vuelve a crear
   const leading = children(() => props.leading);
+  const meta = children(() => props.meta);
   const description = children(() => props.description);
   const trailing = children(() => props.trailing);
   const cls = () =>
@@ -39,7 +41,14 @@ export default function Row(props: RowProps) {
         onClick={(event: MouseEvent) => handleRowClick(event, props)}
       >
         <Show when={leading()}>
-          <span data-part="row-leading" class={styles.leading}>
+          <span
+            data-part="row-leading"
+            class={
+              props.leadingBox
+                ? `${styles.leading} ${styles['leading--box']}`
+                : styles.leading
+            }
+          >
             {leading()}
           </span>
         </Show>
@@ -53,6 +62,14 @@ export default function Row(props: RowProps) {
             </span>
           </Show>
         </span>
+        <Show when={meta()}>
+          <span data-part="row-meta" class={styles.meta}>
+            {meta()}
+          </span>
+        </Show>
+        <Show when={props.chevron}>
+          <ChevronRight class={styles.chevron} aria-hidden="true" />
+        </Show>
       </Dynamic>
       <Show when={trailing()}>
         {/* data-swipe-ignore: SwipeRow no debe arrancar un drag desde acá */}

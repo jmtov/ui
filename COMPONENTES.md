@@ -81,6 +81,32 @@ Solo pintan: la conexión y el flujo son de `@enrique/offline-kit` (`createPeerS
 | Cargando | `RowSkeleton`, `GridItemSkeleton`, `Skeleton`; con `useSlowLoading` |
 | Texto de una línea que no cabe (se desliza; `as` para que el contenedor sea un título) | `TextMarquee` |
 
+## Pantallas de ajustes
+
+El índice y las secciones de Configuración se arman así; no hace falta CSS propio.
+
+```tsx
+<PageIntro icon={Settings} text="Ajusta cómo funciona y se ve la app." />
+<Group>
+  <Row
+    leading={<Calendar />}
+    leadingBox
+    title="Ciclo de pago"
+    description="Día del mes en que arranca tu ciclo"
+    chevron
+    onClick={abrir}
+  />
+</Group>
+```
+
+| Necesito | Uso |
+|---|---|
+| La tarjeta que explica la pantalla | `PageIntro` (`icon`, `text`; `title` solo si el encabezado no lo dice ya) |
+| Una entrada que abre otra pantalla | `Row` con `leadingBox` y `chevron` |
+| Un aviso o un valor en la fila | `meta` (dentro del área que se toca; un control propio va en `trailing`) |
+| Un dato de solo lectura | `Row` sin `onClick`, con `meta` |
+| Una acción («Descargar», «Eliminar») | `Row` con `leading` y `onClick` (`tone="danger"` si borra) |
+
 ## Pantalla y capas
 
 | Necesito | Uso | No confundir con |

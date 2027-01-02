@@ -30,7 +30,7 @@ Botones: `Button` recibe los atributos nativos (`onClick`, `type` —por defecto
 
 Cuál usar para cada cosa: [COMPONENTES.md](COMPONENTES.md).
 
-- **Componentes:** Sheet, Button, Avatar (foto o iniciales), Chip (toggle), ConfirmDialog (`tone`: `danger` por defecto, o `default` para un botón normal), EmptyState (sin contenido todavía, con acción; la acción puede ser un enlace con `href`), Group (filas juntas en una tarjeta, con título y nota; `--group-line` es el color del borde y de las líneas, `--group-radius` el redondeo; las filas se ajustan con `--field-row-height`, `--field-font-size`, `--field-label-width` y `--field-label-color`, y SegmentedControl con `--segmented-height` y `--segmented-radius`), GridItem (celda de grilla con arte, título y acciones), HelperText (nota o, con `tone="danger"`, error con icono; lo usan Group y FieldRow), IconButton, ListRow (fila con arte, título y subtítulo), Menu (botón «…» o con texto, que admite `variant`; opciones con grupos, descripción, marca y nota), NavBar (sin router: recibe los tabs, con su nombre bajo el ícono y un fondo que se desliza al activo), Tabs (segmentado de pocas opciones, con texto o solo ícono; con `children` es un selector de vistas, con el contenido debajo y el alto animado, y puede llevar su propio estado o ser controlado), ScreenHeader (título + volver + derecha, sticky con blur; un título que no cabe se desliza), SearchInput, SectionTitle (título de sección, con ícono y contador), SegmentedControl (pocas opciones, una elegida; en fila, SegmentedRow), Skeletons (`Skeleton`, `RowSkeleton`, `GridItemSkeleton`), StatusChip (lectura, con tonos), SwipeRow, TextRow (fila con etiqueta y campo de texto), Toast (`<Toast />` una vez en el layout y `showToast()` desde cualquier lado), TooltipHost.
+- **Componentes:** Sheet, Button, Avatar (foto o iniciales), Chip (toggle), ConfirmDialog (`tone`: `danger` por defecto, o `default` para un botón normal), EmptyState (sin contenido todavía, con acción; la acción puede ser un enlace con `href`), Group (filas juntas en una tarjeta sin borde, separadas por 1px de página, con título y nota; `--group-line` pinta borde y líneas (transparente por defecto), `--group-radius` el redondeo; las filas se ajustan con `--field-row-height`, `--field-font-size`, `--field-label-width` y `--field-label-color`, y SegmentedControl con `--segmented-height` y `--segmented-radius`), GridItem (celda de grilla con arte, título y acciones), HelperText (nota o, con `tone="danger"`, error con icono; lo usan Group y FieldRow), IconButton, ListRow (fila con arte, título y subtítulo), Menu (botón «…» o con texto, que admite `variant`; opciones con grupos, descripción, marca y nota), NavBar (sin router: recibe los tabs, con su nombre bajo el ícono y un fondo que se desliza al activo), Tabs (segmentado de pocas opciones, con texto o solo ícono; con `children` es un selector de vistas, con el contenido debajo y el alto animado, y puede llevar su propio estado o ser controlado), ScreenHeader (título + volver + derecha, sticky con blur; un título que no cabe se desliza), SearchInput, SectionTitle (título de sección, con ícono y contador), SegmentedControl (pocas opciones, una elegida; en fila, SegmentedRow), Skeletons (`Skeleton`, `RowSkeleton`, `GridItemSkeleton`), StatusChip (lectura, con tonos), SwipeRow, TextRow (fila con etiqueta y campo de texto), Toast (`<Toast />` una vez en el layout y `showToast()` desde cualquier lado), TooltipHost.
 - **FieldRow:** fila base con etiqueta y control (`as`: `label` por defecto, `fieldset` para grupos, `div` con varios controles, `button` con `onClick` para una fila que es una acción); `error` la muestra debajo, a todo el ancho; `labelFor` (solo con `div`) hace la etiqueta `<label for>`, `labelClass` le suma clase y `labelHidden` la oculta a lectores de pantalla; `hint` es una nota debajo (el `error` la reemplaza) y `stacked` pone la etiqueta arriba y el control a todo el ancho. Con `bleed`, el control (algo que se desplaza) llega hasta el borde derecho. `icon` va delante de la etiqueta. `valueText` (también en todas las `XRow`): texto bajo el control que dice qué significa lo elegido.
 - **Controles y filas:** `X` es solo el control: sin etiqueta, error ni ayuda, y se usa fuera de una fila. `XRow` es `FieldRow` + `X`: solo conecta etiqueta, nota, error y accesibilidad (sin marcado ni CSS del control). El acomodo dentro de la fila (llenar el espacio, alinear a la derecha, llegar al borde para el difuminado) va en la carpeta de la fila; el control no depende de estar en una. Un control suelto recibe su nombre con `aria-label` o `aria-labelledby`; `id`, `aria-invalid` y `aria-describedby` van al elemento que interactúa.
 - **FieldInput:** campo sin borde para una fila; atributos nativos al `<input>` y `class` que se suma.
@@ -53,11 +53,22 @@ Cuál usar para cada cosa: [COMPONENTES.md](COMPONENTES.md).
 - **StickyFooter:** pie de una hoja con las acciones siempre a la vista: pegado abajo del cuerpo que se desplaza y suelto con el teclado abierto (`class` para la disposición; `--gutter-left`/`--gutter-right` si el margen es de dos valores).
 - **SelectRow:** fila que muestra lo elegido (primeros títulos y «+N») y abre SelectSheet (`value`, `onChange(ids)`, `placeholder`, `maxShown`, `showLeading`, `error`, `sheet` con sus opciones).
 - **SelectSheet:** hoja para `overlay.sheet(SelectSheet, props)` que resuelve con los ids elegidos (única o múltiple, `tap` o `confirm`; buscador con más de 5, grupos, «agregar» y editar o borrar por fila).
-- **Row:** fila genérica con `leading`, título, descripción y `trailing`; sin acción es un `div`, con `onClick` un botón y con `href` un enlace.
+- **Row:** fila genérica con `leading`, título, descripción y `trailing`; sin acción es un `div`, con `onClick` un botón y con `href` un enlace. `meta` y `chevron` van dentro del área que se toca; `leadingBox` pone el ícono en una caja tenue. La letra sigue `--row-title-size` y `--row-subtitle-size`.
 - **Capas:** `OverlayProvider` + `useOverlay()` (menús, confirmaciones, sheets).
 - **Hooks:** `useDrag`, `useTap`, `usePill` (el fondo que se desliza hasta el activo), `useAnimatedHeight`, `useDebouncedValue`, `usePolling`, `useSlowLoading`, `useMediaQuery` (si una media query cumple; para decidir qué montar, no para estilos), `useElementSize` (ancho y alto vivos de un elemento).
 - **Utilidades:** `relativeTime`, `errorMessage`, `mapWithConcurrency`.
 - **Íconos:** la lib usa Lucide (`lucide-solid`, peer dependency), un import por ícono. `themes/dark.css` fija en 1.5 el grosor de Lucide y de Tabler.
+
+## Subir de versión
+
+Lo que se ve o se comporta distinto al subir. Sin alias de compatibilidad.
+
+- **0.37.0:**
+  - `Group` ya no trae borde ni líneas. Para conservarlas: `:root { --group-line: var(--line); }`.
+  - `Row` escribe más pequeño (título `--font-size-sm`, descripción `--font-size-xs`) y junta más el ícono al texto. Para volver: `--row-title-size: var(--font-size-md); --row-subtitle-size: var(--font-size-sm);` (también los lee `ListRow`).
+  - `Row` (y `ListRow`) toman un fondo al presionar.
+  - `Row` suma `leadingBox`, `meta` y `chevron`. `PageIntro` cambia de aspecto (sin borde, ícono tenue, horizontal en pantallas anchas) y su `title` es opcional.
+- **0.36.0:** llegan `PairingSheet`, `DeviceSheet`, `QrCode` y `QrScanner` (traen `jsqr` y `uqr`); `Dot` suma `tone="muted"` y `blink`.
 
 ## Tema
 
@@ -79,7 +90,7 @@ Todo el CSS de la lib va en `@layer ui`, debajo de `@layer reset`: `reset < ui <
 
 | Variable | Para | Ejemplos |
 |---|---|---|
-| `--line` | lo que separa o contiene | divisores, tarjetas, filas, `Group`, hojas, menús, barras, avisos, portadas |
+| `--line` | lo que separa o contiene | divisores, tarjetas, filas, hojas, menús, barras, avisos, portadas |
 | `--border` | el contorno de algo que se toca o se escribe | `Button`, `Chip`, `IconButton` relleno, `IconPicker`, `SearchInput` |
 
 Con un tono (`danger`, `accent`…), el trazo toma el color del tono. `StatusChip` no se toca, pero usa `--border`: con `--line` casi no se vería.

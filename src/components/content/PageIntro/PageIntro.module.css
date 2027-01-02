@@ -3,13 +3,12 @@
 
 @layer ui.components {
   .root {
-    --_icon: 3.75rem;
+    --_icon: 3.5rem;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: var(--space-2);
-    padding: var(--space-4);
-    border: var(--border-w) solid var(--line);
+    gap: var(--space-3);
+    padding: var(--space-5);
     border-radius: min(var(--radius-surface), var(--space-5));
     background: var(--surface);
   }
@@ -19,15 +18,14 @@
     place-items: center;
     width: var(--_icon);
     height: var(--_icon);
-    margin-bottom: var(--space-2);
     border-radius: var(--space-3);
-    background: color-mix(in srgb, var(--fg) 40%, var(--bg));
-    color: var(--bg);
+    background: var(--surface-inset);
+    color: var(--fg);
   }
 
   .icon > * {
-    width: 60%;
-    height: 60%;
+    width: 50%;
+    height: 50%;
   }
 
   .title {
@@ -37,7 +35,26 @@
 
   .text {
     margin: 0;
-    font-size: var(--font-size-md);
+    font-size: var(--font-size-sm);
     color: var(--muted);
+  }
+
+  /* en ancho, el ícono al lado del texto */
+  @media (min-width: 900px) {
+    .root {
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-5);
+    }
+
+    .icon {
+      flex: none;
+    }
+
+    .text {
+      flex: 1;
+      min-width: 0;
+    }
   }
 }

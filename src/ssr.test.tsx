@@ -738,3 +738,37 @@ describe('useMediaQuery en servidor', () => {
     expect(out).toBe('false-false');
   });
 });
+
+describe('pantallas de ajustes', () => {
+  const html = (render: () => JSX.Element) => renderToString(render);
+
+  it('Row con aviso y flecha los deja dentro del área que se toca', () => {
+    const out = html(() => (
+      <Row
+        leading={<svg />}
+        leadingBox
+        title="Conceptos"
+        meta="3 por ordenar"
+        chevron
+        onClick={noop}
+      />
+    ));
+    const button = out.slice(out.indexOf('<button'), out.indexOf('</button>'));
+    expect(button).toContain('row-meta');
+    expect(button).toContain('lucide-chevron-right');
+    expect(button).toContain('leading--box');
+  });
+
+  it('Row sin esas props no dibuja aviso, flecha ni caja', () => {
+    const out = html(() => <Row leading={<svg />} title="Fila" />);
+    expect(out).not.toContain('row-meta');
+    expect(out).not.toContain('chevron');
+    expect(out).not.toContain('leading--box');
+  });
+
+  it('PageIntro sin título no deja un encabezado vacío', () => {
+    const out = html(() => <PageIntro icon={() => <svg />} text="Ajustes" />);
+    expect(out).toContain('Ajustes');
+    expect(out).not.toContain('<h1');
+  });
+});

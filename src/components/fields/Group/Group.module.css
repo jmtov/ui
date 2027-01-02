@@ -30,9 +30,9 @@
     flex-direction: column;
     min-width: 0;
     gap: var(--border-w);
-    border: var(--border-w) solid var(--group-line, var(--line));
+    border: var(--border-w) solid var(--group-line, transparent);
     border-radius: var(--_radius);
-    background: var(--group-line, var(--line));
+    background: var(--group-line, transparent);
   }
 
   /* un hijo sin fondo propio no debe quedar pintado del color de la línea */
