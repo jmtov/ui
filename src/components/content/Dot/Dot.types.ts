@@ -1,4 +1,4 @@
-export type DotTone = 'default' | 'danger' | 'success' | 'warning';
+export type DotTone = 'default' | 'muted' | 'danger' | 'success' | 'warning';
 export type DotSize = 'sm' | 'md' | 'lg';
 
 export interface DotProps {
@@ -8,6 +8,8 @@ export interface DotProps {
   ping?: boolean;
   // Aro fijo y tenue alrededor, para que el punto no se pierda sobre otro fondo.
   ring?: boolean;
+  // Parpadea: algo está en curso (sin movimiento reducido es un aro hueco).
+  blink?: boolean;
   // Con etiqueta el punto es una imagen para lectores de pantalla; sin ella, decorativo.
   label?: string;
   // Texto del tooltip de la lib (mouse encima, o long-press en el celular). Sin `label`, también es el nombre accesible.

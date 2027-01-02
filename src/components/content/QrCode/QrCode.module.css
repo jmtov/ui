@@ -1,0 +1,11 @@
+@layer reset, ui;
+@layer ui.tokens, ui.theme, ui.components;
+
+@layer ui.components {
+  .qr {
+    align-self: center;
+    width: min(100%, var(--qr-size, 16rem));
+    aspect-ratio: 1;
+    border-radius: var(--radius-action);
+  }
+}

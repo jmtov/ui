@@ -5,6 +5,7 @@ import Controls from './scenarios/controls';
 import Example from './scenarios/example/ExamplePage';
 import Form from './scenarios/form';
 import Layers from './scenarios/layers';
+import Pairing from './scenarios/pairing';
 import Pieces from './scenarios/pieces';
 import Rows from './scenarios/rows';
 import ThemeSheet from './ThemeSheet';
@@ -17,6 +18,7 @@ const PAGES: Record<string, () => JSX.Element> = {
   filas: Rows,
   piezas: Pieces,
   capas: Layers,
+  emparejar: Pairing,
 };
 
 const NAMES: Record<string, string> = {
@@ -26,6 +28,7 @@ const NAMES: Record<string, string> = {
   filas: 'Filas',
   piezas: 'Piezas',
   capas: 'Capas',
+  emparejar: 'Emparejar',
 };
 
 const fromHash = () => {

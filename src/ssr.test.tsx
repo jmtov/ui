@@ -15,6 +15,7 @@ import Collapsible from './components/content/Collapsible/Collapsible';
 import Dot from './components/content/Dot/Dot';
 import EmptyState from './components/content/EmptyState/EmptyState';
 import PageIntro from './components/content/PageIntro/PageIntro';
+import QrCode from './components/content/QrCode/QrCode';
 import SafeArea from './components/content/SafeArea/SafeArea';
 import SectionTitle from './components/content/SectionTitle/SectionTitle';
 import GridItemSkeleton from './components/content/Skeletons/GridItem/GridItemSkeleton';
@@ -32,6 +33,7 @@ import FileInput from './components/controls/FileInput/FileInput';
 import IconPicker from './components/controls/IconPicker/IconPicker';
 import MoneyInput from './components/controls/MoneyInput/MoneyInput';
 import PickerInput from './components/controls/PickerInput/PickerInput';
+import QrScanner from './components/controls/QrScanner/QrScanner';
 import SearchInput from './components/controls/SearchInput/SearchInput';
 import SegmentedControl from './components/controls/SegmentedControl/SegmentedControl';
 import Slider from './components/controls/Slider/Slider';
@@ -57,7 +59,11 @@ import TextAreaRow from './components/fields/TextAreaRow/TextAreaRow';
 import TextRow from './components/fields/TextRow/TextRow';
 import ConfirmDialog from './components/layers/ConfirmDialog/ConfirmDialog';
 import ConfirmLayerView from './components/layers/ConfirmDialog/ConfirmLayerView';
+import DeviceSheet from './components/layers/DeviceSheet/DeviceSheet';
 import MenuPanel from './components/layers/MenuPanel/MenuPanel';
+import PairingBody from './components/layers/PairingSheet/PairingBody';
+import PairingHero from './components/layers/PairingSheet/PairingHero';
+import PairingSheet from './components/layers/PairingSheet/PairingSheet';
 import SelectSheet from './components/layers/SelectSheet/SelectSheet';
 import Sheet from './components/layers/Sheet/Sheet';
 import SheetLayerView from './components/layers/Sheet/SheetLayerView';
@@ -86,7 +92,54 @@ const noop = () => {};
 const yes = () => true;
 const TONES = ['default', 'accent', 'success', 'warning', 'danger'] as const;
 
+const pairingFlow = {
+  step: () => 'syncing' as const,
+  code: () => 'codigo',
+  notice: () => '',
+  problem: () => '',
+  result: () => undefined,
+  copied: () => false,
+  show: noop,
+  scan: noop,
+  receive: noop,
+  paste: noop,
+  copy: noop,
+  accept: noop,
+  restart: noop,
+};
+
 const cases: Record<string, () => JSX.Element> = {
+  QrCode: () => <QrCode text="codigo" />,
+  QrScanner: () => <QrScanner onRead={noop} />,
+  DeviceSheet: () => (
+    <DeviceSheet
+      open
+      onClose={noop}
+      close={noop}
+      name="App en iPhone"
+      status="connected"
+      received={2}
+      pairedAt="Hoy"
+      seenAt="Ayer"
+      onForget={noop}
+    />
+  ),
+  PairingBody: () => <PairingBody>x</PairingBody>,
+  PairingHero: () => (
+    <>
+      <PairingHero step="choose" />
+      <PairingHero step="done" />
+    </>
+  ),
+  PairingSheet: () => (
+    <PairingSheet
+      open
+      onClose={noop}
+      close={noop}
+      flow={pairingFlow}
+      appName="Demo"
+    />
+  ),
   Sheet: () => (
     <Sheet open title="Hoja" onClose={noop}>
       <input />

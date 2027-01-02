@@ -33,6 +33,17 @@
 | Un color / un ícono | `ColorRow` / `IconRow` (`ColorPicker` / `IconPicker`) | cuadrículas propias |
 | Un nivel entre dos extremos | `SliderRow` (`Slider`) | `<input type="range">` suelto |
 
+## Emparejar dispositivos
+
+Solo pintan: la conexión y el flujo son de `@enrique/offline-kit` (`createPeerStore`, `createPairingFlow`).
+
+| Necesito | Uso |
+|---|---|
+| La hoja «Agregar dispositivo», paso a paso | `PairingSheet` (`flow` y `appName`) |
+| Estado, fechas y «Olvidar» de un emparejado | `DeviceSheet` |
+| Su renglón en Ajustes | `Row` con `<Dot {...deviceDot(status)} />` y `describeDeviceStatus` |
+| Mostrar o leer un código QR suelto | `QrCode` / `QrScanner` |
+
 ## Formularios
 
 `X` es solo el control; `XRow` es la fila con etiqueta, nota, error y accesibilidad. **Dentro de un formulario, siempre `XRow` dentro de `Group`.** El error va en `error`, la ayuda en `hint` (o al pie de `Group`); no se dibujan aparte.

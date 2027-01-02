@@ -1,0 +1,219 @@
+@layer reset, ui;
+@layer ui.tokens, ui.theme, ui.components;
+
+@layer ui.components {
+  .hero {
+    --_side: var(--pairing-icon-size, 4.5rem);
+    --_fill: color-mix(in srgb, var(--fg) 40%, var(--bg));
+
+    display: grid;
+    place-items: center;
+    align-self: stretch;
+    flex: none;
+    height: var(--_side);
+    color: var(--bg);
+  }
+
+  .hero--none {
+    display: none;
+  }
+
+  .hero--busy {
+    color: var(--fg);
+  }
+
+  .hero--success {
+    --_fill: var(--success);
+  }
+
+  .hero--danger {
+    --_fill: var(--danger);
+  }
+
+  .disc,
+  .layer {
+    grid-area: 1 / 1;
+  }
+
+  .disc {
+    width: var(--_side);
+    height: var(--_side);
+    border-radius: var(--radius-action);
+    background: var(--_fill);
+    transition:
+      opacity var(--duration-slow) var(--ease-smooth),
+      background-color var(--duration-slow) var(--ease-smooth);
+  }
+
+  .hero--busy .disc {
+    opacity: 0;
+  }
+
+  /* sale más rápido de lo que entra */
+  .layer {
+    opacity: 0;
+    transform: scale(0.85);
+    transition:
+      opacity var(--duration-base) ease-out,
+      transform var(--duration-base) ease-out;
+  }
+
+  .on {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity var(--duration-slow) var(--ease-smooth) var(--duration-fast),
+      transform var(--duration-slow) var(--ease-smooth) var(--duration-fast);
+  }
+
+  .glyph {
+    display: grid;
+    place-items: center;
+    width: calc(var(--_side) * 0.6);
+    height: calc(var(--_side) * 0.6);
+  }
+
+  .glyph > * {
+    width: 100%;
+    height: 100%;
+  }
+
+  .check {
+    width: calc(var(--_side) * 0.6);
+    height: calc(var(--_side) * 0.6);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .check path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+
+  /* el único momento propio: el chulo se traza */
+  .check.on path {
+    animation: pairing-draw calc(var(--duration-slow) * 2) var(--ease-smooth)
+      var(--duration-fast) both;
+  }
+
+  .link {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    width: calc(var(--_side) * 2.8);
+  }
+
+  .device {
+    display: grid;
+    flex: none;
+    width: calc(var(--_side) * 0.55);
+    height: calc(var(--_side) * 0.55);
+    /* responde cuando le llega un punto */
+    animation: pairing-receive calc(var(--duration-slow) * 2.4) ease-out
+      infinite paused;
+  }
+
+  .device > * {
+    width: 100%;
+    height: 100%;
+  }
+
+  .link:not(.link--both) .device:first-child {
+    animation: none;
+  }
+
+  .track {
+    position: relative;
+    flex: 1;
+    height: var(--space-2);
+    container-type: inline-size;
+  }
+
+  /* fuera de su paso, los bucles quedan en pausa */
+  .pulse {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--space-2);
+    height: var(--space-2);
+    border-radius: var(--radius-action);
+    background: currentColor;
+    opacity: 0;
+    animation: pairing-travel calc(var(--duration-slow) * 7.2) ease-in-out
+      infinite paused;
+    animation-delay: calc(var(--duration-slow) * 2.4 * var(--_order));
+  }
+
+  .link.on .device,
+  .link.on .pulse {
+    animation-play-state: running;
+  }
+
+  /* sincronizando, uno de cada dos vuelve */
+  .link--both .pulse:nth-child(2) {
+    animation-direction: reverse;
+  }
+
+  /* llega al 66,6 %: un múltiplo exacto de lo que separa un punto del siguiente */
+  @keyframes pairing-travel {
+    0% {
+      transform: translateX(0);
+      opacity: 0;
+    }
+    8%,
+    58% {
+      opacity: 1;
+    }
+    66.6%,
+    100% {
+      transform: translateX(calc(100cqw - 100%));
+      opacity: 0;
+    }
+  }
+
+  @keyframes pairing-receive {
+    0%,
+    100% {
+      transform: scale(1.18);
+    }
+    30%,
+    80% {
+      transform: scale(1);
+    }
+  }
+
+  @keyframes pairing-draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes pairing-breathe {
+    50% {
+      opacity: 0.3;
+    }
+  }
+
+  /* sin movimiento: quedan los fundidos y el color; nada se desplaza */
+  @media (prefers-reduced-motion: reduce) {
+    .layer {
+      transform: none;
+    }
+
+    .check.on path,
+    .device {
+      animation: none;
+    }
+
+    .pulse {
+      animation-name: pairing-breathe;
+      animation-delay: 0s;
+      transform: translateX(calc(50cqw * var(--_order) - 50% * var(--_order)));
+      opacity: 1;
+    }
+  }
+}

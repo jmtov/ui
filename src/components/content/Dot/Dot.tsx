@@ -14,6 +14,7 @@ export default function Dot(props: DotProps) {
       styles[`dot--${props.tone ?? 'default'}`],
       props.ping && styles['dot--ping'],
       props.ring && styles['dot--ring'],
+      props.blink && styles['dot--blink'],
       props.class,
     ]
       .filter(Boolean)

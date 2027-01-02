@@ -31,6 +31,8 @@ export { default as EmptyState } from './components/content/EmptyState/EmptyStat
 export type { EmptyStateProps } from './components/content/EmptyState/EmptyState.types';
 export { default as PageIntro } from './components/content/PageIntro/PageIntro';
 export type { PageIntroProps } from './components/content/PageIntro/PageIntro.types';
+export { default as QrCode } from './components/content/QrCode/QrCode';
+export type { QrCodeProps } from './components/content/QrCode/QrCode.types';
 export { default as SafeArea } from './components/content/SafeArea/SafeArea';
 export type {
   SafeAreaProps,
@@ -85,6 +87,8 @@ export type { MoneyInputProps } from './components/controls/MoneyInput/MoneyInpu
 export { groupDigits } from './components/controls/MoneyInput/MoneyInput.utils';
 export { default as PickerInput } from './components/controls/PickerInput/PickerInput';
 export type { PickerInputProps } from './components/controls/PickerInput/PickerInput.types';
+export { default as QrScanner } from './components/controls/QrScanner/QrScanner';
+export type { QrScannerProps } from './components/controls/QrScanner/QrScanner.types';
 export { default as SearchInput } from './components/controls/SearchInput/SearchInput';
 export { default as SegmentedControl } from './components/controls/SegmentedControl/SegmentedControl';
 export type {
@@ -138,6 +142,22 @@ export type { TextAreaRowProps } from './components/fields/TextAreaRow/TextAreaR
 export { default as TextRow } from './components/fields/TextRow/TextRow';
 export type { TextRowProps } from './components/fields/TextRow/TextRow.types';
 export { default as ConfirmDialog } from './components/layers/ConfirmDialog/ConfirmDialog';
+export { default as DeviceSheet } from './components/layers/DeviceSheet/DeviceSheet';
+export type {
+  DeviceSheetProps,
+  PairedStatus,
+} from './components/layers/DeviceSheet/DeviceSheet.types';
+export {
+  describeDeviceStatus,
+  deviceDot,
+} from './components/layers/DeviceSheet/DeviceSheet.utils';
+export { default as PairingSheet } from './components/layers/PairingSheet/PairingSheet';
+export type {
+  PairingFlowView,
+  PairingResult,
+  PairingSheetProps,
+  PairingStep,
+} from './components/layers/PairingSheet/PairingSheet.types';
 export { default as SelectSheet } from './components/layers/SelectSheet/SelectSheet';
 export type {
   SelectCreate,
